@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>批改满意度管理 - AI 管理中心 - 择校 - 威学一百</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'PingFang SC', 'Microsoft YaHei', 'system-ui', 'sans-serif'] },
+                    colors: { primary: '#F5222D', primaryLight: '#FFF1F0', primaryHover: '#CF1322' }
+                }
+            }
+        };
+    </script>
+</head>
+<body>
+    <div id="page-main-content">
+        <div id="satisfaction-page-root" class="space-y-3"></div>
+    </div>
+
+    <script src="脚本/满意度数据中台.js?v=20261201"></script>
+    <script src="../../公共/后台统一布局.js?v=20261201"></script>
+    <script src="脚本/满意度总览与原因分析.js?v=20261201"></script>
+    <script src="脚本/反馈明细列表.js?v=20261201"></script>
+    <script src="弹窗/反馈详情与处理弹窗.js?v=20261201"></script>
+    <script src="脚本/页面主控.js?v=20261201"></script>
+</body>
+</html>

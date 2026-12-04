@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>威学100 - 单词本</title>
+  <script>
+    (function () {
+      var s = Math.min((window.innerWidth - 48) / 2064, (window.innerHeight - 48) / 1264);
+      document.documentElement.style.setProperty('--tablet-scale', s > 0 ? s : 1);
+    })();
+  </script>
+  <link rel="stylesheet" href="../公共/样式/平板外壳.css?v=20261201">
+  <link rel="stylesheet" href="样式/单词本基础.css?v=20261203v14">
+  <link rel="stylesheet" href="样式/推荐词库与词表.css?v=20261203v13">
+  <link rel="stylesheet" href="样式/单词本弹窗.css?v=20261203v13">
+</head>
+<body>
+  <div id="toast-msg">单词本</div>
+  <div id="tablet-device">
+    <div class="tablet-camera"></div>
+    <div class="tablet-sensor"></div>
+    <div class="tablet-btn-power"></div>
+    <div class="tablet-btn-vol-up"></div>
+    <div class="tablet-btn-vol-down"></div>
+    <div id="viewport-container"></div>
+  </div>
+
+  <!-- 公共基础设施：平板缩放、神经网络发音与接口基址 -->
+  <script src="../公共/脚本/平板基础.js?v=20261201"></script>
+  <script src="../公共/脚本/老师语音.js?v=20261201"></script>
+  <script src="../公共/脚本/AI接口核心.js?v=20261201"></script>
+
+  <!-- 单词本数据层 -->
+  <script src="数据/单词本存储与接口.js?v=20261203v7"></script>
+
+  <!-- 单词本独立页面模板 -->
+  <script src="页面/全部单词本视图.js?v=20261203v7"></script>
+  <script src="页面/添加单词本视图.js?v=20261203v7"></script>
+  <script src="页面/词书详情视图.js?v=20261203v9"></script>
+
+  <!-- 单词本独立弹窗模块 -->
+  <script src="弹窗/排序方式弹窗.js?v=20261203v7"></script>
+  <script src="弹窗/单词本命名弹窗.js?v=20261203v7"></script>
+  <script src="弹窗/删除单词本弹窗.js?v=20261203v7"></script>
+  <script src="弹窗/加入单词本弹窗.js?v=20261203v7"></script>
+
+  <!-- 单词本拆分交互脚本 -->
+  <script src="脚本/书架卡片渲染.js?v=20261203v11"></script>
+  <script src="脚本/推荐词库交互.js?v=20261203v7"></script>
+  <script src="脚本/词书词表交互.js?v=20261203v9"></script>
+  <script src="脚本/单词本主控.js?v=20261203v9"></script>
+</body>
+</html>

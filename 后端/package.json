@@ -1,0 +1,15 @@
+{
+  "name": "weixue-tablet-backend",
+  "version": "2.0.0",
+  "private": true,
+  "main": "服务入口.js",
+  "scripts": {
+    "start": "node 服务入口.js",
+    "test": "node --test 测试/*.test.js"
+  },
+  "description": "威学100 平板端本地后端服务（AI 桥接、作业/写作/口语/学情接口、微软 Neural TTS 与离线语音识别）",
+  "dependencies": {
+    "@andresaya/edge-tts": "^1.9.1",
+    "sherpa-onnx-node": "^2.0.1"
+  }
+}

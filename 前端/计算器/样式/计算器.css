@@ -1,0 +1,1023 @@
+/* 参考图2纯净浅色平板计算器 + CASIO fx-50FH II 全功能样式 (前端/计算器/样式/计算器.css)
+ * 严格约束在 2000 × 1200 平板画布内，禁止在屏幕内使用 vw/vh
+ */
+
+.calc-shell {
+  position: relative;
+  width: 2000px;
+  height: 1200px;
+  background: #f3f5f8;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #111827;
+  font-family: "PingFang SC", "SF Pro Display", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+/* ==================== 顶部导航栏 ==================== */
+.calc-header {
+  height: 76px;
+  padding: 12px 36px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.calc-header-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.calc-exit-btn {
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: #1e293b;
+  font-size: 24px;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: opacity 0.16s ease, transform 0.15s ease;
+}
+
+.calc-exit-btn:hover {
+  opacity: 0.72;
+  transform: translateX(-2px);
+}
+
+.calc-history-icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  background: #ffffff;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  transition: transform 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.calc-history-icon-btn:hover {
+  color: #1668f3;
+  box-shadow: 0 4px 12px rgba(22, 104, 243, 0.14);
+}
+
+.calc-history-icon-btn:active {
+  transform: scale(0.94);
+}
+
+/* 右上纯文字双模式切换胶囊（科学计算器 / 普通计算器） */
+.calc-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  background: #e7ebf2;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+  gap: 4px;
+}
+
+.calc-mode-btn {
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 18px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.calc-mode-btn:hover:not(.active) {
+  color: #111827;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.calc-mode-btn.active {
+  background: linear-gradient(135deg, #257ef7 0%, #1668f3 100%);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(22, 104, 243, 0.25);
+}
+
+/* ==================== 主内容舞台 ==================== */
+.calc-main-grid {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+  padding: 0 36px 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.calc-left-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.calc-view-pane {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.calc-view-pane.active {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==================== 上半区：无缝开放式科学显示区 ==================== */
+.sci-display-stage {
+  height: 334px;
+  padding: 14px 12px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.sci-status-row {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sci-status-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sci-status-chip {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  background: #ffffff;
+  color: #475569;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  transition: all 0.14s ease;
+}
+
+.sci-status-chip:hover {
+  color: #1668f3;
+  border-color: rgba(22, 104, 243, 0.25);
+}
+
+.sci-status-chip.is-mode {
+  background: #eaf2ff;
+  color: #1668f3;
+  border-color: rgba(22, 104, 243, 0.18);
+}
+
+.sci-mod-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sci-mod-badge {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: 0.3px;
+}
+
+.sci-mod-badge.is-shift { background: #fef3c7; color: #b45309; }
+.sci-mod-badge.is-alpha { background: #fee2e2; color: #dc2626; }
+.sci-mod-badge.is-hyp { background: #e0f2fe; color: #0369a1; }
+.sci-mod-badge.is-mem { background: #ede9fe; color: #6d28d9; }
+.sci-mod-badge.is-prgm { background: #dcfce7; color: #15803d; }
+
+/* 中间动态上下文快捷条（默认空，BASE / SD / REG 态自动显现） */
+.sci-context-bar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.sci-ctx-btn {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.sci-ctx-btn:hover {
+  color: #1668f3;
+  border-color: rgba(22, 104, 243, 0.3);
+}
+
+.sci-ctx-btn.active {
+  background: #1668f3;
+  border-color: #1668f3;
+  color: #ffffff;
+}
+
+.sci-ctx-btn.is-hex {
+  padding: 0 11px;
+  font-family: "SF Mono", "Consolas", monospace;
+  color: #1e293b;
+}
+
+.sci-ctx-stat {
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+/* 右侧极简 4 向导航键 */
+.sci-replay-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sci-replay-btn {
+  width: 36px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  background: #ffffff;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  transition: all 0.12s ease;
+}
+
+.sci-replay-btn:hover {
+  color: #1668f3;
+  background: #f8fafc;
+}
+
+.sci-replay-btn:active {
+  transform: scale(0.93);
+}
+
+/* 算式与菜单提示行 */
+.sci-expr-line {
+  height: 54px;
+  font-size: 36px;
+  line-height: 54px;
+  font-weight: 500;
+  color: #64748b;
+  text-align: right;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  padding: 0 6px;
+}
+
+.sci-expr-line::-webkit-scrollbar {
+  display: none;
+}
+
+.fx50-caret {
+  display: inline-block;
+  width: 3px;
+  height: 36px;
+  background: #1668f3;
+  vertical-align: -6px;
+  margin: 0 2px;
+  border-radius: 2px;
+  animation: fx50Blink 1s steps(1) infinite;
+}
+
+.fx50-caret.is-ins {
+  width: 14px;
+  opacity: 0.45;
+}
+
+@keyframes fx50Blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.15; }
+}
+
+/* 主数值显示行 */
+.sci-res-row {
+  height: 116px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 6px;
+}
+
+.sci-disp-flag {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1668f3;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sci-res-main {
+  flex: 1;
+  font-size: 90px;
+  line-height: 108px;
+  font-weight: 600;
+  color: #111827;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sci-res-main.is-md {
+  font-size: 68px;
+  line-height: 88px;
+}
+
+.sci-res-main.is-sm {
+  font-size: 50px;
+  line-height: 70px;
+}
+
+.sci-res-main.is-xs {
+  font-size: 38px;
+  line-height: 58px;
+}
+
+.sci-res-main.is-error {
+  font-size: 40px;
+  line-height: 62px;
+  color: #dc2626;
+}
+
+/* ==================== CASIO fx-50FH II 专属功能轻排条 (14 键) ==================== */
+.fx50-fn-strip {
+  height: 54px;
+  margin-bottom: 14px;
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.fx50-fn-btn {
+  position: relative;
+  height: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  background: #ffffff;
+  color: #475569;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  white-space: nowrap;
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: transform 0.08s ease, background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.fx50-fn-btn:hover {
+  background: #f9fafc;
+  color: #1668f3;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+}
+
+.fx50-fn-btn:active {
+  transform: scale(0.96);
+}
+
+.fx50-fn-btn.is-prog {
+  color: #1d74f5;
+  font-weight: 700;
+}
+
+.fx50-fn-btn.is-active {
+  background: #e8f1ff;
+  border-color: rgba(29, 116, 245, 0.35);
+  color: #1668f3;
+}
+
+.fx50-fn-btn.is-alpha-active {
+  background: #fef2f2;
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #dc2626;
+}
+
+.fx50-fn-sub {
+  position: absolute;
+  top: 4px;
+  right: 7px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #9aa3b2;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.fx50-fn-strip.is-shift .fx50-fn-sub {
+  color: #d97706;
+}
+
+/* ==================== 图2 7列 × 6行 主键盘 ==================== */
+.sci-keypad-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sci-key {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid rgba(15, 23, 42, 0.03);
+  background: #ffffff;
+  color: #525a66;
+  font-size: 30px;
+  font-weight: 400;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.05),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.08s ease, background-color 0.14s ease, box-shadow 0.14s ease, color 0.14s ease;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.sci-key:hover {
+  background: #fafbfd;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.sci-key:active {
+  transform: scale(0.97);
+}
+
+.sci-key.is-sci {
+  color: #525a66;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.sci-key.is-num {
+  color: #111827;
+  font-size: 38px;
+  font-weight: 500;
+}
+
+.sci-key.is-blue {
+  color: #1d74f5;
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.sci-key.is-eq {
+  grid-row: span 2;
+  border: none;
+  background: linear-gradient(180deg, #257ef7 0%, #1668f3 100%);
+  color: #ffffff;
+  font-size: 46px;
+  font-weight: 500;
+  box-shadow: 0 8px 20px rgba(22, 104, 243, 0.25);
+}
+
+.sci-key.is-eq:hover {
+  background: linear-gradient(180deg, #3b8ef9 0%, #1d74f5 100%);
+  box-shadow: 0 10px 24px rgba(22, 104, 243, 0.32);
+}
+
+.sci-key.is-toggle-active {
+  background: #e8f1ff;
+  border-color: rgba(29, 116, 245, 0.35);
+  color: #1668f3;
+  font-weight: 600;
+}
+
+.sci-key.is-hex-lit {
+  background: #f0f7ff;
+  border-color: rgba(29, 116, 245, 0.25);
+}
+
+/* 按键角标（默认浅灰极简，Inv 亮琥珀，ALPHA 亮珊瑚红） */
+.sci-key-sub {
+  position: absolute;
+  top: 9px;
+  right: 13px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9aa3b2;
+  line-height: 1;
+  pointer-events: none;
+  letter-spacing: 0.2px;
+}
+
+.sci-key-alpha {
+  position: absolute;
+  top: 9px;
+  left: 13px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.sci-key.is-eq .sci-key-sub {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.sci-keypad-grid.is-shift .sci-key-sub {
+  color: #d97706;
+}
+
+.sci-keypad-grid.is-shift .sci-key.is-eq .sci-key-sub {
+  color: #fde68a;
+}
+
+.sci-keypad-grid.is-alpha .sci-key-alpha,
+.sci-keypad-grid.is-var-pick .sci-key-alpha {
+  color: #ef4444;
+}
+
+/* ==================== 普通计算器视图（与图2浅色风格完全统一） ==================== */
+.basic-device {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: hidden;
+}
+
+.basic-display {
+  height: 310px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: right;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.basic-sub-expr {
+  font-size: 34px;
+  line-height: 44px;
+  min-height: 44px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.basic-main-display {
+  font-size: 92px;
+  line-height: 104px;
+  font-weight: 600;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.basic-main-display.is-md {
+  font-size: 68px;
+  line-height: 80px;
+}
+
+.basic-main-display.is-sm {
+  font-size: 48px;
+  line-height: 60px;
+}
+
+.basic-main-display.is-error {
+  font-size: 42px;
+  color: #dc2626;
+}
+
+.basic-live-preview {
+  font-size: 28px;
+  line-height: 36px;
+  min-height: 36px;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.basic-keypad {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.basic-key {
+  border-radius: 22px;
+  border: 1px solid rgba(15, 23, 42, 0.03);
+  background: #ffffff;
+  color: #111827;
+  font-size: 42px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.05),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.08s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+  font-variant-numeric: tabular-nums;
+}
+
+.basic-key:hover {
+  background: #fafbfd;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.basic-key:active {
+  transform: scale(0.96);
+}
+
+.basic-key.is-sci {
+  color: #525a66;
+  font-size: 34px;
+}
+
+.basic-key.is-blue {
+  color: #1d74f5;
+  font-size: 40px;
+}
+
+.basic-key.is-eq {
+  border: none;
+  background: linear-gradient(180deg, #257ef7 0%, #1668f3 100%);
+  color: #ffffff;
+  font-size: 48px;
+  font-weight: 500;
+  box-shadow: 0 8px 20px rgba(22, 104, 243, 0.25);
+}
+
+.basic-key.is-eq:hover {
+  background: linear-gradient(180deg, #3b8ef9 0%, #1d74f5 100%);
+}
+
+/* ==================== 轻量浅色历史记录浮层 ==================== */
+.calc-history-overlay {
+  position: absolute;
+  inset: 0;
+  background: #f3f5f8;
+  display: none;
+  flex-direction: column;
+  z-index: 40;
+}
+
+.calc-history-overlay.open {
+  display: flex;
+}
+
+.calc-history-header {
+  height: 76px;
+  padding: 12px 36px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.calc-history-left {
+  display: flex;
+  align-items: center;
+}
+
+.calc-history-clear-btn {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  background: #ffffff;
+  color: #475569;
+  font-size: 16px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.calc-history-clear-btn:hover {
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.2);
+}
+
+.calc-history-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 36px 36px;
+}
+
+.calc-history-list {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.calc-history-empty {
+  margin-top: 120px;
+  text-align: center;
+  color: #64748b;
+  font-size: 22px;
+}
+
+.calc-history-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px 28px;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.14s ease;
+}
+
+.calc-history-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(22, 104, 243, 0.09);
+}
+
+.calc-history-expr {
+  font-size: 24px;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.calc-history-res {
+  font-size: 34px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.calc-history-tag {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ==================== 隐藏弹窗容器（仅用于 PRGM 程序编辑） ==================== */
+.calc-modal-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.38);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+}
+
+.calc-modal-mask.open {
+  display: flex;
+}
+
+.calc-modal-dialog {
+  width: 960px;
+  max-height: 920px;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: calcModalPop 0.18s ease;
+}
+
+@keyframes calcModalPop {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.calc-modal-header {
+  padding: 22px 28px 16px;
+  border-bottom: 1px solid #eef1f7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.calc-modal-header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.calc-modal-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calc-modal-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.calc-modal-body {
+  padding: 20px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.prog-modal-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.prog-modal-slot-list {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.prog-modal-pill {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.prog-modal-pill.active {
+  background: #1668f3;
+  border-color: #1668f3;
+  color: #ffffff;
+}
+
+.prog-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prog-modal-field label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.prog-modal-field input,
+.prog-modal-field textarea {
+  width: 100%;
+  border-radius: 14px;
+  border: 1.5px solid #dbe4f0;
+  background: #f8fafc;
+  padding: 12px 16px;
+  font-size: 18px;
+  color: #0f172a;
+  outline: none;
+  font-family: inherit;
+}
+
+.prog-modal-field textarea {
+  font-family: "SF Mono", "Consolas", monospace;
+  font-size: 17px;
+  line-height: 1.55;
+  resize: vertical;
+  user-select: text;
+}
+
+.prog-modal-field input {
+  user-select: text;
+}
+
+.prog-modal-field input:focus,
+.prog-modal-field textarea:focus {
+  border-color: #1668f3;
+  background: #ffffff;
+}
+
+.prog-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.prog-modal-btn-primary {
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #257ef7 0%, #1668f3 100%);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.prog-modal-btn-secondary {
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.prog-modal-btn-secondary:hover {
+  background: #f1f5f9;
+}

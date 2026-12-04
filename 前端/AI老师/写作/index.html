@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>威学100 - AI 作文助手</title>
+  <script>
+    (function () {
+      var s = Math.min((window.innerWidth - 48) / 2064, (window.innerHeight - 48) / 1264);
+      document.documentElement.style.setProperty('--tablet-scale', s > 0 ? s : 1);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../公共/样式/平板外壳.css?v=20261125">
+  <link rel="stylesheet" href="样式/基础样式.css?v=20261125">
+  <link rel="stylesheet" href="样式/拍照页.css?v=20261125">
+  <link rel="stylesheet" href="样式/批改稿纸与总览.css?v=20261128">
+  <link rel="stylesheet" href="样式/批改详评与分句.css?v=20261128">
+  <link rel="stylesheet" href="样式/润色页.css?v=20261125">
+  <link rel="stylesheet" href="样式/历史记录页.css?v=20261125">
+  <link rel="stylesheet" href="样式/弹窗样式.css?v=20261125">
+</head>
+<body>
+  <div id="tablet-device">
+    <div class="tablet-camera"></div>
+    <div class="tablet-sensor"></div>
+    <div class="tablet-btn-power"></div>
+    <div class="tablet-btn-vol-up"></div>
+    <div class="tablet-btn-vol-down"></div>
+    <div id="viewport-container">
+      <div id="dark-center-toast"></div>
+    </div>
+  </div>
+
+  <!-- 公共基础能力 -->
+  <script src="../../公共/语音包/语音包索引.js?v=20261125"></script>
+  <script src="../../公共/脚本/老师语音.js?v=20261125"></script>
+  <script src="../../公共/脚本/学习档案核心.js?v=20261201"></script>
+  <script src="../../公共/脚本/DSE写作标准配置.js?v=20261125"></script>
+  <script src="../../公共/脚本/AI伴学与口语标准.js?v=20261125"></script>
+  <script src="../../公共/脚本/AI接口核心.js?v=20261125"></script>
+  <script src="../../公共/脚本/AI语音编解码.js?v=20261125"></script>
+  <script src="../../公共/脚本/AI录音采集器.js?v=20261125"></script>
+  <script src="../../公共/脚本/AI作业与写作接口.js?v=20261125"></script>
+  <script src="../../公共/脚本/AI口语与学情接口.js?v=20261125"></script>
+
+  <!-- 页面与弹窗模板挂载 -->
+  <script src="页面/拍照取景页面.js?v=20261125"></script>
+  <script src="页面/诊断加载页面.js?v=20261125"></script>
+  <script src="页面/批改结果页面.js?v=20261125"></script>
+  <script src="页面/全文润色页面.js?v=20261125"></script>
+  <script src="页面/历史记录页面.js?v=20261125"></script>
+  <script src="弹窗/润色解析抽屉弹窗.js?v=20261128"></script>
+  <script src="弹窗/作文示例弹窗.js?v=20261128"></script>
+  <script src="弹窗/已拍页面预览弹窗.js?v=20261128"></script>
+
+  <!-- 核心数据引擎与示例生成器 -->
+  <script src="数据/评分标准.js?v=20261125"></script>
+  <script src="数据/画布工具.js?v=20261125"></script>
+  <script src="数据/中文范文示例.js?v=20261125"></script>
+  <script src="数据/英文范文示例.js?v=20261125"></script>
+  <script src="数据/AI批改适配.js?v=20261125"></script>
+  <script src="数据/历史记录存储.js?v=20261125"></script>
+
+  <!-- 全局宿主与页面/弹窗控制器 -->
+  <script src="脚本/宿主上下文.js?v=20261125"></script>
+  <script src="脚本/拍照取景交互.js?v=20261125"></script>
+  <script src="脚本/批改标注渲染.js?v=20261125"></script>
+  <script src="脚本/批改结果交互.js?v=20261125"></script>
+  <script src="脚本/全文润色交互.js?v=20261125"></script>
+  <script src="脚本/历史记录交互.js?v=20261125"></script>
+  <script src="弹窗/示例弹窗交互.js?v=20261125"></script>
+  <script src="脚本/作文主入口.js?v=20261125"></script>
+</body>
+</html>

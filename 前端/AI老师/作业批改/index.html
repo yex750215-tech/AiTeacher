@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>威学100 - 作业批改</title>
+  <script>
+    (function () {
+      var s = Math.min((window.innerWidth - 48) / 2064, (window.innerHeight - 48) / 1264);
+      document.documentElement.style.setProperty('--tablet-scale', s > 0 ? s : 1);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../公共/样式/平板外壳.css?v=20261125">
+  <link rel="stylesheet" href="样式/基础布局.css?v=20261125">
+  <link rel="stylesheet" href="样式/拍题与加载.css?v=20261125">
+  <link rel="stylesheet" href="样式/批改结果左侧试卷.css?v=20261128">
+  <link rel="stylesheet" href="样式/批改结果右侧解析.css?v=20261128">
+  <link rel="stylesheet" href="样式/小黑板粉笔标注.css?v=20261128">
+  <link rel="stylesheet" href="样式/伴学老师与语音条.css?v=20261128">
+  <link rel="stylesheet" href="样式/一对一课堂.css?v=20261204v2">
+  <link rel="stylesheet" href="样式/一对一黑板与收音.css?v=20261204v2">
+  <link rel="stylesheet" href="样式/历史与弹窗.css?v=20261201v2">
+</head>
+<body>
+  <div id="tablet-device">
+    <div class="tablet-camera"></div>
+    <div class="tablet-sensor"></div>
+    <div class="tablet-btn-power"></div>
+    <div class="tablet-btn-vol-up"></div>
+    <div class="tablet-btn-vol-down"></div>
+    <div id="viewport-container">
+      <div id="dark-center-toast"></div>
+    </div>
+  </div>
+
+  <!-- 公共基础能力 -->
+  <script src="../../公共/脚本/学习档案核心.js?v=20261130"></script>
+  <script src="../../公共/语音包/语音包索引.js?v=20261125"></script>
+  <script src="../../公共/脚本/老师语音.js?v=20261204v2"></script>
+  <script src="../../公共/脚本/AI接口核心.js?v=20261204v2"></script>
+  <script src="../../公共/脚本/AI语音编解码.js?v=20261125"></script>
+  <script src="../../公共/脚本/AI录音采集器.js?v=20261125"></script>
+  <script src="../../公共/脚本/AI作业与写作接口.js?v=20261204v3"></script>
+  <script src="../../公共/脚本/AI口语与学情接口.js?v=20261125"></script>
+
+  <!-- 数据与识题引擎 -->
+  <script src="数据/纸张样本生成.js?v=20261204v2"></script>
+  <script src="数据/算式识别批改.js?v=20261204"></script>
+  <script src="数据/AI批改与记录存储.js?v=20261204v4"></script>
+  <script src="数据/在线答疑推荐引擎.js?v=20261204"></script>
+  <script src="数据/满意度反馈上报.js?v=20261201"></script>
+
+  <!-- 宿主上下文与页面模板挂载 -->
+  <script src="脚本/宿主上下文.js?v=20261204"></script>
+  <script src="页面/拍照识题页面.js?v=20261125"></script>
+  <script src="页面/加载定位页面.js?v=20261125"></script>
+  <script src="页面/批改结果页面.js?v=20261125"></script>
+  <script src="页面/一对一过渡页面.js?v=20261125"></script>
+  <script src="页面/一对一课堂页面.js?v=20261204v3"></script>
+  <script src="页面/批改记录页面.js?v=20261125"></script>
+
+  <!-- 独立弹窗模块 -->
+  <script src="弹窗/调整批改结果弹窗.js?v=20261201"></script>
+  <script src="弹窗/不满意反馈弹窗.js?v=20261130"></script>
+  <script src="弹窗/视频讲解弹窗.js?v=20261125"></script>
+  <script src="弹窗/作业示例弹窗.js?v=20261125"></script>
+
+  <!-- 交互控制器与主入口 -->
+  <script src="脚本/框题识别算法.js?v=20261204v3"></script>
+  <script src="脚本/拍题取景与上传.js?v=20261204v2"></script>
+  <script src="脚本/批改结果与对话.js?v=20261204"></script>
+  <script src="脚本/语音举手提问.js?v=20261128"></script>
+  <script src="脚本/小黑板标注渲染.js?v=20261204"></script>
+  <script src="脚本/伴学与圈问交互.js?v=20261204"></script>
+  <script src="脚本/一对一板书渲染.js?v=20261204v2"></script>
+  <script src="脚本/一对一课堂控制.js?v=20261204v5"></script>
+  <script src="脚本/一对一拍题相机.js?v=20261204"></script>
+  <script src="脚本/作业批改主入口.js?v=20261204v3"></script>
+</body>
+</html>

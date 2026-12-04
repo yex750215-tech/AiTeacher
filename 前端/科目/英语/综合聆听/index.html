@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>威学100 - HKDSE 综合聆听 · 精听工坊</title>
+  <script>
+    (function () {
+      var s = Math.min((window.innerWidth - 48) / 2064, (window.innerHeight - 48) / 1264);
+      document.documentElement.style.setProperty('--tablet-scale', s > 0 ? s : 1);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../公共/样式/平板外壳.css?v=20261128">
+  <link rel="stylesheet" href="样式/基础与大厅.css?v=20261128">
+  <link rel="stylesheet" href="样式/精听工坊.css?v=20261128">
+  <link rel="stylesheet" href="样式/双源与特训.css?v=20261128">
+</head>
+<body>
+  <div id="tablet-device">
+    <div class="tablet-camera"></div>
+    <div class="tablet-sensor"></div>
+    <div class="tablet-btn-power"></div>
+    <div class="tablet-btn-vol-up"></div>
+    <div class="tablet-btn-vol-down"></div>
+    <div id="tablet-screen">
+      <div id="lst-toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- 平台公共基础能力 -->
+  <script src="../../../公共/语音包/语音包索引.js?v=20261128"></script>
+  <script src="../../../公共/脚本/老师语音.js?v=20261128"></script>
+  <script src="../../../公共/脚本/学习档案核心.js?v=20261128"></script>
+  <script src="../../../公共/脚本/AI接口核心.js?v=20261128"></script>
+  <script src="../../../公共/脚本/AI语音编解码.js?v=20261128"></script>
+  <script src="../../../公共/脚本/AI录音采集器.js?v=20261128"></script>
+  <script src="../../../公共/脚本/AI口语与学情接口.js?v=20261128"></script>
+
+  <!-- DSE 精听资源与特训数据 -->
+  <script src="数据/精听资源库_PartA.js?v=20261128"></script>
+  <script src="数据/精听资源库_PartB.js?v=20261128"></script>
+  <script src="数据/特训与词库数据.js?v=20261128"></script>
+
+  <!-- 页面与弹窗模板 -->
+  <script src="页面/大厅与资源库视图.js?v=20261128"></script>
+  <script src="页面/精听工坊视图.js?v=20261128"></script>
+  <script src="页面/双源实战视图.js?v=20261128"></script>
+  <script src="页面/特训与档案视图.js?v=20261128"></script>
+  <script src="页面/弹窗集合.js?v=20261128"></script>
+
+  <!-- 业务引擎与交互控制 -->
+  <script src="脚本/状态与存储引擎.js?v=20261128"></script>
+  <script src="脚本/声学与波形引擎.js?v=20261128"></script>
+  <script src="脚本/精听工坊交互.js?v=20261128"></script>
+  <script src="脚本/双源实战交互.js?v=20261128"></script>
+  <script src="脚本/特训与档案交互.js?v=20261128"></script>
+  <script src="脚本/主入口.js?v=20261128"></script>
+</body>
+</html>

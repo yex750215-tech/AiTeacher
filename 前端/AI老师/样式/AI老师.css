@@ -1,0 +1,114 @@
+/* AI老师主页专属样式 (AI老师/样式/AI老师.css) */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+.nav-tab-item {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.nav-tab-item:hover {
+  opacity: 1 !important;
+  transform: translateY(-1px);
+}
+
+.interactive-card {
+  cursor: pointer;
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.26s ease, filter 0.2s ease;
+}
+.interactive-card:hover {
+  transform: translateY(-4px) scale(1.012);
+  box-shadow: 0 16px 32px -10px rgba(72, 104, 168, 0.18);
+}
+.interactive-card:active {
+  transform: translateY(0) scale(0.988);
+}
+
+.cta-btn {
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, filter 0.2s ease;
+}
+.cta-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.04);
+  box-shadow: 0 12px 26px rgba(255, 130, 38, 0.36);
+}
+.cta-btn:active {
+  transform: scale(0.97);
+}
+
+.dock-icon-btn {
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.dock-icon-btn:hover {
+  transform: translateY(-8px) scale(1.08);
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.15));
+}
+.dock-icon-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+/* 教师对话气泡轻浮动画 */
+@keyframes bubbleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+.hero-bubble-2 { animation: bubbleFloat 4.8s ease-in-out infinite 0.7s; }
+
+/* Toast 提示 */
+#toast-msg {
+  position: fixed;
+  top: auto;
+  bottom: 24px;
+  left: 50%;
+  height: auto;
+  white-space: nowrap;
+  transform: translateX(-50%) translateY(100px);
+  background: rgba(30, 30, 36, 0.9);
+  color: white;
+  padding: 10px 22px;
+  border-radius: 20px;
+  font-size: 14px;
+  z-index: 999999;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+#toast-msg.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* 功能体验轻量弹窗 */
+#ai-tool-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 260;
+  background: rgba(20, 28, 48, 0.32);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+#ai-tool-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+#ai-tool-card {
+  width: 780px;
+  border-radius: 36px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 24px 64px rgba(44, 62, 108, 0.22);
+  padding: 36px 40px;
+  transform: scale(0.94) translateY(12px);
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#ai-tool-modal.active #ai-tool-card {
+  transform: scale(1) translateY(0);
+}
+#viewport-container { background-color: #ffffff; animation: pageScreenEnter 0.18s ease-out; }
+@keyframes pageScreenEnter { from { opacity: 0; } to { opacity: 1; } }

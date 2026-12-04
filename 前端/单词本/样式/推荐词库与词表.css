@@ -1,0 +1,646 @@
+/* 威学100 单词本模块 — 添加单词本推荐词库与词书词表详情页样式 (前端/单词本/样式/推荐词库与词表.css) */
+
+/* ==================== 视图 3：添加单词本（红色主题 + 全屏铺满 3 列词库网格） ==================== */
+.vocab-create-pill-btn {
+  height: 48px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #ff5d55 0%, #e53935 100%);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.vocab-create-pill-btn:hover {
+  background: linear-gradient(135deg, #f94b43 0%, #d32f2f 100%);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.vocab-create-pill-btn:active {
+  transform: scale(0.97);
+}
+
+#view-vocab-add .vocab-back-btn:hover {
+  background: #fff5f5;
+  border-color: rgba(229, 57, 53, 0.26);
+  color: #e53935;
+}
+
+.vocab-add-shell {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fffafa 0%, #f9fafa 100%);
+}
+
+.vocab-add-head-row {
+  padding: 20px 100px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.vocab-rec-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.vocab-rec-heading {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1f2329;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vocab-rec-heading::before {
+  content: '';
+  width: 5px;
+  height: 24px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff5d55 0%, #e53935 100%);
+}
+
+.vocab-rec-total-badge {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #fff1f2;
+  color: #e53935;
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+}
+
+.vocab-rec-search-box {
+  width: 340px;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #f9f6f6;
+  border: 1.5px solid #f2e8e8;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.16s ease;
+}
+
+.vocab-rec-search-box:focus-within {
+  background: #ffffff;
+  border-color: #f87171;
+  box-shadow: none;
+}
+
+.vocab-rec-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 17px;
+  color: #1f2329;
+  user-select: text;
+}
+
+.vocab-rec-search-input::placeholder {
+  color: #9ca3af;
+}
+
+.vocab-rec-tabs {
+  padding: 4px 100px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-bottom: 1px solid #f4ebeb;
+}
+
+.vocab-rec-tab {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid #f0eaea;
+  background: #faf7f7;
+  font-size: 16px;
+  font-weight: 500;
+  color: #5b6370;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+
+.vocab-rec-tab:hover {
+  background: #fff5f5;
+  color: #e53935;
+  border-color: #fecaca;
+}
+
+.vocab-rec-tab.active {
+  background: linear-gradient(135deg, #ff5d55 0%, #e53935 100%);
+  border-color: #e53935;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.vocab-rec-list-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 26px 100px 64px;
+  scrollbar-width: thin;
+  scrollbar-color: #ebc9c9 transparent;
+}
+
+.vocab-rec-list-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.vocab-rec-list-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.vocab-rec-list-scroll::-webkit-scrollbar-thumb {
+  background: #ebc9c9;
+  border-radius: 999px;
+}
+
+.vocab-rec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.vocab-rec-grid .vocab-loading-box,
+.vocab-rec-grid .vocab-empty-box {
+  grid-column: 1 / -1;
+}
+
+.vocab-rec-item {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #f2eaea;
+  box-shadow: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.vocab-rec-item:hover {
+  transform: translateY(-2px);
+  border-color: #fca5a5;
+  box-shadow: none;
+}
+
+.vocab-rec-cover {
+  width: 120px;
+  height: 160px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #f3f4f6;
+  border: 1px solid #f0ecec;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.vocab-rec-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vocab-rec-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+.vocab-rec-title {
+  font-size: 21px;
+  font-weight: 600;
+  color: #1f2329;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.vocab-rec-title:hover {
+  color: #e53935;
+}
+
+.vocab-rec-desc {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #7a8290;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.vocab-rec-bottom {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vocab-rec-count {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff5f5;
+  font-size: 15px;
+  font-weight: 500;
+  color: #d94848;
+}
+
+.vocab-rec-add-btn {
+  min-width: 96px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1.5px solid #e53935;
+  background: #ffffff;
+  color: #e53935;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.vocab-rec-add-btn:hover {
+  background: linear-gradient(135deg, #ff5d55 0%, #e53935 100%);
+  border-color: #e53935;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.vocab-rec-add-btn.added {
+  border: 1px solid #eceef2;
+  background: #f5f5f7;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.vocab-rec-add-btn.added:hover {
+  background: #fff5f5;
+  border-color: #fecaca;
+  color: #e53935;
+  box-shadow: none;
+}
+
+.vocab-load-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 28px 0 10px;
+}
+
+.vocab-load-more-btn {
+  height: 48px;
+  padding: 0 32px;
+  border-radius: 999px;
+  border: 1px solid #f0e4e4;
+  background: #ffffff;
+  color: #5b6370;
+  font-size: 19px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.vocab-load-more-btn:hover {
+  background: #fff5f5;
+  border-color: #fecaca;
+  color: #e53935;
+}
+
+#view-vocab-add .vocab-spinner {
+  border-top-color: #e53935;
+}
+
+/* ==================== 视图 4：单词本词表详情页（1:1 极简大字词表 + 悬浮隐藏释义） ==================== */
+.vocab-book-toolbar-pill {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid #e5e7ec;
+  background: #ffffff;
+  color: #1f2329;
+  font-size: 17px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.vocab-book-toolbar-pill:hover {
+  background: #f5f6f8;
+}
+
+.vocab-book-toolbar-pill.active {
+  background: #141517;
+  border-color: #141517;
+  color: #ffffff;
+}
+
+.vocab-book-words-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 200px 132px;
+  background: #ffffff;
+  scrollbar-width: thin;
+  scrollbar-color: #dce0e8 transparent;
+}
+
+.vocab-book-words-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.vocab-book-words-scroll::-webkit-scrollbar-thumb {
+  background: #dce0e8;
+  border-radius: 999px;
+}
+
+.vocab-book-content-col {
+  width: 100%;
+}
+
+.vocab-book-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0 32px;
+}
+
+.vocab-book-meta-name {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 700;
+  color: #141517;
+  letter-spacing: -0.3px;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vocab-book-total-text {
+  font-size: 20px;
+  font-weight: 400;
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+.vocab-word-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 25px 10px;
+  border-bottom: 1px solid #f0f2f5;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.vocab-word-row:hover {
+  background: #fafbfc;
+}
+
+.vocab-word-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.vocab-word-speak-btn {
+  width: 32px;
+  height: 36px;
+  margin-top: 2px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #e53935;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.vocab-word-speak-btn:hover {
+  color: #c62828;
+  transform: scale(1.1);
+}
+
+.vocab-word-speak-btn.playing {
+  color: #b71c1c;
+  transform: scale(1.16);
+}
+
+.vocab-word-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vocab-word-spelling {
+  font-size: 28px;
+  font-weight: 500;
+  color: #141517;
+  line-height: 1.28;
+  letter-spacing: -0.2px;
+}
+
+.vocab-word-meaning {
+  font-size: 20px;
+  line-height: 1.48;
+  color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vocab-word-meaning.masked {
+  display: inline-block;
+  width: fit-content;
+  min-width: 150px;
+  max-width: 100%;
+  padding: 2px 16px;
+  border-radius: 8px;
+  background: #f0f2f5;
+  color: transparent;
+  user-select: none;
+  position: relative;
+}
+
+.vocab-word-meaning.masked::after {
+  content: '点击查看释义';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  font-size: 16px;
+}
+
+.vocab-word-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.vocab-word-row:hover .vocab-word-actions {
+  opacity: 1;
+}
+
+.vocab-word-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #8c93a0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.vocab-word-icon-btn.danger:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #e53935;
+}
+
+/* 右下角悬浮黑色「隐藏释义」胶囊按钮 */
+.vocab-floating-mask-btn {
+  position: absolute;
+  right: 200px;
+  bottom: 50px;
+  z-index: 30;
+  height: 62px;
+  padding: 0 30px;
+  border-radius: 999px;
+  border: none;
+  background: #1b1c20;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: none;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.vocab-floating-mask-btn:hover {
+  background: #2b2d34;
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+.vocab-floating-mask-btn:active {
+  transform: scale(0.97);
+}
+
+.vocab-floating-mask-btn.active {
+  background: #141517;
+}
+
+.vocab-floating-mask-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==================== 空状态与加载态 ==================== */
+.vocab-empty-box {
+  padding: 110px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: #9ca3af;
+  text-align: center;
+}
+
+.vocab-empty-text {
+  font-size: 21px;
+  color: #8c93a0;
+}
+
+.vocab-empty-cta {
+  margin-top: 6px;
+  height: 50px;
+  padding: 0 32px;
+  border-radius: 999px;
+  border: none;
+  background: #141517;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.vocab-empty-cta:hover {
+  background: #2c2f36;
+}
+
+.vocab-loading-box {
+  padding: 64px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #6b7280;
+  font-size: 20px;
+}

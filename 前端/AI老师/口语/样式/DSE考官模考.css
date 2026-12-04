@@ -1,0 +1,220 @@
+/* ==================== 3. 全真四阶段 DSE 模考 (#view-mock-topics / lobby / exam / report) ==================== */
+#view-mock-topics, #view-mock-lobby {
+  padding: 32px 64px 30px;
+  gap: 20px;
+  background: #dfe5f2;
+}
+#view-mock-topics .topbar, #view-mock-lobby .topbar { margin-bottom: 0; }
+.mock-pick-btn {
+  height: 52px; border-radius: 10px; font-size: 19px; font-weight: 600;
+  cursor: pointer; transition: all .15s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+  background: #eff6ff; color: #2563eb; border: 1px solid #dbeafe;
+}
+.mock-pick-btn:hover {
+  background: #2563eb; color: #ffffff; border-color: #2563eb;
+}
+.mock-pick-btn.is-resume {
+  background: #2563eb; color: #ffffff; border-color: #2563eb;
+}
+.mock-pick-btn.is-resume:hover {
+  background: #1d4ed8; border-color: #1d4ed8; color: #ffffff;
+}
+.mock-pick-btn.is-done {
+  background: #ecfdf5; color: #059669; border-color: #bbf7d0;
+}
+.mock-pick-btn.is-done:hover {
+  background: #059669; color: #ffffff; border-color: #059669;
+}
+.mock-lobby-stage {
+  flex: 1; min-height: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.mock-lobby-panel {
+  width: 100%; max-width: 1200px; max-height: 100%;
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 28px;
+  padding: 32px 36px;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 4px 16px rgba(72, 104, 168, 0.045);
+  display: flex; flex-direction: column; gap: 22px;
+  overflow-y: auto; scrollbar-width: none; -ms-overflow-style: none;
+}
+.mock-lobby-panel::-webkit-scrollbar { display: none; }
+.sam-profile-card {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: 20px;
+  padding: 20px 26px; border-radius: 22px;
+  border: 1px solid #fae0b2;
+  background: linear-gradient(135deg, #fff8eb 0%, #ffebc6 100%);
+  flex-shrink: 0;
+}
+.sam-profile-main { display: flex; align-items: center; gap: 20px; flex: 1; min-width: 0; }
+.sam-profile-card img.sam-av {
+  width: 82px; height: 82px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+  border: 3px solid #ffffff; box-shadow: 0 2px 8px rgba(180, 105, 14, 0.07);
+}
+.sam-title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sam-name { font-size: 24px; font-weight: 800; color: #1f2937; }
+.sam-role-pill {
+  padding: 4px 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #f7cf86; color: #9a5408; font-size: 15.5px; font-weight: 700; white-space: nowrap;
+}
+.sam-desc { font-size: 16.5px; color: #7c4a12; line-height: 1.5; margin-top: 6px; }
+.mock-cfg-group {
+  border-radius: 22px;
+  background: #f6f9ff;
+  border: 1px solid #e1ecff;
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.mock-cfg-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-size: 20.5px; font-weight: 700; color: #1e293b;
+}
+.mock-cfg-sub { font-size: 16px; font-weight: 500; color: #64748b; }
+.mock-launch-bar {
+  margin-top: 4px;
+  display: flex; justify-content: center;
+  flex-shrink: 0;
+}
+.mock-launch-btn {
+  width: 100%; height: 64px; padding: 0 42px; font-size: 21px; border-radius: 999px;
+}
+.dse-select-box {
+  width: 100%; height: 48px; border-radius: 14px; border: 1.5px solid #dbe7fe;
+  padding: 0 14px; font-size: 16px; font-weight: 500; color: #2c2d2f;
+  background: #ffffff; outline: none; transition: border-color .16s ease;
+}
+.dse-select-box:focus { border-color: #4b83ff; }
+.dse-seg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.dse-seg-grid.three { grid-template-columns: repeat(3, 1fr); }
+.dse-opt-pill {
+  padding: 20px 22px; border-radius: 17px; border: 1.5px solid #e2ecff; background: #ffffff;
+  font-size: 20.5px; font-weight: 600; color: #616366; cursor: pointer; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  transition: all .16s ease;
+}
+.dse-opt-pill:hover { border-color: #b8d0ff; color: #2c2d2f; }
+.dse-opt-pill.active {
+  background: linear-gradient(135deg, #ebf3ff 0%, #dceaff 100%);
+  border-color: #6b9cff; color: #2457d6;
+  box-shadow: 0 2px 6px rgba(47, 99, 235, 0.06);
+}
+.opt-sub-txt { font-size: 16.5px; font-weight: 500; opacity: 0.82; }
+.dse-empty-box { background: rgba(255,255,255,.88); border-radius: 24px; padding: 40px 30px; text-align: center; border: 1.5px dashed #cbd5e1; line-height: 1.65; }
+.dse-mock-hist-card {
+  background: #f6f9ff; border-radius: 20px; padding: 16px 22px; margin-bottom: 12px;
+  border: 1px solid #e4efff;
+  display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+  transition: background .16s ease, border-color .16s ease;
+}
+.dse-mock-hist-card:hover { background: #edf4ff; border-color: #c7dcff; }
+.dse-level-pill { padding: 4px 12px; border-radius: 999px; background: #e8f1ff; color: #3563d8; font-size: 16px; font-weight: 600; }
+
+/* 四阶段模考实时考场 */
+.dse-exam-steps {
+  display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.86);
+  padding: 6px 14px; border-radius: 999px; border: 1.5px solid #fff;
+  box-shadow: 0 2px 8px rgba(72,104,168,.04);
+}
+.dse-step-tag { font-size: 16.5px; font-weight: 600; color: #8c95a6; padding: 5px 12px; border-radius: 999px; transition: .16s; }
+.dse-step-tag.active { background: linear-gradient(90deg, #5a8dff 0%, #2f63eb 100%); color: #fff; box-shadow: 0 2px 6px rgba(47,99,235,.09); }
+.dse-step-tag.done { color: #0e8a62; background: #eafbf3; }
+.dse-exam-clock {
+  font-size: 26px; font-weight: 800; color: #1d3458; background: rgba(255,255,255,.94);
+  padding: 7px 20px; border-radius: 999px; font-variant-numeric: tabular-nums;
+  border: 1.5px solid #fff; box-shadow: 0 2px 8px rgba(72,104,168,.045);
+}
+.dse-exam-clock.warn { color: #dc2626; background: #fff1f2; border-color: #fecdd3; }
+.dse-prep-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 20px; flex: 1; min-height: 0; }
+.dse-mpa-bullet { display: flex; gap: 10px; align-items: center; padding: 10px 13px; border-radius: 14px; background: #f6f9ff; border: 1px solid #e6efff; font-size: 16.5px; color: #334155; cursor: pointer; text-align: left; width: 100%; transition: .15s; }
+.dse-mpa-bullet.in-progress { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; font-weight: 600; }
+.dse-mpa-bullet.focused { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14); }
+.dse-mpa-bullet.done { background: #eafbf3; border-color: #a7f3d0; color: #065f46; font-weight: 600; }
+.dse-mpb-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; min-height: 0; }
+.dse-mpb-arena { width: 100%; justify-content: center; }
+.dse-mpb-arena-shell {
+  width: 100%; max-width: 1320px; flex: 0 1 auto; min-height: 0; display: flex; padding: 14px;
+}
+.dse-mpb-card {
+  width: 100%; min-height: 660px; max-height: 100%;
+  background: rgba(255,255,255,.97); border-radius: 28px; padding: 28px 34px;
+  border: 1.5px solid #fff;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+}
+.dse-mpb-examiner-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 16px 24px; border-radius: 20px;
+  background: linear-gradient(135deg, #fff8eb 0%, #ffecc9 100%);
+  border: 1px solid #fae0b2; flex-shrink: 0;
+}
+.dse-mpb-examiner-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.dse-mpb-sam-av {
+  width: 60px; height: 60px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+  border: 2.5px solid #ffffff; box-shadow: 0 2px 6px rgba(180, 105, 14, 0.07);
+}
+.dse-mpb-sam-title { font-size: 21px; font-weight: 800; color: #1f2937; line-height: 1.25; }
+.dse-mpb-sam-sub { font-size: 16.5px; color: #7c4a12; margin-top: 4px; }
+.dse-mpb-prompt-zone {
+  flex: 1; min-height: 310px;
+  background: linear-gradient(180deg, #fafcff 0%, #f5f9ff 100%);
+  border: 1px solid #e4efff; border-radius: 24px;
+  padding: 44px 56px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+  text-align: center;
+}
+.dse-mpb-question-wrap {
+  display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 980px;
+}
+.dse-mpb-question-text {
+  font-size: 40px; font-weight: 800; color: #0f172a; line-height: 1.36;
+}
+.dse-mpb-meta-row {
+  display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+}
+.dse-mpb-notice-pill {
+  padding: 9px 18px; border-radius: 14px;
+  background: #f1f5f9; border: 1px solid #e2e8f0;
+  font-size: 16.5px; font-weight: 600; color: #475569;
+}
+.dse-mpb-notice-pill.is-followup {
+  background: #fff7ed; border-color: #fed7aa; color: #c2410c;
+}
+.dse-mpb-replay-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 48px; padding: 0 24px; border-radius: 999px; font-size: 16px; font-weight: 700;
+}
+.dse-mpb-dock {
+  background: #f4f8ff; border: 1px solid #e1ecff; border-radius: 22px;
+  padding: 20px 28px; width: 100%; flex-shrink: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.dse-rep-panel {
+  background: rgba(255,255,255,.97); border-radius: 24px; padding: 26px 30px;
+  border: 1.5px solid #ffffff; box-shadow: 0 2px 10px rgba(72,104,168,.04);
+}
+.dse-mr-mod-title {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 23px; font-weight: 800; color: #0f172a;
+}
+.dse-mr-dot {
+  width: 10px; height: 26px; border-radius: 999px; display: inline-block; flex-shrink: 0;
+}
+.dse-mr-chips {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.dse-mr-review-box {
+  border-radius: 16px; padding: 18px 22px;
+  font-size: 18.5px; line-height: 1.68; color: #334155;
+}
+.dse-mr-review-box.blue { background: #f6f9ff; border: 1px solid #e1ecff; }
+.dse-mr-review-box.purple { background: #f8f5ff; border: 1px solid #e6ddfe; }
+.dse-mr-sample-box {
+  background: #f3fbf8; border: 1px solid #cbf3e2; border-radius: 16px;
+  padding: 20px 24px; font-size: 18.5px; line-height: 1.7; color: #1e293b;
+}
+

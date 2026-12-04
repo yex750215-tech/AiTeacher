@@ -1,0 +1,333 @@
+/* 宠物模块专属样式 (宠物/样式/宠物样式.css) */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap');
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+}
+
+/* 平板自适应视口容器 (设计稿标称尺寸 2000 x 1200) */
+#viewport-container {
+  width: 2000px;
+  height: 1200px;
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  background-color: #0f2015;
+  transition: opacity 0.16s ease-out;
+  animation: pageScreenEnter 0.18s ease-out;
+}
+@keyframes pageScreenEnter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+#viewport-container.page-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 顶部半透明毛玻璃胶囊 HUD (100%还原原型设计) */
+.pill-hud {
+  background: rgba(14, 34, 28, 0.62);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* 顶部半透明深色玻璃胶囊 (严格还原用户红框设计规范) */
+.topbar-pill {
+  background: rgba(10, 26, 48, 0.52);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+/* 左侧按键与全新 3D 图标微交互 */
+.side-icon-btn {
+  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.38));
+}
+.side-icon-btn:hover {
+  transform: translateY(-6px) scale(1.08);
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.52)) brightness(1.06);
+}
+.side-icon-btn:active {
+  transform: translateY(3px) scale(0.95);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.3));
+}
+
+/* 底部大投喂按钮：橙黄晶莹果冻质感 (100%还原原型设计) + 专属立体流光 */
+.btn-feed-jelly {
+  background: linear-gradient(180deg, #ffca28 0%, #ffa000 45%, #ff6f00 100%);
+  box-shadow: 0 14px 36px rgba(255, 111, 0, 0.55), inset 0 3px 4px rgba(255, 255, 255, 0.85), inset 0 -3px 8px rgba(191, 54, 12, 0.5);
+  border: 2px solid rgba(255, 250, 230, 0.8);
+  text-shadow: 0 2px 4px rgba(180, 60, 0, 0.4);
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-feed-jelly:hover {
+  transform: scale(1.035);
+  filter: brightness(1.06);
+  box-shadow: 0 18px 45px rgba(255, 111, 0, 0.7), inset 0 3px 4px rgba(255, 255, 255, 0.95);
+}
+.btn-feed-jelly:active {
+  transform: scale(0.97) translateY(2px);
+  box-shadow: 0 8px 20px rgba(255, 111, 0, 0.45);
+}
+
+/* 按钮高级流光动效 (Stream Light Shimmer Effect) */
+.btn-stream-light,
+.btn-feed-jelly {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+}
+.btn-stream-light::after,
+.btn-feed-jelly::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -120%;
+  width: 55%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 20%,
+    rgba(255, 255, 255, 0.75) 50%,
+    rgba(255, 255, 255, 0.98) 55%,
+    rgba(255, 255, 255, 0.75) 60%,
+    rgba(255, 255, 255, 0.2) 80%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  z-index: 4;
+  animation: btnStreamLightSweep 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.btn-stream-light:hover::after,
+.btn-feed-jelly:hover::after {
+  animation-duration: 1.8s;
+}
+.btn-stream-light > *,
+.btn-feed-jelly > * {
+  position: relative;
+  z-index: 5;
+}
+
+@keyframes btnStreamLightSweep {
+  0% {
+    left: -120%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  45% {
+    left: 180%;
+    opacity: 1;
+  }
+  46%, 100% {
+    left: 180%;
+    opacity: 0;
+  }
+}
+
+/* 对话气泡与指向萌兔的尾巴 (100%还原原型设计) */
+.speech-bubble {
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.28));
+  animation: bubbleFloat 4s ease-in-out infinite;
+}
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 14px 12px 0 12px;
+  border-style: solid;
+  border-color: #ffffff transparent transparent transparent;
+  display: block;
+  width: 0;
+}
+
+@keyframes bubbleFloat {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-8px); }
+}
+
+/* 抚摸光晕波纹 */
+@keyframes petRipple {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+.pet-ripple {
+  animation: petRipple 0.65s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+/* 飞行胡萝卜 */
+.flying-carrot {
+  position: absolute;
+  font-size: 38px;
+  pointer-events: none;
+  z-index: 60;
+  transition: all 0.72s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* 伴学档案与场景、伙伴、装扮右侧滑出弹窗 */
+#dangan-modal-overlay,
+#changjing-modal-overlay,
+#huoban-modal-overlay,
+#zhuangban-modal-overlay,
+#gonglue-modal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+#dangan-modal-overlay.active,
+#changjing-modal-overlay.active,
+#huoban-modal-overlay.active,
+#zhuangban-modal-overlay.active,
+#gonglue-modal-overlay.active {
+  pointer-events: auto;
+  opacity: 1;
+}
+#dangan-modal-card {
+  position: absolute;
+  top: 130px;
+  right: 36px;
+  width: 640px;
+  height: 844px;
+  transform: translateX(850px);
+  transition: transform 0.2s ease-out;
+  filter: drop-shadow(0 25px 60px rgba(0, 0, 0, 0.55));
+}
+#changjing-modal-card,
+#huoban-modal-card,
+#zhuangban-modal-card,
+#gonglue-modal-card {
+  position: absolute;
+  top: 110px;
+  right: 36px;
+  width: 660px;
+  height: 884px;
+  transform: translateX(850px);
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(0 25px 60px rgba(0, 0, 0, 0.55));
+}
+#dangan-modal-overlay.active #dangan-modal-card,
+#changjing-modal-overlay.active #changjing-modal-card,
+#huoban-modal-overlay.active #huoban-modal-card,
+#zhuangban-modal-overlay.active #zhuangban-modal-card,
+#gonglue-modal-overlay.active #gonglue-modal-card {
+  transform: translateX(0) !important;
+}
+
+/* 萌兔主角待机呼吸 + 轻微摇摆动画 (脚底为锚点，踩稳地面) */
+@keyframes bunnyIdleBreath {
+  0%, 100% { transform: scaleY(1) scaleX(1) rotate(0deg) translateY(0); }
+  25% { transform: scaleY(1.022) scaleX(0.986) rotate(-0.8deg) translateY(-2px); }
+  50% { transform: scaleY(1.005) scaleX(0.996) rotate(0deg) translateY(0); }
+  75% { transform: scaleY(1.022) scaleX(0.986) rotate(0.8deg) translateY(-2px); }
+}
+@keyframes bunnyIdleHop {
+  0%, 100% { transform: scaleY(1) scaleX(1) translateY(0); }
+  18% { transform: scaleY(0.94) scaleX(1.05) translateY(4px); }
+  42% { transform: scaleY(1.04) scaleX(0.96) translateY(-22px); }
+  62% { transform: scaleY(0.96) scaleX(1.03) translateY(2px); }
+  80% { transform: scaleY(1.02) scaleX(0.99) translateY(-6px); }
+}
+@keyframes bunnyIdleTilt {
+  0%, 100% { transform: rotate(0deg) scaleY(1); }
+  30% { transform: rotate(-3.5deg) scaleY(1.015) translateY(-2px); }
+  65% { transform: rotate(3deg) scaleY(1.015) translateY(-2px); }
+}
+@keyframes companionIdleBreath {
+  0%, 100% { transform: scaleY(1) scaleX(1) translateY(0); }
+  50% { transform: scaleY(1.03) scaleX(0.98) translateY(-3px); }
+}
+.bunny-idle-anim {
+  transform-origin: 50% 92%;
+  animation: bunnyIdleBreath 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+.bunny-idle-anim.quirk-hop {
+  animation: bunnyIdleHop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 1;
+}
+.bunny-idle-anim.quirk-tilt {
+  animation: bunnyIdleTilt 1.3s ease-in-out 1;
+}
+.companion-idle-anim {
+  transform-origin: 50% 90%;
+  animation: companionIdleBreath 3.1s ease-in-out infinite;
+  animation-delay: -1.2s;
+  will-change: transform;
+}
+
+/* 场景与伙伴网格自定义细腻滚动条 */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(140, 90, 50, 0.45);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 90, 50, 0.7);
+}
+
+/* 宠物长大蜕变庆祝特效 */
+@keyframes evolveSunburstSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes evolvePopIn {
+  0% { transform: scale(0.45) translateY(36px); opacity: 0; filter: brightness(2.2); }
+  58% { transform: scale(1.08) translateY(-10px); opacity: 1; filter: brightness(1.15); }
+  80% { transform: scale(0.97) translateY(3px); opacity: 1; filter: brightness(1); }
+  100% { transform: scale(1) translateY(0); opacity: 1; filter: brightness(1); }
+}
+@keyframes evolveGlowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+@keyframes stageMorphBurst {
+  0% { filter: drop-shadow(0 20px 45px rgba(0,0,0,0.4)) brightness(1); }
+  35% { filter: drop-shadow(0 0 60px rgba(255,213,79,0.95)) brightness(1.85); }
+  100% { filter: drop-shadow(0 20px 45px rgba(0,0,0,0.4)) brightness(1); }
+}
+.evolve-sunburst {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 224, 102, 0.28) 0deg 12deg,
+    rgba(255, 255, 255, 0) 12deg 24deg
+  );
+  animation: evolveSunburstSpin 18s linear infinite;
+}
+.evolve-pop-in {
+  animation: evolvePopIn 0.72s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+}
+.evolve-glow-pulse {
+  animation: evolveGlowPulse 2.4s ease-in-out infinite;
+}
+.bunny-morph-burst {
+  animation: stageMorphBurst 0.9s ease-out 1;
+}

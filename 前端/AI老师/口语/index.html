@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>威学100 - HKDSE Speaking Coach 智能DSE口语陪练</title>
+  <script>
+    (function () {
+      var s = Math.min((window.innerWidth - 48) / 2064, (window.innerHeight - 48) / 1264);
+      document.documentElement.style.setProperty('--tablet-scale', s > 0 ? s : 1);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../公共/样式/平板外壳.css?v=20261125">
+  <link rel="stylesheet" href="样式/基础样式.css?v=20261125">
+  <link rel="stylesheet" href="样式/首页.css?v=20261203d">
+  <link rel="stylesheet" href="样式/DSE话题训练.css?v=20261128">
+  <link rel="stylesheet" href="样式/DSE报告与韵律.css?v=20261128">
+  <link rel="stylesheet" href="样式/DSE考官模考.css?v=20261125">
+  <link rel="stylesheet" href="样式/日常对话.css?v=20261125">
+  <link rel="stylesheet" href="样式/日常报告列表.css?v=20261128">
+  <link rel="stylesheet" href="样式/日常报告详情.css?v=20261128">
+</head>
+<body>
+  <div id="tablet-device">
+    <div class="tablet-camera"></div>
+    <div class="tablet-sensor"></div>
+    <div class="tablet-btn-power"></div>
+    <div class="tablet-btn-vol-up"></div>
+    <div class="tablet-btn-vol-down"></div>
+    <div id="tablet-screen">
+      <div id="spk-toast" style="position:absolute;top:114px;left:50%;transform:translateX(-50%);z-index:200;display:none;background:rgba(15,23,42,.88);color:#fff;padding:12px 26px;border-radius:999px;font-size:18px;font-weight:700;box-shadow:0 6px 16px rgba(15,23,42,.12);"></div>
+    </div>
+  </div>
+
+  <!-- 公共基础能力 -->
+  <script src="../../公共/语音包/语音包索引.js?v=20261125"></script>
+  <script src="../../公共/脚本/老师语音.js?v=20261125"></script>
+  <script src="../../公共/脚本/学习档案核心.js?v=20261201"></script>
+  <script src="../../公共/脚本/DSE写作标准配置.js?v=20261125"></script>
+  <script src="../../公共/脚本/AI伴学与口语标准.js?v=20261125"></script>
+  <script src="../../公共/脚本/AI接口核心.js?v=20261125"></script>
+  <script src="../../公共/脚本/AI语音编解码.js?v=20261125"></script>
+  <script src="../../公共/脚本/AI录音采集器.js?v=20261125"></script>
+  <script src="../../公共/脚本/AI作业与写作接口.js?v=20261125"></script>
+  <script src="../../公共/脚本/AI口语与学情接口.js?v=20261125"></script>
+
+  <!-- 页面与弹窗模板挂载 -->
+  <script src="页面/首页视图.js?v=20261203d"></script>
+  <script src="页面/DSE话题/话题库页面.js?v=20261128"></script>
+  <script src="页面/DSE话题/话题实战工作台页面.js?v=20261128"></script>
+  <script src="页面/DSE话题/话题评分记录页面.js?v=20261128"></script>
+  <script src="页面/DSE话题/话题评分报告页面.js?v=20261128"></script>
+  <script src="页面/DSE模考/模考选题页面.js?v=20261128"></script>
+  <script src="页面/DSE模考/模考大厅页面.js?v=20261128"></script>
+  <script src="页面/DSE模考/模考记录页面.js?v=20261128"></script>
+  <script src="页面/DSE模考/模考考场页面.js?v=20261128"></script>
+  <script src="页面/DSE模考/模考报告页面.js?v=20261128"></script>
+  <script src="页面/日常对话/随口练大厅页面.js?v=20261128"></script>
+  <script src="页面/日常对话/情景选择页面.js?v=20261128"></script>
+  <script src="页面/日常对话/互动对话页面.js?v=20261128"></script>
+  <script src="页面/日常对话/同声传译页面.js?v=20261128"></script>
+  <script src="页面/日常对话/对话报告列表页面.js?v=20261128"></script>
+  <script src="页面/日常对话/对话报告详情页面.js?v=20261128"></script>
+  <script src="弹窗/难度选择弹窗.js?v=20261128"></script>
+  <script src="弹窗/定制命题弹窗.js?v=20261128"></script>
+
+  <!-- 语料与题库数据 -->
+  <script src="数据/日常语料数据.js?v=20261125"></script>
+  <script src="数据/DSE话题数据.js?v=20261125"></script>
+  <script src="数据/DSE模考数据.js?v=20261125"></script>
+
+  <!-- 业务引擎 -->
+  <script src="脚本/日常/日常对话引擎.js?v=20261125"></script>
+  <script src="脚本/DSE/DSE常量配置.js?v=20261125"></script>
+  <script src="脚本/DSE/PartA定制考卷与选角.js?v=20261128"></script>
+  <script src="脚本/DSE/PartA讨论推进引擎.js?v=20261128"></script>
+  <script src="脚本/DSE/韵律/发音词典与句级韵律.js?v=20261128"></script>
+  <script src="脚本/DSE/韵律/诊断标签与阶梯范句.js?v=20261128"></script>
+  <script src="脚本/DSE/韵律/韵律项与跟读对比.js?v=20261128"></script>
+  <script src="脚本/DSE/韵律/维度辅导与表达升级.js?v=20261128"></script>
+  <script src="脚本/DSE/韵律/结构诊断与报告修复.js?v=20261128"></script>
+  <script src="脚本/DSE/评分/客观指标与语法检测.js?v=20261128"></script>
+  <script src="脚本/DSE/评分/专项训练评分引擎.js?v=20261128"></script>
+  <script src="脚本/DSE/评分/全真模考评分引擎.js?v=20261128"></script>
+  <script src="脚本/DSE/评分/考场动态出题与降阶.js?v=20261128"></script>
+
+  <!-- 全局宿主与模块 UI -->
+  <script src="脚本/宿主上下文.js?v=20261125"></script>
+  <script src="脚本/DSE/语音控制器.js?v=20261125"></script>
+  <script src="脚本/DSE/韵律拆解与通用卡片.js?v=20261128"></script>
+  <script src="脚本/DSE/成绩单与历史记录界面.js?v=20261130"></script>
+  <script src="脚本/DSE/话题库与工作台界面.js?v=20261128"></script>
+  <script src="脚本/DSE/话题互动与短讲界面.js?v=20261130"></script>
+  <script src="脚本/DSE/模考大厅与记录界面.js?v=20261128"></script>
+  <script src="脚本/DSE/考官模考考场界面.js?v=20261130"></script>
+  <script src="脚本/DSE/DSE初始化.js?v=20261125"></script>
+  <script src="脚本/日常/日常对话交互.js?v=20261128"></script>
+  <script src="脚本/日常/同声传译与事件绑定.js?v=20261128"></script>
+  <script src="脚本/日常/日常报告详情交互.js?v=20261128"></script>
+  <script src="脚本/日常/日常历史列表交互.js?v=20261128"></script>
+  <script src="脚本/口语主入口.js?v=20261201"></script>
+</body>
+</html>

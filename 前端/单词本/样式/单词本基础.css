@@ -1,0 +1,448 @@
+/* 威学100 单词本模块 — 基础容器、顶栏、书本封面卡与全部单词本网格 (前端/单词本/样式/单词本基础.css) */
+
+#viewport-container {
+  background: #ffffff;
+  color: #1f2329;
+}
+
+.vocab-view {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+  color: #1f2329;
+}
+
+.vocab-view.active {
+  display: flex;
+  animation: vocabViewFade 0.18s ease-out;
+}
+
+@keyframes vocabViewFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.vocab-spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid #e5e7ec;
+  border-top-color: #141517;
+  animation: vocabSpin 0.75s linear infinite;
+}
+
+@keyframes vocabSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==================== 公共白底顶栏 ==================== */
+.vocab-topbar {
+  height: 92px;
+  padding: 0 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.vocab-topbar-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 26px;
+  font-weight: 600;
+  color: #1f2329;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  max-width: 56%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vocab-back-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgba(31, 35, 41, 0.08);
+  background: #ffffff;
+  color: #2c2d2f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(20, 35, 70, 0.06);
+  transition: all 0.2s ease;
+}
+
+.vocab-back-btn:hover {
+  background: #f0f5ff;
+  border-color: rgba(37, 99, 235, 0.22);
+  color: #1d4ed8;
+  transform: translateX(-2px);
+}
+
+.vocab-back-btn:active {
+  transform: scale(0.95);
+}
+
+.vocab-topbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ==================== 通用书本卡片（3:4 竖版封面、默认黄签、编辑态） ==================== */
+.vocab-book-card-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  user-select: none;
+}
+
+.vocab-book-card-wrap.dragging {
+  opacity: 0.45;
+  transform: scale(0.97);
+}
+
+.vocab-book-card-wrap.drag-over::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 22px;
+  border: 2.5px dashed #e53935;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.vocab-book-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #f3f4f6;
+  box-shadow: none;
+  transition: transform 0.18s ease;
+}
+
+.vocab-book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: none;
+}
+
+.vocab-book-card:active {
+  transform: scale(0.985);
+}
+
+#view-vocab-all.is-editing .vocab-book-card {
+  cursor: grab;
+}
+
+#view-vocab-all.is-editing .vocab-book-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* 自定义珊瑚红封面（同心圆装饰） */
+.vocab-book-card.is-custom {
+  background: linear-gradient(155deg, #ff635b 0%, #fb4e47 100%);
+}
+
+.vocab-custom-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.vocab-custom-ring-tl {
+  position: absolute;
+  top: -64px;
+  left: -58px;
+  width: 224px;
+  height: 224px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+}
+
+.vocab-custom-ring-br {
+  position: absolute;
+  right: -76px;
+  bottom: -68px;
+  width: 248px;
+  height: 248px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+}
+
+.vocab-custom-ring-br::after {
+  content: '';
+  position: absolute;
+  inset: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+}
+
+.vocab-custom-dot {
+  position: absolute;
+  left: 16%;
+  top: 56%;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.vocab-custom-title {
+  position: relative;
+  z-index: 2;
+  padding: 24px 62px 0 20px;
+  font-size: 21px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.96);
+  line-height: 1.38;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 官方词书封面图 */
+.vocab-book-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vocab-book-cover-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 82px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.12) 55%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vocab-renamed-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  max-width: calc(100% - 76px);
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: rgba(20, 22, 26, 0.62);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 3;
+}
+
+.vocab-book-count {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  z-index: 2;
+  font-size: 17px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+#view-vocab-all.is-editing .vocab-book-count {
+  display: none;
+}
+
+/* 默认燕尾黄签 */
+.vocab-default-ribbon {
+  position: absolute;
+  top: 0;
+  right: 16px;
+  width: 44px;
+  height: 36px;
+  background: #f5cc1b;
+  color: #1f2329;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 5px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  z-index: 4;
+  box-shadow: none;
+}
+
+/* 编辑态：左上角黑色删除圆钮 × */
+.vocab-book-delete-btn {
+  display: none;
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #141517;
+  color: #ffffff;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 8;
+  box-shadow: none;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.vocab-book-delete-btn svg {
+  pointer-events: none;
+}
+
+.vocab-book-delete-btn:hover {
+  background: #e53935;
+  transform: scale(1.08);
+}
+
+#view-vocab-all.is-editing .vocab-book-delete-btn {
+  display: inline-flex;
+}
+
+/* 编辑态：底部半透明操作栏「重命名 | 设为默认」 */
+.vocab-book-edit-bar {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  background: rgba(20, 22, 26, 0.58);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  z-index: 5;
+}
+
+#view-vocab-all.is-editing .vocab-book-edit-bar {
+  display: flex;
+}
+
+.vocab-edit-action-btn {
+  flex: 1;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.vocab-edit-action-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.vocab-edit-bar-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.42);
+  flex-shrink: 0;
+}
+
+/* ==================== 视图 2：全部单词本（6 列网格 + 排序|编辑） ==================== */
+.vocab-all-subbar {
+  padding: 2px 100px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.vocab-subbar-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 21px;
+  font-weight: 500;
+  color: #2c2d2f;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.vocab-subbar-btn:hover {
+  background: #f4f5f7;
+  color: #141517;
+}
+
+.vocab-subbar-btn:active {
+  transform: scale(0.97);
+}
+
+.vocab-subbar-sep {
+  width: 1px;
+  height: 18px;
+  background: #d5d9e2;
+}
+
+.vocab-all-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 100px 72px;
+}
+
+.vocab-all-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 22px;
+  row-gap: 26px;
+}
+
+.vocab-new-grid-card {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  background: #f7f8fa;
+  border: 1px solid #eceef2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: #1f2329;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.vocab-new-grid-card:hover {
+  background: #eff1f5;
+  border-color: #dce0e8;
+  transform: translateY(-3px);
+}
+
+.vocab-new-grid-card span {
+  font-size: 23px;
+  font-weight: 500;
+  color: #1f2329;
+}
+
+#view-vocab-all.is-editing .vocab-new-grid-card {
+  display: none;
+}

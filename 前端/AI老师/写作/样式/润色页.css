@@ -1,0 +1,185 @@
+/* ==================== 4. 润色后全文页面 ==================== */
+#view-polish {
+  flex-direction: column;
+  background: linear-gradient(180deg, #b8dafc 0%, #dcebfb 18%, #eef2f8 48%, #eef2f8 100%);
+}
+
+.polish-main-wrap {
+  flex: 1;
+  min-height: 0;
+  padding: 6px 40px 28px;
+  display: flex;
+}
+.polish-paper-card {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 16px 44px rgba(30, 58, 110, 0.08);
+  padding: 44px 74px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.polish-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.polish-essay-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.polish-speak-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: #f1f5f9;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.polish-speak-btn.playing,
+.polish-speak-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+.polish-word-count {
+  font-size: 22px;
+  color: #64748b;
+  margin-bottom: 30px;
+}
+
+/* 24格 中文作文稿纸方格 */
+.zuowen-grid {
+  width: 100%;
+  max-width: 1680px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.zuowen-row {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  border-top: 1.5px solid #cbd5e1;
+  border-bottom: 1.5px solid #cbd5e1;
+  border-left: 1.5px solid #cbd5e1;
+  background: #ffffff;
+}
+.zuowen-cell {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 400;
+  color: #1e293b;
+  border-right: 1px dashed #cbd5e1;
+  transition: background 0.22s ease;
+}
+.zuowen-cell:last-child {
+  border-right: 1.5px solid #cbd5e1;
+  border-right-style: solid;
+}
+.zuowen-cell.highlighted {
+  background: #dbeafe;
+  color: #0f172a;
+}
+.zuowen-badge-cell {
+  height: 64px;
+  border-right: 1.5px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  background: #ffffff;
+}
+.polish-point-chip {
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font-size: 22px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 6px 10px;
+  border-radius: 10px;
+  transition: background 0.16s, transform 0.14s;
+}
+.polish-point-chip:hover,
+.polish-point-chip.active {
+  background: #dbeafe;
+}
+.polish-point-chip.inline-chip {
+  font-size: 18px;
+  line-height: 24px;
+  height: 28px;
+  padding: 0 11px;
+  margin: 0 6px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  vertical-align: 3px;
+}
+.polish-point-chip.inline-chip.active,
+.polish-point-chip.inline-chip:hover {
+  background: #dbeafe;
+  border-color: #60a5fa;
+}
+.polish-chip-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* 英文横线润色纸 */
+.english-ruled-paper {
+  width: 100%;
+  max-width: 1520px;
+  border-radius: 18px;
+  padding: 22px 36px 26px;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  color: #1e293b;
+}
+.english-ruled-lines {
+  position: relative;
+  font-size: 28px;
+  line-height: 58px;
+}
+.english-ruled-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.english-rule-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: #dbe3ee;
+}
+.english-ruled-text {
+  position: relative;
+  z-index: 2;
+}
+.en-highlight-span {
+  border-radius: 8px;
+  padding: 2px 6px;
+  transition: background 0.2s;
+}
+.en-highlight-span.active {
+  background: #dbeafe;
+}

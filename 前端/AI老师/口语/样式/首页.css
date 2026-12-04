@@ -1,0 +1,407 @@
+/* ==================== 1. 首页 (#view-home · 对齐平板首页 / AI老师 双栏透光玻璃 Bento 规范) ==================== */
+#view-home {
+  padding: 40px 100px 56px;
+  justify-content: flex-start;
+  background: #dfe5f2;
+}
+
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 60px;
+  flex-shrink: 0;
+}
+
+.home-header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.home-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 18px;
+}
+
+/* 与首页 / AI老师完全一致的 1800px 黄金双栏比例 */
+.home-bento-layout {
+  width: 1800px;
+  height: 820px;
+  display: flex;
+  gap: 28px;
+}
+
+/* 首页同款双层透光玻璃外框 */
+.home-glass-shell {
+  border-radius: 36px;
+  background: rgba(255, 255, 255, 0.42);
+  padding: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.home-shell-left {
+  width: 1036px;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.home-shell-right {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* 通用交互卡片基类（轻交互、弱投影） */
+.home-card {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+  transition: transform .24s cubic-bezier(.34, 1.56, .64, 1), box-shadow .24s ease, filter .2s ease;
+}
+
+.home-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(72, 104, 168, 0.08);
+}
+
+.home-card:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.home-card:focus-visible {
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.24);
+}
+
+/* ==================== 左侧旗舰主卡：全真 DSE 模考 ==================== */
+.home-card.home-hero-card {
+  width: 100%;
+  height: 100%;
+  padding: 48px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-image: linear-gradient(128deg, #e2fdfb 0%, #c8e9ff 42%, #b0cefe 76%, #eef5ff 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+/* 柔和菱格透光肌理（自然融入背景，无生硬截断边） */
+.home-hero-lattice {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.22) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.22) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.16) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.16) 25%, transparent 25%);
+  background-position: 28px 0, 28px 0, 0 0, 0 0;
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 68% 54%, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 78%);
+  mask-image: radial-gradient(ellipse 68% 72% at 68% 54%, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 78%);
+}
+
+.home-hero-glow {
+  position: absolute;
+  right: 40px;
+  top: -50px;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.34);
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home-hero-glass-pill {
+  position: absolute;
+  top: 34px;
+  right: 36px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid #ffffff;
+  color: #4f72c9;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.home-hero-art {
+  position: absolute;
+  right: 44px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 356px;
+  height: 334px;
+  pointer-events: none;
+  z-index: 1;
+  transition: transform .32s cubic-bezier(.22, 1, .36, 1);
+}
+
+.home-card.home-hero-card:hover .home-hero-art {
+  transform: translateY(calc(-50% - 4px)) scale(1.03);
+}
+
+.home-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+}
+
+.home-hero-badges {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.home-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 20px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22c9e6 0%, #3b82f6 100%);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.14);
+}
+
+.home-hero-title {
+  margin: 0;
+  font-size: 58px;
+  font-weight: 700;
+  color: #1d3458;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+}
+
+.home-hero-desc {
+  margin: 18px 0 0;
+  font-size: 24px;
+  font-weight: 400;
+  color: #416188;
+  line-height: 1.5;
+}
+
+.home-hero-points {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 21px;
+  color: #325178;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.home-point-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-point-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.home-point-dot.blue   { background: #3b82f6; }
+.home-point-dot.cyan   { background: #0ea5e9; }
+.home-point-dot.indigo { background: #6366f1; }
+
+.home-point-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(80, 116, 162, 0.34);
+}
+
+.home-hero-action {
+  margin-top: 48px;
+}
+
+.home-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 68px;
+  padding: 0 26px 0 36px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffaa2b 0%, #ff8b26 52%, #ff6d24 100%);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(255, 126, 36, 0.16);
+  transition: filter .2s ease, transform .22s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.home-card.home-hero-card:hover .home-hero-cta {
+  filter: brightness(1.04);
+  transform: translateX(2px);
+}
+
+.home-hero-cta-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==================== 右侧双卡：DSE 话题练习 & 每日随口练 ==================== */
+.home-card.home-sub-card,
+.home-card.card-daily {
+  flex: 1;
+  padding: 34px 36px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(64, 104, 172, 0.04);
+}
+
+.home-card.home-sub-card.warm {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 247, 237, 0.96) 58%, rgba(255, 234, 210, 0.94) 100%);
+}
+
+.home-card.card-daily {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(242, 247, 255, 0.96) 58%, rgba(222, 236, 255, 0.94) 100%);
+}
+
+.home-sub-watermark {
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 216px;
+  height: 216px;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+
+.home-card.home-sub-card:hover .home-sub-watermark,
+.home-card.card-daily:hover .home-sub-watermark {
+  transform: translateY(-50%) scale(1.04);
+}
+
+.home-sub-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.home-squircle {
+  width: 72px;
+  height: 72px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.home-squircle.warm-sq {
+  background: #f7e2ce;
+  box-shadow: 0 3px 10px rgba(255, 148, 72, 0.1);
+}
+
+/* 首页同款 AI 灵动球徽章 */
+.home-orb-badge {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+}
+
+.home-orb-ring-img,
+.home-orb-grad-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.home-orb-eye {
+  position: absolute;
+  top: 24px;
+  width: 7.5px;
+  height: 13px;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.home-orb-eye.left  { left: 24px; }
+.home-orb-eye.right { right: 24px; }
+
+.home-sub-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.home-sub-pill.warm {
+  background: rgba(255, 138, 52, 0.14);
+  color: #d95d16;
+}
+
+.home-sub-pill.blue {
+  background: #e3edff;
+  color: #3b66df;
+}
+
+.home-sub-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.home-sub-text {
+  min-width: 0;
+}
+
+.home-sub-title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  color: #2c2d2f;
+  line-height: 1.24;
+}
+
+.home-sub-desc {
+  margin: 10px 0 0;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.home-card.home-sub-card.warm .home-sub-desc { color: #837466; }
+.home-card.card-daily .home-sub-desc { color: #6d7b91; }

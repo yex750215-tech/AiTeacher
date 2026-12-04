@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="CalculatorIcon">
+<rect id="BackLayer" x="10" y="3" width="38" height="44" rx="11" transform="rotate(6 29 25)" fill="#AFC2FB"/>
+<rect id="BodyLayer" x="5" y="4" width="38" height="44" rx="11" fill="url(#calc_body_grad)"/>
+<rect id="ScreenLayer" x="11" y="10" width="26" height="10" rx="4" fill="#EEF4FF"/>
+<rect id="ScreenTextBar" x="23" y="13.5" width="11" height="3" rx="1.5" fill="#7D9DF9"/>
+<rect x="11" y="24" width="6.5" height="5.5" rx="2" fill="white" fill-opacity="0.85"/>
+<rect x="20.75" y="24" width="6.5" height="5.5" rx="2" fill="white" fill-opacity="0.85"/>
+<rect x="30.5" y="24" width="6.5" height="5.5" rx="2" fill="white" fill-opacity="0.85"/>
+<rect x="11" y="31.5" width="6.5" height="5.5" rx="2" fill="white" fill-opacity="0.85"/>
+<rect x="20.75" y="31.5" width="6.5" height="5.5" rx="2" fill="white" fill-opacity="0.85"/>
+<rect x="11" y="39" width="6.5" height="5.5" rx="2" fill="white" fill-opacity="0.85"/>
+<rect x="20.75" y="39" width="6.5" height="5.5" rx="2" fill="white" fill-opacity="0.85"/>
+<rect x="30.5" y="31.5" width="6.5" height="13" rx="2.5" fill="white" fill-opacity="0.96"/>
+</g>
+<defs>
+<linearGradient id="calc_body_grad" x1="8" y1="6" x2="40" y2="46" gradientUnits="userSpaceOnUse">
+<stop stop-color="#84A2FF"/>
+<stop offset="1" stop-color="#4A74F5"/>
+</linearGradient>
+</defs>
+</svg>

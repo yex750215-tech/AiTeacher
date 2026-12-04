@@ -1,0 +1,1167 @@
+/* 威学100 查词模块 — 单词详情页（1:1 还原参考图1）与文本翻译结果页 (前端/查词/样式/词典与翻译.css) */
+
+/* ==================== 单词详情页 ==================== */
+#view-word {
+  background: #ffffff;
+}
+
+.word-topbar-flat {
+  height: 92px;
+  padding: 0 56px;
+  background: #ffffff;
+  border-bottom: none;
+}
+
+.word-scroll-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 68px 128px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.word-content-col {
+  width: 100%;
+  max-width: 1864px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* 顶部延续搜索框（参考图1：全圆角胶囊 + 仅右侧清空圆钮） */
+.detail-search-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.detail-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 68px;
+  padding: 0 20px 0 30px;
+  border-radius: 999px;
+  background: #f5f6f8;
+  border: 1.5px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.detail-search-bar:focus-within {
+  background: #ffffff;
+  border-color: #d1d5db;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.detail-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 500;
+  color: #1f2329;
+  user-select: text;
+}
+
+.detail-search-input::placeholder {
+  color: #9ca3af;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.detail-clear-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #d5d9e0;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.16s ease;
+}
+
+.detail-clear-circle:hover {
+  background: #9ca3af;
+}
+
+/* 单词大标题 + 英/美音标发音抬头 */
+.word-hero-header {
+  margin-top: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #f0f2f5;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+}
+
+.word-hero-title {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.4px;
+  color: #1f2329;
+  user-select: text;
+}
+
+/* 音标与发音胶囊（英/美浅灰胶囊 + 珊瑚红喇叭） */
+.word-phonetics-row {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.phonetic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: #f5f6f8;
+  border: 1px solid #eceef2;
+  color: #2c2d2f;
+  font-size: 20px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.phonetic-label {
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.phonetic-ipa {
+  color: #1f2329;
+  font-weight: 500;
+}
+
+.phonetic-pill:hover {
+  background: #eef0f4;
+  border-color: #e2e5eb;
+}
+
+.phonetic-pill.playing {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #be123c;
+}
+
+.phonetic-pill.playing .phonetic-label,
+.phonetic-pill.playing .phonetic-ipa {
+  color: #be123c;
+}
+
+.phonetic-speaker {
+  color: #eb4242;
+  display: inline-flex;
+  align-items: center;
+}
+
+.phonetic-pill.playing .phonetic-speaker {
+  animation: speakerPulse 0.7s ease-in-out infinite;
+}
+
+@keyframes speakerPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+
+/* 单词详情分区 */
+.word-section {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid #f0f2f5;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.word-section.concise-section {
+  margin-top: 26px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.word-section-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2329;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.word-section-title-bar {
+  width: 5px;
+  height: 24px;
+  border-radius: 4px;
+  background: #2563eb;
+}
+
+/* 简明释义行 */
+.def-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.def-row {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.def-pos {
+  width: 72px;
+  flex-shrink: 0;
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 500;
+  color: #8c93a0;
+}
+
+.def-meaning {
+  flex: 1;
+  font-size: 22px;
+  line-height: 1.65;
+  color: #1f2329;
+  font-weight: 500;
+  user-select: text;
+}
+
+.word-vocab-tags {
+  padding-left: 96px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.word-vocab-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 14px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 0.4px;
+  line-height: 1.4;
+}
+
+.word-vocab-tag.vocab-c0 { background: #ea534b; }
+.word-vocab-tag.vocab-c1 { background: #f0ab00; }
+.word-vocab-tag.vocab-c2 { background: #00a2eb; }
+.word-vocab-tag.vocab-c3 { background: #00a08d; }
+
+.word-forms-row {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.word-forms-label {
+  width: 72px;
+  flex-shrink: 0;
+  font-size: 20px;
+  color: #8c93a0;
+}
+
+.word-forms-values {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 18px;
+  font-size: 20px;
+  color: #4b5563;
+}
+
+.word-form-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 20px;
+  color: #2b6be6;
+  cursor: pointer;
+}
+
+.word-form-link:hover {
+  text-decoration: underline;
+}
+
+/* 真题例句筛选标签 */
+.example-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.example-filter-chip {
+  padding: 6px 20px;
+  border-radius: 999px;
+  border: none;
+  background: #f4f5f7;
+  color: #4b5563;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.example-filter-chip.active {
+  background: #eb4242;
+  color: #ffffff;
+}
+
+.example-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.example-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.example-play-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #eb4242;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.example-play-btn:hover {
+  background: #fff1f2;
+  transform: scale(1.06);
+}
+
+.example-texts {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.example-en {
+  font-size: 22px;
+  line-height: 1.5;
+  color: #1f2329;
+  font-weight: 500;
+  user-select: text;
+}
+
+.example-en .kw-hl {
+  color: #eb4242;
+  font-weight: 600;
+}
+
+.example-zh {
+  font-size: 20px;
+  line-height: 1.5;
+  color: #6b7280;
+  user-select: text;
+}
+
+.example-source {
+  font-size: 18px;
+  color: #9ca3af;
+}
+
+.word-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.word-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 22px;
+  border-radius: 999px;
+  border: none;
+  background: #f5f6f8;
+  color: #6b7280;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.word-more-btn:hover {
+  background: #eceef2;
+  color: #1f2329;
+}
+
+/* 英英释义 */
+.en-def-group-pos {
+  font-size: 21px;
+  font-style: italic;
+  color: #4b5563;
+  margin-bottom: 4px;
+}
+
+.en-def-item {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 21px;
+  line-height: 1.65;
+  color: #1f2329;
+  user-select: text;
+}
+
+.en-def-num {
+  width: 24px;
+  flex-shrink: 0;
+  font-size: 20px;
+  color: #9ca3af;
+}
+
+/* 同近义词 */
+.synonym-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.synonym-row {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  font-size: 21px;
+}
+
+.synonym-meaning {
+  color: #374151;
+  line-height: 1.55;
+}
+
+.synonym-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+.synonym-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: #3b78e7;
+  font-size: 21px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.synonym-link:hover {
+  text-decoration: underline;
+}
+
+.synonym-sep {
+  color: #cbd5e1;
+  margin: 0 8px;
+  font-size: 20px;
+}
+
+/* 词组短语（参考图1：竖排数字列表） */
+.phrase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.phrase-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 2px 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.phrase-item:hover .phrase-en {
+  text-decoration: underline;
+}
+
+.phrase-num {
+  width: 24px;
+  flex-shrink: 0;
+  font-size: 20px;
+  color: #9ca3af;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.phrase-en {
+  font-size: 22px;
+  font-weight: 500;
+  color: #2b6be6;
+}
+
+.phrase-zh {
+  font-size: 20px;
+  color: #4b5563;
+  margin-top: 4px;
+}
+
+/* 词源（参考图1：白底编号列表） */
+.etymology-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.etymology-num {
+  width: 24px;
+  flex-shrink: 0;
+  font-size: 20px;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+.etymology-body {
+  flex: 1;
+}
+
+.etymology-word {
+  font-size: 22px;
+  font-weight: 600;
+  color: #eb4242;
+  margin-bottom: 6px;
+}
+
+.etymology-text {
+  font-size: 21px;
+  line-height: 1.7;
+  color: #374151;
+  user-select: text;
+}
+
+.word-bottom-end {
+  text-align: center;
+  color: #cbd5e1;
+  font-size: 18px;
+  padding: 40px 0 8px;
+}
+
+/* ==================== 文本翻译页 ==================== */
+#view-translate {
+  background: #f6f8fc;
+}
+
+.trans-scroll-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 64px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.trans-main-col {
+  width: 100%;
+  max-width: 1520px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.trans-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+}
+
+.trans-card {
+  background: #ffffff;
+  border-radius: 30px;
+  padding: 26px 32px;
+  border: 1.5px solid #ebeff6;
+  box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+}
+
+.trans-card.target-card {
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+  border-color: #dbeafe;
+}
+
+.trans-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f1f4f9;
+  margin-bottom: 18px;
+}
+
+.trans-lang-tag {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.trans-card-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.trans-tool-pill {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  font-size: 18px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.trans-tool-pill:hover {
+  border-color: #93c5fd;
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+.trans-source-textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 220px;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 28px;
+  line-height: 1.6;
+  color: #1f2329;
+  user-select: text;
+}
+
+.trans-source-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.trans-target-output {
+  flex: 1;
+  font-size: 29px;
+  line-height: 1.65;
+  color: #111827;
+  font-weight: 500;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+.trans-clickable-word {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 0 2px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.trans-clickable-word:hover {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* 候选英文词 / 重点词汇卡 */
+.trans-words-card {
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 24px 32px;
+  border: 1px solid #edf0f6;
+}
+
+.trans-words-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.trans-word-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: #f8fafd;
+  border: 1px solid #eef2f8;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.trans-word-item:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  transform: translateY(-2px);
+}
+
+.trans-word-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.trans-word-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.trans-word-text {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+.trans-word-ipa {
+  font-size: 19px;
+  color: #64748b;
+}
+
+.trans-word-def {
+  font-size: 20px;
+  color: #374151;
+}
+
+/* ==================== 记忆法（独立文字 / 图片 / 音频 / 视频 + 切换显示） ==================== */
+.mnemonic-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.mnemonic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: none;
+  background: #f4f5f7;
+  color: #4b5563;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.mnemonic-chip:hover {
+  background: #eaecef;
+}
+
+.mnemonic-chip.active {
+  background: #eb4242;
+  color: #ffffff;
+}
+
+.mnemonic-chip-del {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  background: rgba(15, 23, 42, 0.1);
+  color: inherit;
+}
+
+.mnemonic-chip.active .mnemonic-chip-del {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.mnemonic-stage {
+  margin-top: 4px;
+}
+
+.mnemonic-text-card {
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid #eef0f5;
+  font-size: 20px;
+  line-height: 1.72;
+  color: #2c2d2f;
+  user-select: text;
+}
+
+.mnemonic-image-wrap {
+  display: inline-flex;
+  max-width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #eef0f5;
+  background: #fafafa;
+}
+
+.mnemonic-media-img {
+  display: block;
+  max-width: 660px;
+  max-height: 360px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.mnemonic-audio-card {
+  max-width: 680px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid #eef0f5;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mnemonic-audio-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.mnemonic-audio-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #d51a1b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mnemonic-audio-player {
+  width: 100%;
+  height: 44px;
+}
+
+.mnemonic-video-wrap {
+  max-width: 640px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid #e2e8f0;
+}
+
+.mnemonic-video-player {
+  display: block;
+  width: 100%;
+  max-height: 380px;
+}
+
+.mnemonic-empty-box {
+  padding: 18px 22px;
+  border-radius: 16px;
+  border: 1.5px dashed #dce3ee;
+  background: #fafbfd;
+  color: #7c8596;
+  font-size: 18px;
+}
+
+/* 上传记忆法弹窗 & 图片大图预览 */
+.mnemonic-modal-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 120;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.mnemonic-modal-mask.open {
+  display: flex;
+}
+
+.mnemonic-modal-card {
+  width: min(760px, 94%);
+  background: #ffffff;
+  border-radius: 26px;
+  padding: 26px 32px 28px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mnemonic-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mnemonic-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mnemonic-modal-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1f2329;
+}
+
+.mnemonic-modal-word {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #fff5f5;
+  color: #d51a1b;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.mnemonic-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mnemonic-type-tabs {
+  display: flex;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #f4f6fa;
+}
+
+.mnemonic-type-tab {
+  flex: 1;
+  height: 44px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: #4b5563;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.mnemonic-type-tab.active {
+  background: #d51a1b;
+  color: #ffffff;
+}
+
+.mnemonic-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mnemonic-field-label {
+  font-size: 16px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.mnemonic-title-input {
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  font-size: 18px;
+  color: #1f2329;
+  outline: none;
+}
+
+.mnemonic-title-input:focus {
+  border-color: #d51a1b;
+}
+
+.mnemonic-panel {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mnemonic-panel.active {
+  display: flex;
+}
+
+.mnemonic-textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1.5px solid #e2e8f0;
+  font-family: inherit;
+  font-size: 19px;
+  line-height: 1.6;
+  color: #1f2329;
+  resize: vertical;
+  outline: none;
+}
+
+.mnemonic-textarea:focus {
+  border-color: #d51a1b;
+}
+
+.mnemonic-dropzone {
+  padding: 28px 20px;
+  border-radius: 16px;
+  border: 2px dashed #cbd5e1;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.mnemonic-dropzone:hover {
+  border-color: #d51a1b;
+  background: #fff5f5;
+}
+
+.mnemonic-drop-title {
+  font-size: 19px;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.mnemonic-drop-sub {
+  font-size: 16px;
+  color: #6b7280;
+}
+
+.mnemonic-upload-preview {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.mnemonic-upload-preview img,
+.mnemonic-upload-preview video {
+  max-width: 100%;
+  max-height: 220px;
+  border-radius: 10px;
+}
+
+.mnemonic-upload-preview audio {
+  width: 100%;
+}
+
+.mnemonic-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.mnemonic-btn-cancel {
+  height: 48px;
+  padding: 0 26px;
+  border-radius: 12px;
+  border: 1.5px solid #d1d5db;
+  background: #ffffff;
+  color: #374151;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mnemonic-btn-save {
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 12px;
+  border: none;
+  background: #d51a1b;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mnemonic-btn-save:hover {
+  background: #b91c1c;
+}
+
+.mnemonic-lightbox-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 140;
+  background: rgba(10, 14, 22, 0.86);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+}
+
+.mnemonic-lightbox-mask.open {
+  display: flex;
+}
+
+.mnemonic-lightbox-mask img {
+  max-width: 90%;
+  max-height: 88%;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.mnemonic-lightbox-close {
+  position: absolute;
+  top: 28px;
+  right: 34px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 22px;
+  cursor: pointer;
+}

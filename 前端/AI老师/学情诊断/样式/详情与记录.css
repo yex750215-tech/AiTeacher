@@ -1,0 +1,180 @@
+/* ==================== 5. 查看作业详情页 (#view-detail — Bento 三栏画廊风格) ==================== */
+.detail-workspace {
+  position: relative; z-index: 5; flex: 1; min-height: 0; padding: 20px 100px 36px;
+  display: flex; gap: 22px;
+}
+.detail-left-shell { width: 184px; flex-shrink: 0; padding: 14px; display: flex; }
+.detail-left-rail {
+  flex: 1; min-height: 0; border-radius: 24px; background: rgba(255,255,255,0.94);
+  padding: 16px 10px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.detail-pages-count { font-size: 19px; font-weight: 600; color: #2c2d2f; }
+#detail-pages-rail { display: flex; flex-direction: column; gap: 14px; overflow-y: auto; width: 100%; align-items: center; }
+.detail-page-thumb {
+  position: relative; width: 124px; height: 156px; border-radius: 16px; padding: 0; overflow: hidden;
+  border: 3px solid transparent; background: #fff; cursor: pointer; box-shadow: 0 6px 16px rgba(72,104,168,0.1);
+}
+.detail-page-thumb.active { border-color: #5173cd; box-shadow: 0 8px 20px rgba(81,115,205,0.24); }
+.detail-page-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.detail-page-num {
+  position: absolute; right: 6px; bottom: 6px; padding: 2px 8px; border-radius: 6px;
+  background: rgba(15,23,42,0.68); color: #fff; font-size: 14px; font-weight: 700;
+}
+
+.detail-center-shell { flex: 1.05; min-width: 0; padding: 14px; display: flex; }
+.detail-center-pane { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.detail-paper-stage {
+  flex: 1; min-height: 0; border-radius: 24px;
+  background: linear-gradient(145deg, #dce5f2 0%, #cad5e8 100%);
+  border: 1px solid rgba(255,255,255,0.85);
+  display: flex; align-items: center; justify-content: center; padding: 18px; position: relative; overflow: hidden;
+}
+.detail-paper-wrap { position: relative; max-height: 100%; max-width: 100%; display: inline-flex; }
+#detail-paper-img { max-height: 850px; max-width: 100%; border-radius: 12px; display: block; box-shadow: 0 14px 36px rgba(30,58,138,0.22); }
+#detail-boxes-layer { position: absolute; inset: 0; }
+.detail-q-box {
+  position: absolute; border-radius: 10px; border: 2.5px solid #ef4444; background: rgba(239,68,68,0.08);
+  cursor: pointer; transition: 0.16s; padding: 0;
+}
+.detail-q-box.right { border-color: #22c55e; background: rgba(34,197,94,0.08); }
+.detail-q-box.active { border-width: 3.5px; box-shadow: 0 0 0 4px rgba(59,130,246,0.28); }
+.detail-q-num {
+  position: absolute; top: -14px; left: -12px; width: 28px; height: 28px; border-radius: 50%;
+  background: #ef4444; color: #fff; font-size: 15px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.detail-q-box.right .detail-q-num { background: #22c55e; }
+.detail-q-mark { position: absolute; right: 8px; bottom: 6px; font-size: 20px; font-weight: 900; color: #ef4444; }
+.detail-q-box.right .detail-q-mark { color: #16a34a; }
+.detail-speaking-pill {
+  position: absolute; right: 20px; bottom: 18px; padding: 8px 18px; border-radius: 999px;
+  background: rgba(15,23,42,0.82); color: #fff; font-size: 18px; font-weight: 600;
+  display: none; align-items: center; gap: 8px;
+}
+.detail-speaking-pill.visible { display: inline-flex; }
+.detail-summary-bar {
+  height: 64px; border-radius: 20px; background: #ffffff; border: 1px solid #e6efff; padding: 0 26px;
+  display: flex; align-items: center; font-size: 21px; font-weight: 600; color: #2c2d2f;
+}
+.sum-blue { color: #5173cd; margin: 0 6px; font-weight: 800; }
+.sum-red { color: #e11d48; margin: 0 6px; font-weight: 800; }
+
+.detail-right-shell { flex: 1; min-width: 0; padding: 14px; display: flex; }
+.detail-right-pane {
+  flex: 1; min-width: 0; border-radius: 24px; background: #ffffff;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.detail-right-scroll { flex: 1; overflow-y: auto; padding: 24px 30px; }
+.detail-right-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.detail-head-left { display: flex; align-items: center; gap: 14px; }
+.detail-head-avatar { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid #dbeafe; }
+.detail-status-pill { padding: 8px 20px; border-radius: 999px; font-size: 21px; font-weight: 700; }
+.detail-status-pill.wrong { background: #ffe4e6; color: #e11d48; }
+.detail-status-pill.right { background: #dcfce7; color: #15803d; }
+.btn-detail-wb { border: none; background: transparent; color: #68758a; font-size: 19px; font-weight: 600; cursor: pointer; }
+.btn-detail-wb.saved { color: #939599; }
+.detail-search-hint { font-size: 18px; color: #68758a; margin-bottom: 10px; }
+.detail-method-tabs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  padding: 6px; border-radius: 999px; background: #f1f7ff; margin-bottom: 20px;
+}
+.detail-method-tab {
+  height: 42px; border-radius: 999px; border: none; background: transparent;
+  color: #475569; font-size: 18px; font-weight: 600; cursor: pointer;
+}
+.detail-method-tab.active { background: #ffffff; color: #5173cd; box-shadow: 0 4px 10px rgba(81,115,205,0.12); }
+.detail-sec-lbl {
+  font-size: 22px; font-weight: 700; color: #2c2d2f; margin: 16px 0 10px;
+  display: inline-block; border-bottom: 4px solid #a8c9fe; padding-bottom: 2px;
+}
+.detail-q-card { border-radius: 18px; background: #f1f7ff; border: 1px solid #e4efff; padding: 18px 20px; }
+.detail-stem-line { font-size: 21px; line-height: 34px; color: #2c2d2f; font-weight: 600; margin-bottom: 12px; }
+.detail-ans-compare { display: flex; flex-wrap: wrap; gap: 10px; }
+.cmp-chip { padding: 6px 14px; border-radius: 10px; font-size: 18px; font-weight: 600; }
+.cmp-chip.err { background: #fee2e2; color: #b91c1c; }
+.cmp-chip.ok { background: #dcfce7; color: #15803d; }
+.detail-ana-title { font-size: 22px; font-weight: 700; color: #2c2d2f; margin-bottom: 8px; }
+.detail-ana-concept { font-size: 19px; line-height: 32px; color: #475569; margin-bottom: 12px; }
+.detail-ana-steps { display: flex; flex-direction: column; gap: 10px; }
+.detail-ana-step { font-size: 19px; line-height: 32px; color: #2c2d2f; padding: 10px 14px; border-radius: 14px; background: #f1f7ff; border: 1px solid #e8f0fe; }
+.detail-right-footer { padding: 16px 30px 22px; border-top: 1px solid #f1f5f9; display: flex; gap: 14px; }
+.btn-detail-ask {
+  flex: 1; height: 60px; border-radius: 999px; border: 1.5px solid #dce8ff; background: #f1f7ff;
+  color: #2c2d2f; font-size: 21px; font-weight: 600; cursor: pointer;
+}
+.btn-detail-tutor {
+  flex: 1.3; height: 60px; border-radius: 999px; border: none;
+  background: linear-gradient(90deg, #74a5ff 0%, #5173cd 100%); color: #fff;
+  font-size: 21px; font-weight: 600; cursor: pointer; box-shadow: 0 10px 24px rgba(81,115,205,0.24);
+}
+
+/* ==================== 6. 诊断记录页 (#view-history — 首页 Bento 玻璃框 + 筛选胶囊) ==================== */
+.history-filter-tabs {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px;
+  border-radius: 999px; background: rgba(255,255,255,0.68); border: 1px solid rgba(255,255,255,0.9);
+}
+.hist-filter-pill {
+  height: 40px; padding: 0 18px; border-radius: 999px; border: none; background: transparent;
+  color: #616366; font-size: 18px; font-weight: 500; cursor: pointer; transition: 0.16s;
+}
+.hist-filter-pill.active {
+  background: #ffffff; color: #5173cd; font-weight: 600; box-shadow: 0 4px 12px rgba(72,104,168,0.12);
+}
+.history-bento-wrap {
+  position: relative; z-index: 5; flex: 1; min-height: 0; padding: 20px 100px 36px; display: flex;
+}
+.history-bento-shell { flex: 1; min-height: 0; display: flex; padding: 18px; }
+.history-scroll {
+  flex: 1; min-height: 0; overflow-y: auto; padding: 26px 34px;
+  border-radius: 26px; background: rgba(255,255,255,0.95); border: 1px solid #ffffff;
+}
+.hist-date-group { margin-bottom: 30px; }
+.hist-date-group:last-child { margin-bottom: 0; }
+.hist-date-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.hist-date-heading { font-size: 25px; font-weight: 600; color: #2c2d2f; }
+.hist-date-cnt {
+  padding: 3px 12px; border-radius: 999px; background: #f1f7ff; color: #5173cd; font-size: 15px; font-weight: 600;
+}
+.hist-card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 24px; }
+.hist-record-item {
+  border-radius: 22px; background: #f1f7ff; border: 1px solid #e4efff;
+  padding: 12px; display: flex; flex-direction: column; cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.18s ease;
+}
+.hist-record-item:hover {
+  transform: translateY(-4px); background: #e8f1ff;
+  box-shadow: 0 14px 28px rgba(72,104,168,0.12);
+}
+.hist-card-box {
+  position: relative; width: 100%; height: 210px; border-radius: 16px; overflow: hidden;
+  background: #ffffff; padding: 8px; border: 1px solid #e6efff;
+}
+.hist-card-img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; border-radius: 10px; display: block; }
+.hist-unfinished-tag {
+  position: absolute; left: 10px; top: 10px; padding: 4px 12px; border-radius: 10px;
+  background: #f46a7e; color: #fff; font-size: 15px; font-weight: 700;
+}
+.hist-subj-badge {
+  position: absolute; right: 12px; top: 12px; width: 38px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, #74a5ff, #5173cd); color: #fff; font-size: 17px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.hist-pages-badge {
+  position: absolute; right: 12px; bottom: 12px; padding: 3px 10px; border-radius: 8px;
+  background: rgba(15,23,42,0.58); color: #fff; font-size: 14px; font-weight: 600;
+}
+.hist-card-meta {
+  padding: 12px 4px 2px; display: flex; flex-direction: column; gap: 6px;
+}
+.hist-card-title {
+  font-size: 19px; font-weight: 600; color: #2c2d2f;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hist-card-foot { display: flex; align-items: center; justify-content: space-between; }
+.hist-card-time { font-size: 16px; color: #68758a; font-weight: 500; }
+.hist-card-score {
+  padding: 2px 10px; border-radius: 999px; font-size: 15px; font-weight: 700;
+  background: #e6efff; color: #5173cd;
+}
+.hist-card-score.good { background: #dcfce7; color: #15803d; }
+

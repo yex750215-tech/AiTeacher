@@ -6,6 +6,13 @@ __pycache__/
 # Large model files (>100MB, exceeds GitHub limit)
 *.onnx
 
+# Runtime generated TTS & dict cache
+后端/缓存/*.mp3
+后端/缓存/查词缓存.json
+后端/缓存/查词联想缓存.json
+后端/缓存/*.tmp
+!后端/缓存/.gitkeep
+
 # Environment & Logs
 .env
 .env.*

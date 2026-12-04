@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>威学100 - 萌兔学伴</title>
+  <script>
+    (function () {
+      var s = Math.min((window.innerWidth - 48) / 2064, (window.innerHeight - 48) / 1264);
+      document.documentElement.style.setProperty('--tablet-scale', s > 0 ? s : 1);
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../公共/样式/平板外壳.css?v=20261125">
+  <link rel="stylesheet" href="样式/宠物样式.css?v=20261125">
+</head>
+<body>
+  <div id="tablet-device">
+    <div class="tablet-camera"></div>
+    <div class="tablet-sensor"></div>
+    <div class="tablet-btn-power"></div>
+    <div class="tablet-btn-vol-up"></div>
+    <div class="tablet-btn-vol-down"></div>
+    <div id="viewport-container"></div>
+  </div>
+
+  <!-- 公共语音与 AI 能力 -->
+  <script src="../公共/语音包/语音包索引.js?v=20261125"></script>
+  <script src="../公共/脚本/老师语音.js?v=20261125"></script>
+  <script src="../公共/脚本/AI接口核心.js?v=20261125"></script>
+  <script src="../公共/脚本/AI语音编解码.js?v=20261125"></script>
+  <script src="../公共/脚本/AI录音采集器.js?v=20261125"></script>
+
+  <!-- 宠物主场景与核心状态 -->
+  <script src="页面/宠物主场景.js?v=20261130"></script>
+  <script src="脚本/萌兔动画引擎.js?v=20261130"></script>
+  <script src="脚本/成长形态系统.js?v=20261130"></script>
+  <script src="脚本/宠物核心状态.js?v=20261130"></script>
+
+  <!-- 独立弹窗模块 -->
+  <script src="弹窗/答题自测弹窗.js?v=20261125"></script>
+  <script src="弹窗/攻略弹窗.js?v=20261125"></script>
+  <script src="弹窗/单词练习弹窗.js?v=20261125"></script>
+  <script src="弹窗/口语练习弹窗.js?v=20261125"></script>
+  <script src="弹窗/伴学档案弹窗.js?v=20261125"></script>
+  <script src="弹窗/场景选择弹窗.js?v=20261125"></script>
+  <script src="弹窗/伙伴选择弹窗.js?v=20261125"></script>
+  <script src="弹窗/装扮选择弹窗.js?v=20261125"></script>
+  <script src="弹窗/等级详情弹窗.js?v=20261125"></script>
+  <script src="脚本/语音录音与识别.js?v=20261128"></script>
+  <script src="脚本/语音对话与播报.js?v=20261128"></script>
+  <script src="弹窗/语音对话弹窗.js?v=20261128"></script>
+</body>
+</html>

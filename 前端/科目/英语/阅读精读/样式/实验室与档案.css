@@ -1,0 +1,377 @@
+/**
+ * HKDSE 阅读精读 · 语篇工坊 — 长难句剥洋葱实验室、五大特训营、语境词库闪卡、六维雷达与全局弹窗样式
+ */
+
+/* ==================== 4. 长难句剥洋葱解剖实验室 (#view-syntax) ==================== */
+.syntax-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 450px minmax(0, 1fr);
+  gap: 20px;
+}
+.syntax-list-panel, .syntax-stage-panel {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid #ffffff;
+  border-radius: 26px;
+  box-shadow: 0 6px 20px rgba(59, 95, 168, 0.06);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.syntax-list-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.syntax-item-card {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: #f8fbff;
+  border: 1.5px solid #e4eefc;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.syntax-item-card:hover { border-color: #93c5fd; background: #eff6ff; }
+.syntax-item-card.active {
+  border-color: #7c3aed;
+  background: linear-gradient(135deg, #f5f2ff 0%, #eff5ff 100%);
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.12);
+}
+
+.onion-stage-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* 洋葱层级控制器 */
+.onion-layer-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.onion-layer-btn {
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.onion-layer-btn:hover { border-color: #a78bfa; background: #f5f3ff; }
+.onion-layer-btn.active {
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.25);
+}
+.onion-layer-btn .ol-lv { font-size: 13px; font-weight: 800; opacity: 0.85; }
+.onion-layer-btn .ol-nm { font-size: 16.5px; font-weight: 700; margin-top: 2px; }
+
+/* 交互式长难句大屏展示台 */
+.onion-display-box {
+  padding: 26px 28px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fafcff 0%, #f5f2ff 100%);
+  border: 1.5px solid #ddd6fe;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  line-height: 1.85;
+  color: #1e293b;
+}
+.clause-token {
+  display: inline;
+  padding: 2px 6px;
+  border-radius: 8px;
+  margin: 0 2px;
+  transition: all 0.28s ease;
+}
+.clause-token.is-core {
+  background: rgba(37, 99, 235, 0.15);
+  color: #1e3a8a;
+  font-weight: 700;
+  border-bottom: 3px solid #2563eb;
+}
+.clause-token.is-mod-colored {
+  background: rgba(245, 158, 11, 0.16);
+  color: #92400e;
+  border-bottom: 2px dashed #f59e0b;
+}
+.clause-token.is-mod-faded {
+  opacity: 0.26;
+  text-decoration: line-through;
+  text-decoration-color: rgba(148, 163, 184, 0.7);
+}
+.clause-token.is-mod-hidden {
+  display: none;
+}
+
+.clause-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.clause-detail-card {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1.5px solid #e5edf9;
+}
+.clause-detail-card.core {
+  border-color: #93c5fd;
+  background: #f2f7ff;
+}
+
+/* ==================== 5. 五大阅读专项特训营 (#view-drills) ==================== */
+.drill-tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-shrink: 0;
+}
+.drill-tab-card {
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 3px 12px rgba(59, 95, 168, 0.05);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: left;
+}
+.drill-tab-card:hover { transform: translateY(-2px); border-color: #bfdbfe; }
+.drill-tab-card.active {
+  background: linear-gradient(135deg, #4b86ff 0%, #2b5ff0 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(43, 95, 240, 0.24);
+}
+.drill-tab-title { font-size: 18px; font-weight: 700; }
+.drill-tab-sub { font-size: 13.5px; opacity: 0.78; margin-top: 3px; }
+
+.drill-stage-shell {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.drill-stage-inner {
+  flex: 1;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.97);
+  padding: 26px 32px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* 同义改写连连看棋盘 */
+.match-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.match-col { display: flex; flex-direction: column; gap: 10px; }
+.match-tile {
+  padding: 15px 18px;
+  border-radius: 16px;
+  border: 2px solid #e2e8f0;
+  background: #f8fbff;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+.match-tile:hover { border-color: #60a5fa; background: #eff6ff; }
+.match-tile.selected { border-color: #2563eb; background: #dbeafe; color: #1d4ed8; }
+.match-tile.matched { border-color: #10b981; background: #dcfce7; color: #065f46; pointer-events: none; opacity: 0.85; }
+.match-tile.shake { border-color: #f43f5e; background: #ffe4e6; }
+
+/* ==================== 6. 语境词库 & SRS 翻转闪卡 (#view-vocab) ==================== */
+.vocab-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 540px;
+  gap: 22px;
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-content: start;
+}
+.vocab-card {
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: #f8fbff;
+  border: 1.5px solid #e3edff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vocab-card.mastered { background: #f2fdf7; border-color: #bbf7d0; }
+
+.flashcard-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #f3f7ff 0%, #f6f1ff 100%);
+  border: 1.5px solid #dbe7ff;
+  cursor: pointer;
+}
+
+/* ==================== 7. 六维阅读能力雷达与 B1/B2 选卷报告 (#view-report) ==================== */
+.report-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 580px minmax(0, 1fr);
+  gap: 22px;
+}
+.b1b2-meter {
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #eff6ff 0%, #f5f3ff 100%);
+  border: 1.5px solid #d8e5ff;
+}
+.meter-track {
+  position: relative;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fbbf24 0%, #3b82f6 52%, #7c3aed 100%);
+  margin: 14px 0 8px;
+}
+.meter-thumb {
+  position: absolute;
+  top: -6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 4px solid #2563eb;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+  transform: translateX(-50%);
+  transition: left 0.35s ease;
+}
+
+/* ==================== 全局弹窗与点词悬浮气泡 ==================== */
+.rd-modal-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 750;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+.rd-modal-mask.open { display: flex; animation: rdFadeIn 0.16s ease; }
+
+.rd-modal-box {
+  position: relative;
+  width: 780px;
+  max-width: 94%;
+  max-height: 90%;
+  overflow-y: auto;
+  border-radius: 30px;
+  background: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+  padding: 30px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.modal-close-x {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 24px;
+  cursor: pointer;
+}
+.modal-close-x:hover { background: #e2e8f0; color: #0f172a; }
+
+.form-field { display: flex; flex-direction: column; gap: 8px; }
+.form-field label { font-size: 16px; font-weight: 700; color: #334155; }
+.form-input {
+  height: 48px;
+  border-radius: 14px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fbff;
+  padding: 0 16px;
+  font-size: 16.5px;
+  color: #1e293b;
+  outline: none;
+}
+.form-input:focus { border-color: #2563eb; background: #ffffff; }
+
+.chip-selector { display: flex; gap: 10px; flex-wrap: wrap; }
+.chip-option {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #dbe4f3;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chip-option.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+}
+
+/* 点词即查语境悬浮气泡 */
+.word-popover {
+  position: absolute;
+  z-index: 820;
+  width: 410px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1.5px solid #dbe7ff;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.22);
+  padding: 18px 20px;
+  display: none;
+  flex-direction: column;
+  gap: 9px;
+}
+.word-popover.open { display: flex; animation: rdFadeIn 0.14s ease; }
+
+.strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.strategy-card {
+  padding: 15px 17px;
+  border-radius: 18px;
+  background: #f8fbff;
+  border: 1px solid #e2ecff;
+}

@@ -1,0 +1,825 @@
+/**
+ * HKDSE 综合聆听 — 五步精听工坊样式 (#view-studio)
+ * 含：顶部五步进度胶囊、左侧互动题卡/速记/AI诊所、右侧动态声波+逐句精听/听写/跟读、底部全能声学控制台
+ */
+
+#view-studio {
+  padding: 24px 44px 22px;
+  gap: 14px;
+}
+#view-studio .lst-topbar {
+  margin-bottom: 0;
+  min-height: 58px;
+}
+
+/* 五步闭环导航胶囊 */
+.studio-steps-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 3px 12px rgba(59, 95, 168, 0.05);
+}
+.studio-step-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  font-size: 17px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.studio-step-tab:hover { background: #eff6ff; color: #1e293b; }
+.studio-step-tab.active {
+  background: linear-gradient(90deg, #4b83ff 0%, #2f63eb 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(47, 99, 235, 0.24);
+}
+.studio-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(100, 116, 139, 0.14);
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.studio-step-tab.active .studio-step-num {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* 动态交互式声波条卡片 */
+.studio-wave-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid #ffffff;
+  border-radius: 22px;
+  padding: 12px 20px;
+  box-shadow: 0 4px 14px rgba(59, 95, 168, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+.wave-meta-col {
+  width: 288px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wave-speaker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wave-speaker-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2f63eb;
+}
+.wave-line-progress {
+  font-size: 14.5px;
+  color: #64748b;
+  font-weight: 600;
+}
+.wave-canvas-wrap {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  height: 76px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f6f9ff 0%, #eef4ff 100%);
+  border: 1px solid #dce8ff;
+  overflow: hidden;
+  cursor: pointer;
+}
+#studio-wave-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.wave-legend {
+  width: 270px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wave-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #475569;
+}
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+.legend-dot.trap { background: #ef4444; }
+.legend-dot.ans { background: #10b981; }
+.legend-dot.ph { background: #8b5cf6; }
+.legend-dot.sig { background: #2563eb; }
+
+/* 主工作区双栏 */
+.studio-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
+  gap: 18px;
+}
+
+.studio-panel {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid #ffffff;
+  border-radius: 26px;
+  box-shadow: 0 5px 18px rgba(59, 95, 168, 0.055);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.studio-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  border-bottom: 1px solid #eef2f8;
+  flex-shrink: 0;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.studio-panel-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e293b;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.studio-panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+/* 字幕模式与 X-Ray 开关条 */
+.ctrl-seg {
+  display: inline-flex;
+  background: #f1f5fb;
+  padding: 3px;
+  border-radius: 999px;
+  gap: 3px;
+}
+.ctrl-seg button {
+  border: none;
+  background: transparent;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.ctrl-seg button.active {
+  background: #ffffff;
+  color: #2563eb;
+  box-shadow: 0 2px 6px rgba(47, 99, 235, 0.12);
+}
+
+.xray-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #dbe4f3;
+  background: #f8fbff;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.xray-toggle-btn.active {
+  background: linear-gradient(90deg, #fff1f2 0%, #f5f3ff 100%);
+  border-color: #c4b5fd;
+  color: #6d28d9;
+}
+
+/* ==================== 逐句精听卡片 ==================== */
+.line-card {
+  border-radius: 20px;
+  border: 1.5px solid #edf2fa;
+  background: #fbfdff;
+  padding: 16px 20px;
+  transition: all 0.16s ease;
+  cursor: pointer;
+  position: relative;
+}
+.line-card:hover {
+  border-color: #c7dcff;
+  background: #f7fbff;
+}
+.line-card.active {
+  border-color: #4b83ff;
+  background: linear-gradient(135deg, #f6faff 0%, #edf5ff 100%);
+  box-shadow: 0 6px 18px rgba(47, 99, 235, 0.1);
+}
+.line-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.line-speaker-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e293b;
+}
+.line-idx-badge {
+  padding: 2px 9px;
+  border-radius: 8px;
+  background: #e2ecff;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 800;
+}
+.line-accent-chip {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+.line-action-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mini-icon-btn {
+  border: 1px solid #dbe4f3;
+  background: #ffffff;
+  color: #334155;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.mini-icon-btn:hover { background: #eff6ff; border-color: #93c5fd; color: #2563eb; }
+.mini-icon-btn.clinic { background: #fff1f2; border-color: #fecdd3; color: #e11d48; }
+.mini-icon-btn.clinic:hover { background: #ffe4e6; }
+
+/* 英文精听正文 + 可点词查词 */
+.line-en {
+  font-size: 21px;
+  line-height: 1.65;
+  color: #1e293b;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.line-en.blind-blur {
+  filter: blur(8px);
+  opacity: 0.55;
+  transition: filter 0.2s ease;
+}
+.line-card:hover .line-en.blind-blur {
+  filter: blur(5px);
+}
+.tap-word {
+  display: inline;
+  padding: 1px 2px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.tap-word:hover {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.tap-word.is-signpost {
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 700;
+  padding: 1px 5px;
+}
+.tap-word.is-trap {
+  background: #fee2e2;
+  color: #b91c1c;
+  text-decoration: underline wavy #ef4444;
+  font-weight: 700;
+  padding: 1px 5px;
+}
+.tap-word.is-key-mask {
+  display: inline-block;
+  min-width: 72px;
+  text-align: center;
+  background: #e2e8f0;
+  color: transparent;
+  border-bottom: 2px dashed #64748b;
+  border-radius: 6px;
+  margin: 0 2px;
+}
+.tap-word.is-key-mask:hover {
+  color: #1e293b;
+  background: #fef3c7;
+}
+
+.line-chunks-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.chunk-pill {
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: #f1f6ff;
+  border: 1px dashed #93c5fd;
+  font-size: 16px;
+  color: #1e3a8a;
+  font-weight: 500;
+  cursor: pointer;
+}
+.chunk-pill:hover { background: #dbeafe; }
+
+.line-zh {
+  margin-top: 8px;
+  font-size: 17px;
+  color: #526075;
+  line-height: 1.5;
+  padding-top: 8px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+/* X-Ray 考点透视注解条 */
+.xray-notes-box {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.xray-tag-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.xray-tag-line.trap { background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; }
+.xray-tag-line.phonetic { background: #f5f3ff; border: 1px solid #ddd6fe; color: #5b21b6; }
+.xray-tag-line.anchor { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+
+/* ==================== Step 3: 听写交互区 ==================== */
+.dict-box {
+  background: #f8fbff;
+  border: 1.5px solid #dbeafe;
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dict-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.dict-cloze-text {
+  font-size: 22px;
+  line-height: 2.1;
+  color: #1e293b;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 20px 22px;
+  border: 1px solid #e2ecfb;
+}
+.dict-blank-input {
+  width: 160px;
+  height: 40px;
+  border: none;
+  border-bottom: 2.5px solid #3b82f6;
+  background: #eff6ff;
+  border-radius: 8px 8px 0 0;
+  padding: 0 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1d4ed8;
+  text-align: center;
+  outline: none;
+  margin: 0 4px;
+}
+.dict-blank-input.ok { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+.dict-blank-input.bad { background: #fee2e2; border-color: #dc2626; color: #b91c1c; }
+
+.dict-textarea {
+  width: 100%;
+  min-height: 120px;
+  border-radius: 18px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  padding: 16px 18px;
+  font-size: 20px;
+  line-height: 1.55;
+  color: #1e293b;
+  resize: vertical;
+  outline: none;
+}
+.dict-textarea:focus { border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12); }
+
+.dict-diff-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px 18px;
+  font-size: 19px;
+  line-height: 1.75;
+}
+.diff-ok { color: #15803d; font-weight: 600; }
+.diff-miss {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.diff-extra {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+/* ==================== Step 4: 影子跟读区 ==================== */
+.shadow-card {
+  background: linear-gradient(135deg, #f8fffb 0%, #effaf5 100%);
+  border: 1.5px solid #bbf7d0;
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.shadow-target-en {
+  font-size: 23px;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.6;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px 20px;
+  border: 1px solid #d1fae5;
+}
+.shadow-mic-stage {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 16px 20px;
+  border: 1px solid #dcfce7;
+}
+.shadow-mic-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #27c888 0%, #0ea86d 100%);
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(14, 168, 109, 0.28);
+  transition: transform 0.16s ease;
+  flex-shrink: 0;
+}
+.shadow-mic-btn.recording {
+  background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+  animation: pulseMic 1.2s infinite;
+}
+@keyframes pulseMic {
+  0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.42); }
+  70% { box-shadow: 0 0 0 18px rgba(225, 29, 72, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+}
+
+.shadow-bars {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 46px;
+}
+.shadow-bar {
+  width: 6px;
+  height: 12px;
+  border-radius: 999px;
+  background: #10b981;
+  transition: height 0.08s ease;
+}
+
+/* ==================== 右侧面板：DSE 考题 / 速记 / AI 诊所 ==================== */
+.right-tabs {
+  display: inline-flex;
+  background: #f1f5fb;
+  padding: 4px;
+  border-radius: 999px;
+  gap: 4px;
+}
+.right-tab-btn {
+  border: none;
+  background: transparent;
+  padding: 7px 15px;
+  border-radius: 999px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #64748b;
+  cursor: pointer;
+}
+.right-tab-btn.active {
+  background: #ffffff;
+  color: #2f63eb;
+  box-shadow: 0 2px 6px rgba(47, 99, 235, 0.12);
+}
+
+.q-card {
+  background: #f9fbff;
+  border: 1.5px solid #e6eefb;
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.q-card.correct { border-color: #86efac; background: #f2fdf6; }
+.q-card.wrong { border-color: #fca5a5; background: #fff5f5; }
+.q-prompt {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.48;
+}
+.q-input {
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  padding: 0 14px;
+  font-size: 17.5px;
+  font-weight: 600;
+  color: #1e293b;
+  outline: none;
+}
+.q-input:focus { border-color: #3b82f6; }
+
+.q-opt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.q-opt-btn {
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  font-size: 16.5px;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.q-opt-btn:hover { border-color: #93c5fd; background: #f0f7ff; }
+.q-opt-btn.selected { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; font-weight: 700; }
+.q-opt-btn.is-right { border-color: #16a34a; background: #dcfce7; color: #166534; font-weight: 700; }
+.q-opt-btn.is-wrong { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+
+.q-explain {
+  margin-top: 4px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border-left: 4px solid #f59e0b;
+  font-size: 15px;
+  color: #475569;
+  line-height: 1.5;
+}
+.q-jump-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  color: #2563eb;
+  font-weight: 700;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 14.5px;
+}
+
+/* 速记符号快捷栏 */
+.shorthand-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #f5f8ff;
+  border: 1px solid #e1ecff;
+}
+.sym-btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sym-btn:hover { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+
+.note-pad-area {
+  width: 100%;
+  min-height: 220px;
+  border-radius: 16px;
+  border: 1.5px solid #dbe4f3;
+  background: #fffdf8;
+  padding: 14px 16px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #1e293b;
+  outline: none;
+  resize: vertical;
+}
+.note-pad-area:focus { border-color: #f59e0b; }
+
+/* AI 听不懂诊所卡片 */
+.clinic-box {
+  background: linear-gradient(135deg, #fff5f7 0%, #f5f3ff 100%);
+  border: 1.5px solid #e9d5ff;
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.clinic-cause-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: #ffe4e6;
+  color: #be123c;
+  font-size: 15px;
+  font-weight: 700;
+  width: fit-content;
+}
+.clinic-item {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #334155;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+/* ==================== 底部悬浮声学控制台 ==================== */
+.acoustic-dock {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid #ffffff;
+  border-radius: 24px;
+  padding: 12px 22px;
+  box-shadow: 0 8px 26px rgba(47, 99, 235, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.dock-transport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dock-play-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #4b83ff 0%, #2f63eb 100%);
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(47, 99, 235, 0.28);
+  transition: transform 0.14s ease;
+}
+.dock-play-btn:hover { transform: scale(1.06); }
+.dock-play-btn:active { transform: scale(0.95); }
+.dock-circle-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fbff;
+  color: #334155;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  transition: all 0.14s ease;
+}
+.dock-circle-btn:hover { border-color: #93c5fd; color: #2563eb; background: #eff6ff; }
+.dock-circle-btn.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+
+.dock-controls-mid {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dock-pill-select {
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid #dbe4f3;
+  background: #f8fbff;
+  color: #1e293b;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+.dock-toggle-pill {
+  height: 42px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1.5px solid #dbe4f3;
+  background: #f8fbff;
+  color: #475569;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.14s ease;
+}
+.dock-toggle-pill.active {
+  background: #fff4e5;
+  border-color: #ffb868;
+  color: #c25e0a;
+}
+.dock-toggle-pill.ab-on {
+  background: #ede9fe;
+  border-color: #a78bfa;
+  color: #6d28d9;
+}

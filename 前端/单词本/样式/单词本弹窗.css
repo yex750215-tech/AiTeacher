@@ -1,0 +1,353 @@
+/* 威学100 单词本模块 — 排序弹窗、加入单词本弹窗、命名与删除确认弹窗样式 (前端/单词本/样式/单词本弹窗.css) */
+/* 可被「前端/单词本」与「前端/查词」共同复用 */
+
+/* 单词详情页右下角悬浮黑色「收藏」胶囊按钮 */
+.word-collect-floating-btn {
+  position: absolute;
+  right: 56px;
+  bottom: 44px;
+  z-index: 30;
+  height: 62px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: none;
+  background: #1b1c20;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.word-collect-floating-btn:hover {
+  background: #2b2d34;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.26);
+}
+
+.word-collect-floating-btn:active {
+  transform: scale(0.97);
+}
+
+.word-collect-star-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: color 0.16s ease;
+}
+
+.word-collect-floating-btn.collected .word-collect-star-icon {
+  color: #fbbf24;
+}
+
+/* ==================== 底部弹层通用蒙层 ==================== */
+.vocab-sheet-mask {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 620;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.vocab-sheet-mask.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.vocab-sheet-panel {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 30px 30px 0 0;
+  overflow: hidden;
+  transform: translateY(48px);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vocab-sheet-mask.open .vocab-sheet-panel {
+  transform: translateY(0);
+}
+
+/* ==================== 弹窗 1：排序方式底部弹窗 ==================== */
+.vocab-sort-option {
+  width: 100%;
+  height: 76px;
+  border: none;
+  border-bottom: 1px solid #f2f3f5;
+  background: #ffffff;
+  color: #1f2329;
+  font-size: 22px;
+  font-weight: 400;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.14s ease;
+}
+
+.vocab-sort-option:hover {
+  background: #f9fafb;
+}
+
+.vocab-sort-option.active {
+  color: #e53935;
+  font-weight: 600;
+}
+
+.vocab-sort-option:last-of-type {
+  border-bottom: none;
+}
+
+.vocab-sort-divider {
+  height: 12px;
+  background: #f4f5f7;
+}
+
+.vocab-sort-cancel {
+  width: 100%;
+  height: 82px;
+  border: none;
+  background: #ffffff;
+  color: #1f2329;
+  font-size: 22px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.vocab-sort-cancel:hover {
+  background: #f9fafb;
+}
+
+/* ==================== 弹窗 2：加入单词本底部弹窗 ==================== */
+.vocab-collect-panel {
+  padding: 16px 140px 34px;
+}
+
+.vocab-sheet-handle {
+  width: 56px;
+  height: 6px;
+  border-radius: 999px;
+  background: #dcdfe6;
+  margin: 0 auto 24px;
+}
+
+.vocab-collect-heading {
+  font-size: 21px;
+  font-weight: 500;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+.vocab-collect-list {
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.vocab-collect-row {
+  width: 100%;
+  min-height: 66px;
+  padding: 12px 10px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.vocab-collect-row:hover {
+  background: #f7f8fa;
+}
+
+.vocab-collect-row-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.vocab-collect-row-name {
+  font-size: 23px;
+  font-weight: 500;
+  color: #1f2329;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vocab-collect-row-status {
+  font-size: 18px;
+  font-weight: 500;
+  color: #e53935;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.vocab-collect-divider {
+  height: 1px;
+  background: #f2f3f5;
+  margin: 14px 0 10px;
+}
+
+.vocab-collect-create-btn {
+  width: 100%;
+  height: 64px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #e53935;
+  font-size: 23px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.vocab-collect-create-btn:hover {
+  background: #fff5f5;
+}
+
+/* ==================== 弹窗 3 & 4：新建 / 重命名 / 删除居中弹窗 ==================== */
+.vocab-dialog-mask {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.34);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 660;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+.vocab-dialog-mask.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.vocab-dialog-card {
+  width: 520px;
+  max-width: 88%;
+  background: #ffffff;
+  border-radius: 26px;
+  padding: 32px 34px 28px;
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.2);
+  transform: scale(0.95);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vocab-dialog-mask.open .vocab-dialog-card {
+  transform: scale(1);
+}
+
+.vocab-dialog-title {
+  margin: 0 0 20px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2329;
+  text-align: center;
+}
+
+.vocab-dialog-input {
+  width: 100%;
+  height: 58px;
+  padding: 0 20px;
+  border-radius: 14px;
+  border: 1.5px solid #e2e6ee;
+  background: #f8f9fb;
+  font-family: inherit;
+  font-size: 21px;
+  color: #1f2329;
+  outline: none;
+  user-select: text;
+  transition: all 0.16s ease;
+}
+
+.vocab-dialog-input:focus {
+  background: #ffffff;
+  border-color: #141517;
+}
+
+.vocab-dialog-desc {
+  margin: 0 0 26px;
+  font-size: 20px;
+  line-height: 1.55;
+  color: #6b7280;
+  text-align: center;
+}
+
+.vocab-dialog-actions {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.vocab-dialog-btn {
+  height: 54px;
+  border-radius: 999px;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.vocab-dialog-btn.cancel {
+  border: 1px solid #e2e6ee;
+  background: #f7f8fa;
+  color: #4b5563;
+}
+
+.vocab-dialog-btn.cancel:hover {
+  background: #eff1f5;
+  color: #1f2329;
+}
+
+.vocab-dialog-btn.confirm {
+  border: none;
+  background: #141517;
+  color: #ffffff;
+}
+
+.vocab-dialog-btn.confirm:hover {
+  background: #2b2e35;
+}
+
+.vocab-dialog-btn.danger {
+  border: none;
+  background: #e53935;
+  color: #ffffff;
+}
+
+.vocab-dialog-btn.danger:hover {
+  background: #c62828;
+}

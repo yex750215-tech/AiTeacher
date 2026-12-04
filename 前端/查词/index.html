@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>威学100 - 查词与翻译</title>
+  <script>
+    (function () {
+      var s = Math.min((window.innerWidth - 48) / 2064, (window.innerHeight - 48) / 1264);
+      document.documentElement.style.setProperty('--tablet-scale', s > 0 ? s : 1);
+    })();
+  </script>
+  <link rel="stylesheet" href="../公共/样式/平板外壳.css?v=20261201">
+  <link rel="stylesheet" href="样式/查词基础.css?v=20261203v49">
+  <link rel="stylesheet" href="样式/词典与翻译.css?v=20261203v50">
+  <link rel="stylesheet" href="样式/拍照查词.css?v=20261203v50">
+  <link rel="stylesheet" href="../单词本/样式/单词本弹窗.css?v=20261203v10">
+</head>
+<body>
+  <div id="toast-msg">查词</div>
+  <div id="tablet-device">
+    <div class="tablet-camera"></div>
+    <div class="tablet-sensor"></div>
+    <div class="tablet-btn-power"></div>
+    <div class="tablet-btn-vol-up"></div>
+    <div class="tablet-btn-vol-down"></div>
+    <div id="viewport-container"></div>
+  </div>
+
+  <!-- 公共基础设施：平板缩放、神经网络发音、麦克风录音与语音识别 -->
+  <script src="../公共/脚本/平板基础.js?v=20261201"></script>
+  <script src="../公共/脚本/老师语音.js?v=20261201"></script>
+  <script src="../公共/脚本/AI接口核心.js?v=20261201"></script>
+  <script src="../公共/脚本/AI语音编解码.js?v=20261201"></script>
+  <script src="../公共/脚本/AI录音采集器.js?v=20261201"></script>
+
+  <!-- 查词数据层 -->
+  <script src="数据/内置词库数据.js?v=20261203v42"></script>
+  <script src="数据/拍照示例样张.js?v=20261201"></script>
+  <script src="数据/像素框精对齐.js?v=20261203v40"></script>
+  <script src="数据/拍照历史存储.js?v=20261202v32"></script>
+  <script src="数据/查词历史与接口.js?v=20261203v45"></script>
+  <script src="数据/记忆法存储.js?v=20261202v23"></script>
+  <script src="../单词本/数据/单词本存储与接口.js?v=20261203v2"></script>
+
+  <!-- 查词视图与弹窗模板 -->
+  <script src="页面/查词首页视图.js?v=20261203v46"></script>
+  <script src="页面/单词详情视图.js?v=20261203v11"></script>
+  <script src="页面/拍照查词视图.js?v=20261203v50"></script>
+  <script src="弹窗/语音输入弹窗.js?v=20261201"></script>
+  <script src="弹窗/查词历史弹窗.js?v=20261202v37"></script>
+  <script src="弹窗/记忆法上传弹窗.js?v=20261202v23"></script>
+  <script src="../单词本/弹窗/单词本命名弹窗.js?v=20261203v2"></script>
+  <script src="../单词本/弹窗/加入单词本弹窗.js?v=20261203v2"></script>
+
+  <!-- 查词交互逻辑 -->
+  <script src="脚本/拍照识别交互.js?v=20261203v41"></script>
+  <script src="脚本/查词主控.js?v=20261203v50"></script>
+</body>
+</html>

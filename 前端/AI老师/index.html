@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>威学100 - AI老师</title>
+  <script>
+    (function () {
+      var s = Math.min((window.innerWidth - 48) / 2064, (window.innerHeight - 48) / 1264);
+      document.documentElement.style.setProperty('--tablet-scale', s > 0 ? s : 1);
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../公共/脚本/学习档案核心.js?v=20261201"></script>
+  <script src="../公共/脚本/DSE写作标准配置.js?v=20261128"></script>
+  <script src="../公共/脚本/AI伴学与口语标准.js?v=20261128"></script>
+  <link rel="stylesheet" href="../公共/样式/平板外壳.css?v=20261201">
+  <link rel="stylesheet" href="样式/AI老师.css?v=20261201">
+</head>
+<body>
+  <div id="toast-msg">已进入 Ai老师</div>
+  <div id="tablet-device">
+    <div class="tablet-camera"></div>
+    <div class="tablet-sensor"></div>
+    <div class="tablet-btn-power"></div>
+    <div class="tablet-btn-vol-up"></div>
+    <div class="tablet-btn-vol-down"></div>
+    <div id="viewport-container"></div>
+  </div>
+
+  <script src="页面/AI老师主视图.js?v=20261201v2"></script>
+  <script src="数据/功能配置.js?v=20261128"></script>
+  <script src="弹窗/功能预览弹窗.js?v=20261128"></script>
+  <script src="脚本/AI老师.js?v=20261128"></script>
+  <script src="../公共/AI对话/AI对话入口.js?v=20261201"></script>
+</body>
+</html>

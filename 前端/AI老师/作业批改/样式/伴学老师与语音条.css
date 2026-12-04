@@ -1,0 +1,454 @@
+/* ==================== 右侧底部交互区 (默认 vs 语音提问) ==================== */
+.right-bottom-bar {
+  position: relative;
+  z-index: 15;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+}
+.bottom-default-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 32px 22px;
+}
+.ask-entry-group {
+  flex: 1;
+  height: 68px;
+  border-radius: 18px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.16s, background 0.16s;
+}
+.ask-entry-group:hover {
+  border-color: #60a5fa;
+  background: #f8fbff;
+}
+.btn-ask-outline {
+  flex: 1;
+  height: 100%;
+  padding: 0 58px 0 20px;
+  border: none;
+  background: transparent;
+  color: #1e293b;
+  font-size: 22px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: color 0.16s;
+}
+.ask-entry-group:hover .btn-ask-outline {
+  color: #2563eb;
+}
+.btn-ask-kb-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s;
+}
+.btn-ask-kb-icon:hover {
+  background: #e8f1ff;
+  color: #2563eb;
+}
+.btn-deep-explain {
+  flex: 1;
+  height: 68px;
+  border-radius: 18px;
+  border: none;
+  background: linear-gradient(135deg, #5ba8ff 0%, #2773f5 100%);
+  box-shadow: 0 8px 20px rgba(39, 115, 245, 0.28);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+.btn-deep-explain:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(36, 114, 242, 0.38);
+}
+
+/* 语音提问白色大弧形区 (图1 1:1 还原：浅灰蓝衬底 + 白色拱顶 + 淡蓝“取消”、白底蓝波浪圆按钮、蓝底“发送”) */
+.right-bottom-bar.voice-open {
+  background: linear-gradient(180deg, rgba(236, 242, 250, 0) 0%, #eff4fb 42%, #e9f0f9 100%);
+  border-top: none;
+}
+.bottom-voice-dock {
+  display: none;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 48px 28px;
+  background: #ffffff;
+  border-radius: 50% 50% 0 0 / 38px 38px 0 0;
+  box-shadow: 0 -6px 26px rgba(148, 163, 184, 0.12);
+}
+.bottom-voice-dock.active {
+  display: flex;
+}
+.voice-ctrl-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+.voice-switch-kb-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1.5px solid #dbe6f6;
+  background: #f8fbff;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s, border-color 0.16s;
+}
+.voice-switch-kb-btn:hover {
+  background: #e8f1ff;
+  border-color: #93c5fd;
+  color: #2563eb;
+}
+
+/* 批改结果底部打字提问条 */
+.bottom-voice-dock.text-mode {
+  padding: 18px 28px 22px;
+  border-radius: 22px 22px 0 0;
+}
+.voice-text-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.voice-switch-mic-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1.5px solid #dbe6f6;
+  background: #f8fbff;
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+.voice-switch-mic-btn:hover {
+  background: #e8f1ff;
+  border-color: #93c5fd;
+}
+.voice-text-input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  padding: 0 20px;
+  border-radius: 28px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 20px;
+  outline: none;
+  transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
+}
+.voice-text-input:focus {
+  border-color: #3b82f6;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+.voice-text-input::placeholder {
+  color: #94a3b8;
+}
+.voice-text-cancel-btn,
+.voice-text-send-btn {
+  height: 56px;
+  padding: 0 22px;
+  border-radius: 28px;
+  border: none;
+  font-size: 19px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.14s, background 0.16s;
+}
+.voice-text-cancel-btn {
+  background: #eef4ff;
+  color: #2b7bff;
+}
+.voice-text-cancel-btn:hover {
+  background: #dceafe;
+}
+.voice-text-send-btn {
+  padding: 0 28px;
+  background: linear-gradient(135deg, #4b9aff 0%, #2563eb 100%);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+}
+.voice-text-send-btn:hover {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+.voice-text-send-btn:active {
+  transform: scale(0.97);
+}
+.voice-cancel-btn,
+.voice-send-btn {
+  width: 170px;
+  height: 68px;
+  border-radius: 34px;
+  border: none;
+  font-size: 21px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.18s ease, box-shadow 0.2s ease;
+}
+.voice-cancel-btn {
+  background: #e8effc;
+  color: #2b7bff;
+}
+.voice-cancel-btn:hover {
+  background: #dce8fc;
+}
+.voice-send-btn {
+  background: #2c7bff;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(44, 123, 255, 0.28);
+}
+.voice-send-btn:hover {
+  background: #1d6df2;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(44, 123, 255, 0.36);
+}
+.voice-wave-btn {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 232, 240, 0.65);
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(100, 116, 139, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.2s ease;
+}
+.voice-wave-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 10px 28px rgba(44, 123, 255, 0.18);
+}
+.wave-bar {
+  width: 4.5px;
+  border-radius: 3px;
+  background: #4b96ff;
+  height: 18px;
+  animation: voiceWave 0.95s ease-in-out infinite;
+}
+.wave-bar:nth-child(1) { height: 14px; animation-delay: 0s; }
+.wave-bar:nth-child(2) { height: 24px; animation-delay: 0.16s; }
+.wave-bar:nth-child(3) { height: 32px; animation-delay: 0.32s; }
+.wave-bar:nth-child(4) { height: 22px; animation-delay: 0.12s; }
+.wave-bar:nth-child(5) { height: 14px; animation-delay: 0.28s; }
+.voice-wave-btn.paused .wave-bar {
+  animation: none;
+  opacity: 0.6;
+}
+@keyframes voiceWave {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1.08); }
+}
+
+/* ==================== 双层顺滑切换伴学老师 ==================== */
+#companion-dock {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  height: 320px;
+  z-index: 45;
+  pointer-events: none;
+}
+#companion-dock.hidden-for-voice {
+  display: none;
+}
+
+/* 层1：默认小头像按钮（支持拖动并始终自动吸右 + 丝滑缩小淡出） */
+.companion-avatar-pill {
+  position: absolute;
+  right: 20px;
+  bottom: 118px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: linear-gradient(135deg, #dceeff 0%, #b5dcff 100%);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.24);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: right 0.36s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.2s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease, box-shadow 0.2s ease;
+}
+.companion-avatar-pill.dragging {
+  cursor: grabbing;
+  transform: scale(1.08);
+  box-shadow: 0 14px 32px rgba(37, 99, 235, 0.38);
+}
+.companion-avatar-pill:hover {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.34);
+}
+#view-result.companion-mode .companion-avatar-pill {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-18px, 34px) scale(0.58);
+}
+.companion-avatar-pill img {
+  position: absolute;
+  width: 270%;
+  height: 270%;
+  max-width: none;
+  left: 50%;
+  top: 0;
+  transform: translate(-51.5%, -1.5%);
+  object-fit: cover;
+}
+
+/* 层2：伴学展开舞台（老师立像 + 弧形光晕 + 圈问/举手，独立层硬件加速上浮，无生硬重排） */
+.companion-expanded-stage {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  height: 310px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(58px) scale(0.84);
+  transform-origin: 80% 100%;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+}
+#view-result.companion-mode .companion-expanded-stage {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.companion-radial-arc {
+  position: absolute;
+  right: 68px;
+  bottom: 84px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 75% 75%, rgba(186, 230, 253, 0.56) 0%, rgba(199, 210, 254, 0.34) 55%, rgba(255, 255, 255, 0) 75%);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.75);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.05s, opacity 0.32s ease 0.05s;
+}
+#view-result.companion-mode .companion-radial-arc {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.companion-teacher-standing {
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  width: 192px;
+  height: 218px;
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+#view-result.companion-mode .companion-teacher-standing {
+  pointer-events: auto;
+}
+.companion-teacher-standing img {
+  height: 252px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: top center;
+  transform: translateY(34px);
+  filter: drop-shadow(0 8px 20px rgba(15, 23, 42, 0.22));
+}
+
+.comp-round-btn {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 22px rgba(59, 130, 246, 0.22), inset 0 2px 6px rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(32px, 34px) scale(0.5);
+}
+#view-result.companion-mode .comp-round-btn {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+#btn-circle-ask {
+  right: 210px;
+  bottom: 118px;
+  width: 78px;
+  height: 78px;
+  background: radial-gradient(circle at 35% 25%, #f5f3ff 0%, #dde0ff 56%, #b4beff 100%);
+  color: #2f3b69;
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) 0.06s, opacity 0.24s ease 0.06s, box-shadow 0.18s;
+}
+#btn-hand-raise {
+  right: 138px;
+  bottom: 212px;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle at 35% 25%, #effaff 0%, #bce6ff 55%, #75cbff 100%);
+  color: #1e4268;
+  transition: transform 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s, opacity 0.24s ease 0.12s, box-shadow 0.18s;
+}
+#view-result.companion-mode .comp-round-btn:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.3);
+}
+.comp-round-btn.active {
+  border-color: #38bdf8;
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.72), inset 0 2px 6px rgba(255, 255, 255, 0.95);
+}
+
+

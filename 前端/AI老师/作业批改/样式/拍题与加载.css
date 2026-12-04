@@ -1,0 +1,291 @@
+/* ==================== 1. 拍题视图 (view-camera) ==================== */
+#view-camera {
+  background: #10141d;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.camera-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+#camera-preview-img,
+#live-camera-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+#camera-preview-img.is-uploaded {
+  object-fit: contain;
+  background: #10141d;
+}
+#live-camera-canvas {
+  display: none;
+  z-index: 2;
+}
+/* 隐藏离屏 video 源，避免浏览器在画面右上角弹出“实时字幕 / 窗口画中画”悬浮条 */
+#live-camera-video {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+#doc-quad-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+}
+.q-detect-rect {
+  fill: rgba(45, 156, 255, 0.08);
+  stroke: rgba(58, 165, 255, 0.9);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px rgba(58, 165, 255, 0.45));
+}
+.q-detect-corner {
+  fill: none;
+  stroke: #60b8ff;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.q-detect-tag-bg {
+  fill: rgba(37, 99, 235, 0.92);
+}
+.q-detect-tag-text {
+  fill: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+.camera-topbar {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 36px;
+  pointer-events: none;
+}
+.camera-topbar > * {
+  pointer-events: auto;
+}
+.cam-back-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(15, 23, 42, 0.36);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.cam-back-btn:hover {
+  background: rgba(15, 23, 42, 0.56);
+}
+.cam-back-btn:active {
+  transform: scale(0.94);
+}
+.cam-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cam-history-btn {
+  height: 50px;
+  padding: 0 22px;
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.cam-history-btn:hover {
+  background: rgba(15, 23, 42, 0.68);
+}
+
+/* 拍题顶部轻微提示（仅作样本切换与实拍辅助） */
+.cam-source-bar {
+  position: absolute;
+  bottom: 34px;
+  left: 36px;
+  z-index: 16;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.cam-chip {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.18s;
+}
+.cam-chip:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+.cam-chip.active {
+  background: #2f88ff;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(47, 136, 255, 0.45);
+}
+
+/* 拍题右侧/右下角控制区 */
+.cam-right-controls {
+  position: absolute;
+  right: 48px;
+  bottom: 60px;
+  z-index: 16;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cam-shutter-btn {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: transparent;
+  box-shadow: 0 10px 28px rgba(22, 96, 230, 0.36);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+}
+.cam-shutter-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 14px 34px rgba(22, 96, 230, 0.48);
+}
+.cam-shutter-btn:active {
+  transform: scale(0.94);
+}
+.cam-shutter-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #4ca2ff 0%, #2478ff 58%, #165ee6 100%);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+#shutter-flash {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+#shutter-flash.flash {
+  animation: shutterFlash 0.28s ease-out;
+}
+@keyframes shutterFlash {
+  0% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+/* ==================== 2. 加载定位视图 (view-loading) ==================== */
+#view-loading {
+  align-items: center;
+  justify-content: center;
+  background: #0f172a;
+}
+.loading-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.48) blur(2px);
+}
+.scan-laser {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent 5%, #38bdf8 50%, transparent 95%);
+  box-shadow: 0 0 24px 6px rgba(56, 189, 248, 0.55);
+  animation: scanSweep 1.15s ease-in-out infinite;
+  z-index: 4;
+}
+@keyframes scanSweep {
+  0% { top: 12%; opacity: 0.2; }
+  50% { top: 82%; opacity: 1; }
+  100% { top: 12%; opacity: 0.2; }
+}
+.loading-card {
+  position: relative;
+  z-index: 10;
+  width: 340px;
+  height: 320px;
+  border-radius: 34px;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+.spinner-ring {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 6px solid #e6f0ff;
+  border-top-color: #2c7eff;
+  border-right-color: #2c7eff;
+  animation: spinLoader 0.85s linear infinite;
+}
+@keyframes spinLoader {
+  to { transform: rotate(360deg); }
+}
+.loading-card-text {
+  font-size: 26px;
+  font-weight: 500;
+  color: #64748b;
+  letter-spacing: 1px;
+}
+.loading-sub-text {
+  position: absolute;
+  bottom: 24px;
+  font-size: 16px;
+  color: #94a3b8;
+}
+
