@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="932" height="462" viewBox="0 0 932 462" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Rectangle 20015" filter="url(#filter0_i_0_34)">
+<path d="M0 91.879C0 78.6241 10.7452 67.879 24 67.879H193.562C206.546 67.879 219.223 63.9295 229.91 56.555L295.459 11.3239C306.146 3.94944 318.823 0 331.807 0H908C921.255 0 932 10.7452 932 24V438C932 451.255 921.255 462 908 462H24C10.7451 462 0 451.255 0 438L0 91.879Z" fill="url(#paint0_linear_0_34)"/>
+</g>
+<defs>
+<filter id="filter0_i_0_34" x="0" y="0" width="932" height="462" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.81 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_34"/>
+</filter>
+<linearGradient id="paint0_linear_0_34" x1="466" y1="0" x2="466" y2="462" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.14"/>
+<stop offset="0.214303" stop-color="white"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+</defs>
+</svg>

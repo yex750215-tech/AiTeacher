@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>威学100 - AI 学情诊断</title>
+  <script>
+    (function () {
+      var s = Math.min((window.innerWidth - 48) / 2064, (window.innerHeight - 48) / 1264);
+      document.documentElement.style.setProperty('--tablet-scale', s > 0 ? s : 1);
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    input, textarea { user-select: text; font-family: inherit; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.36); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.56); }
+
+    body {
+      margin: 0; padding: 0; background: #1a1a20;
+      font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden; width: 100vw; height: 100vh;
+      display: flex; align-items: center; justify-content: center; color: #2c2d2f;
+    }
+
+    /* 物理平板外框 (2064 x 1264，内屏 2000 x 1200 — 与首页 1:1 对齐) */
+    #tablet-device {
+      position: relative; width: 2064px; height: 1264px; padding: 32px;
+      border-radius: 52px;
+      background: linear-gradient(145deg, #262730 0%, #15161c 100%);
+      box-shadow:
+        inset 0 0 0 2px rgba(255,255,255,0.18),
+        inset 0 0 0 5px rgba(0,0,0,0.7),
+        0 0 0 3px #2d2e37, 0 0 0 6px #101116,
+        0 40px 100px -20px rgba(0,0,0,0.85),
+        0 20px 40px -10px rgba(0,0,0,0.6);
+      transform-origin: center center;
+      transform: scale(var(--tablet-scale, 1));
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    }
+    .tablet-camera {
+      position: absolute; top: 11px; left: 50%; transform: translateX(-50%);
+      width: 10px; height: 10px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #1e293b 0%, #020617 80%);
+      box-shadow: inset 0 0 2px rgba(56,189,248,0.6), 0 0 0 1px rgba(255,255,255,0.15); z-index: 100;
+    }
+    .tablet-sensor {
+      position: absolute; top: 13px; left: calc(50% + 20px); width: 6px; height: 6px;
+      border-radius: 50%; background: #0f172a; z-index: 100;
+    }
+    .tablet-btn-power { position: absolute; top: -8px; right: 140px; width: 68px; height: 6px; background: #2b2c36; border-radius: 3px 3px 0 0; }
+    .tablet-btn-vol-up { position: absolute; top: 140px; right: -8px; width: 6px; height: 64px; background: #2b2c36; border-radius: 0 3px 3px 0; }
+    .tablet-btn-vol-down { position: absolute; top: 220px; right: -8px; width: 6px; height: 64px; background: #2b2c36; border-radius: 0 3px 3px 0; }
+
+    #viewport-container {
+      width: 2000px; height: 1200px; position: relative; border-radius: 24px; overflow: hidden;
+      background: #dfe5f2;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.08);
+      transition: opacity 0.16s ease-out;
+      animation: pageScreenEnter 0.18s ease-out;
+    }
+    @keyframes pageScreenEnter { from { opacity: 0; } to { opacity: 1; } }
+    #viewport-container.page-leaving { opacity: 0.9; pointer-events: none; }
+
+    .diag-view {
+      position: absolute; inset: 0; display: none; flex-direction: column; overflow: hidden;
+      background: #dfe5f2;
+    }
+    .diag-view.active { display: flex; }
+
+    /* 与首页/AI老师完全一致的纯净浅灰蓝底色 (#dfe5f2) + 双层玻璃 Bento 容器 */
+    .bento-glass-shell {
+      border-radius: 36px;
+      background: rgba(255, 255, 255, 0.42);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      padding: 18px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 18px 42px -12px rgba(72, 104, 168, 0.12);
+    }
+    .bento-inner-card {
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+
+    /* 首页/个人中心同款顶栏规范 (1800px 居中对齐：左右各 100px) */
+    .hp-page-topbar {
+      position: relative; z-index: 10;
+      height: 106px; padding: 26px 100px 0;
+      display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+    }
+    .hp-top-left { display: flex; align-items: center; gap: 20px; }
+    .hp-circle-back {
+      width: 62px; height: 62px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.95);
+      background: #ffffff; color: #2c2d2f;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(44,45,47,0.07);
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+    }
+    .hp-circle-back:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 24px rgba(74,122,255,0.16); }
+    .hp-circle-back:active { transform: scale(0.95); }
+
+    .hp-title-wrap { position: relative; display: flex; align-items: center; gap: 14px; }
+    .hp-page-title {
+      font-size: 36px; font-weight: 600; color: #2c2d2f; letter-spacing: -0.3px; margin: 0;
+      line-height: 44px;
+    }
+    .hp-title-smile {
+      position: absolute; left: 56px; bottom: -10px; width: 28px; height: 6px; pointer-events: none;
+    }
+    .hp-meta-pill {
+      padding: 7px 18px; border-radius: 999px;
+      background: rgba(255,255,255,0.78); border: 1px solid rgba(255,255,255,0.95);
+      color: #5173cd; font-size: 18px; font-weight: 600;
+      box-shadow: 0 4px 12px rgba(72,104,168,0.06);
+    }
+
+    .hp-top-actions { display: flex; align-items: center; gap: 12px; }
+    .hp-pill-btn {
+      height: 52px; padding: 0 24px; border-radius: 999px;
+      border: 1.5px solid rgba(255,255,255,0.95); background: rgba(255,255,255,0.84);
+      color: #2c2d2f; font-size: 19px; font-weight: 500; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 6px 16px rgba(72,104,168,0.08);
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .hp-pill-btn:hover { background: #ffffff; transform: translateY(-2px); box-shadow: 0 10px 22px rgba(72,104,168,0.14); }
+    .hp-pill-btn.accent {
+      background: linear-gradient(90deg, #effcf9 0%, #eaf2ff 100%);
+      color: #4d70cc; border-color: rgba(255,255,255,0.98); font-weight: 600;
+      box-shadow: 0 8px 20px rgba(81,115,205,0.12);
+    }
+    .hp-pill-btn.primary {
+      border: none; background: linear-gradient(90deg, #74a5ff 0%, #5173cd 100%);
+      color: #ffffff; font-weight: 600;
+      box-shadow: 0 10px 22px rgba(81,115,205,0.22);
+    }
+    .hp-pill-badge {
+      padding: 2px 9px; border-radius: 999px; background: #edf3ff; color: #5173cd;
+      font-size: 15px; font-weight: 700;
+    }
+
+    /* ==================== 1. 拍作业/试卷取景页 (#view-camera) ==================== */
+    #view-camera { background: #14171f; }
+    .camera-stage { position: absolute; inset: 0; overflow: hidden; }
+    #camera-preview-img, #live-camera-video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease;
+    }
+    #live-camera-video { display: none; }
+    #cam-quad-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
+
+    .cam-topbar {
+      position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between;
+      padding: 30px 48px; pointer-events: none;
+    }
+    .cam-topbar > * { pointer-events: auto; }
+    .cam-top-left { display: flex; align-items: center; gap: 16px; }
+    .cam-back-btn {
+      width: 58px; height: 58px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.34);
+      background: rgba(15,23,42,0.46); backdrop-filter: blur(12px); color: #fff;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.18s;
+    }
+    .cam-back-btn:hover { background: rgba(15,23,42,0.7); transform: scale(1.04); }
+    .cam-badge-pill {
+      height: 48px; padding: 0 22px; border-radius: 999px;
+      background: rgba(15,23,42,0.5); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.95);
+      font-size: 19px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .cam-top-actions { display: flex; align-items: center; gap: 14px; }
+    .cam-top-pill {
+      height: 52px; padding: 0 26px; border-radius: 26px;
+      background: rgba(20,24,34,0.6); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.26); color: #fff;
+      font-size: 20px; font-weight: 500; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; transition: 0.16s;
+    }
+    .cam-top-pill:hover { background: rgba(20,24,34,0.85); transform: translateY(-1px); }
+
+    .cam-bottom-left {
+      position: absolute; left: 48px; bottom: 36px; z-index: 20;
+      display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 999px;
+      background: rgba(15,23,42,0.68); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .cam-mode-chip {
+      height: 44px; padding: 0 18px; border-radius: 22px; border: none; background: transparent;
+      color: rgba(255,255,255,0.88); font-size: 19px; font-weight: 500; cursor: pointer; transition: 0.16s;
+    }
+    .cam-mode-chip.active { background: linear-gradient(90deg, #4b83ff, #2f63eb); color: #fff; }
+
+    .cam-right-rail {
+      position: absolute; right: 52px; bottom: 56px; z-index: 22;
+      display: flex; flex-direction: column; align-items: center; gap: 26px;
+    }
+    .cam-captured-stack { display: none; flex-direction: column; align-items: center; gap: 24px; }
+    .cam-captured-stack.visible { display: flex; }
+    .cam-thumb-box { position: relative; width: 92px; height: 92px; }
+    .cam-thumb-img { width: 92px; height: 92px; border-radius: 18px; border: 2.5px solid #fff; object-fit: cover; box-shadow: 0 10px 24px rgba(0,0,0,0.45); }
+    .cam-thumb-badge {
+      position: absolute; top: -10px; right: -10px; width: 34px; height: 34px; border-radius: 50%;
+      background: #2f7bff; color: #fff; font-size: 19px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cam-go-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .cam-go-btn {
+      width: 92px; height: 92px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, #22c9e6 0%, #3b82f6 100%); color: #fff;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 12px 28px rgba(59,130,246,0.52); transition: 0.16s;
+    }
+    .cam-go-btn:hover { transform: scale(1.06); }
+    .cam-go-label { color: #fff; font-size: 20px; font-weight: 600; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+    .cam-rotate-btn {
+      width: 68px; height: 68px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(15,23,42,0.56); backdrop-filter: blur(8px); color: #fff;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.16s;
+    }
+    .cam-rotate-btn:hover { background: rgba(15,23,42,0.8); }
+    .cam-shutter-btn {
+      width: 112px; height: 112px; border-radius: 50%; border: 6px solid rgba(255,255,255,0.42);
+      background: #ffffff; color: #1e293b; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 14px 36px rgba(0,0,0,0.42); transition: 0.14s;
+    }
+    .cam-shutter-btn:active { transform: scale(0.93); }
+
+    /* 示例预览弹窗 (融合首页磨砂双层卡片风格) */
+    #diag-sample-modal {
+      position: absolute; inset: 0; z-index: 120;
+      background: rgba(20, 28, 48, 0.36); backdrop-filter: blur(8px);
+      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+    }
+    #diag-sample-modal.open { display: flex; }
+    .sample-modal-shell {
+      padding: 16px; border-radius: 40px;
+      background: rgba(255, 255, 255, 0.44); border: 1.5px solid rgba(255,255,255,0.8);
+      box-shadow: 0 28px 72px rgba(28, 46, 92, 0.28);
+      animation: popIn 0.22s cubic-bezier(0.22,1,0.36,1);
+    }
+    .sample-modal-card {
+      position: relative; width: 690px; border-radius: 30px; padding: 32px 44px 34px;
+      background: linear-gradient(155deg, #ebfefc 0%, #eaf3ff 48%, #ffffff 100%);
+      text-align: center;
+    }
+    @keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .sample-close-btn {
+      position: absolute; top: 18px; right: 18px; width: 42px; height: 42px; border-radius: 50%;
+      border: none; background: rgba(148,163,184,0.28); color: #475569; font-size: 20px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.15s;
+    }
+    .sample-close-btn:hover { background: rgba(148,163,184,0.45); color: #1e293b; }
+    .sample-title-row { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 10px; }
+    .sample-line { width: 56px; height: 2px; background: linear-gradient(90deg, transparent, #60a5fa); }
+    .sample-line.right { background: linear-gradient(270deg, transparent, #60a5fa); }
+    .sample-title { font-size: 38px; font-weight: 800; color: #2c2d2f; letter-spacing: 1px; }
+    .sample-sub { font-size: 20px; color: #4f6f95; line-height: 1.5; margin-bottom: 20px; }
+    .sample-sheet-stage {
+      position: relative; display: inline-block; padding: 10px; background: #fff; border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(37,99,235,0.12);
+    }
+    #diag-sample-img { display: block; width: 470px; height: 508px; object-fit: contain; border-radius: 10px; }
+    .sample-corner { position: absolute; width: 22px; height: 22px; border-color: #3b82f6; border-style: solid; pointer-events: none; }
+    .sample-corner.tl { top: 0; left: 0; border-width: 4px 0 0 4px; border-top-left-radius: 8px; }
+    .sample-corner.tr { top: 0; right: 0; border-width: 4px 4px 0 0; border-top-right-radius: 8px; }
+    .sample-corner.bl { bottom: 0; left: 0; border-width: 0 0 4px 4px; border-bottom-left-radius: 8px; }
+    .sample-corner.br { bottom: 0; right: 0; border-width: 0 4px 4px 0; border-bottom-right-radius: 8px; }
+    .sample-float-tag {
+      position: absolute; display: flex; align-items: center; gap: 10px;
+      padding: 10px 16px; border-radius: 16px; background: rgba(255,255,255,0.96);
+      border: 1px solid #e6efff;
+      box-shadow: 0 10px 26px rgba(44,62,108,0.14); text-align: left; white-space: nowrap;
+    }
+    .sample-float-tag.t1 { top: 52px; right: -54px; }
+    .sample-float-tag.t2 { top: 146px; left: -64px; }
+    .sample-float-tag.t3 { bottom: 126px; right: -48px; }
+    .sft-name { font-size: 17px; font-weight: 700; color: #2c2d2f; }
+    .sft-pill { display: inline-block; margin-top: 3px; padding: 1px 8px; border-radius: 6px; font-size: 13px; font-weight: 700; }
+    .sft-pill.ok { background: #dcfce7; color: #15803d; }
+    .sft-pill.warn { background: #fef9c3; color: #b45309; }
+    .sft-pill.err { background: #ffe4e6; color: #e11d48; }
+    .sample-teacher-cutout {
+      position: absolute; left: -46px; bottom: -10px; width: 204px; height: 214px; object-fit: contain; pointer-events: none;
+      filter: drop-shadow(0 8px 18px rgba(30,58,138,0.18));
+    }
+    .sample-try-btn {
+      width: 340px; height: 72px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.45);
+      background: linear-gradient(90deg, #4b83ff 0%, #2f63eb 100%); color: #fff;
+      font-size: 26px; font-weight: 600; cursor: pointer;
+      box-shadow: 0 14px 32px rgba(47,99,235,0.38); transition: 0.16s;
+    }
+    .sample-try-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(47,99,235,0.5); }
+
+    /* ==================== 2. AI 扫描诊断加载页 (#view-loading) ==================== */
+    #view-loading { align-items: center; justify-content: center; background: #1e293b; }
+    #loading-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.34; filter: blur(5px); }
+    .scan-laser {
+      position: absolute; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, transparent, #22c9e6, #4b83ff, transparent);
+      box-shadow: 0 0 28px 6px rgba(56,189,248,0.7);
+      animation: laserMove 1.8s ease-in-out infinite;
+    }
+    @keyframes laserMove { 0% { top: 8%; } 50% { top: 88%; } 100% { top: 8%; } }
+    .loading-card {
+      position: relative; z-index: 10; padding: 40px 58px; border-radius: 32px;
+      background: rgba(255,255,255,0.9); backdrop-filter: blur(18px); color: #2c2d2f; text-align: center;
+      border: 1.5px solid #ffffff; box-shadow: 0 28px 72px rgba(15,23,42,0.34);
+    }
+    .loading-spinner {
+      width: 56px; height: 56px; margin: 0 auto 20px; border-radius: 50%;
+      border: 5px solid #dbeafe; border-top-color: #2f63eb;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-stream-box {
+      display: none;
+      margin: 18px auto 0;
+      width: 760px;
+      max-width: 100%;
+      max-height: 180px;
+      overflow-y: auto;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #f5f9ff;
+      border: 1px solid #dbeafe;
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #334155;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .loading-stream-box.visible { display: block; }
+
+    /* ==================== 3. 学情诊断报告页 (#view-report — 1:1 还原经典蓝底网格设计图1) ==================== */
+    #view-report {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.18) 1px, transparent 1px),
+        linear-gradient(180deg, #83b2fa 0%, #bad5fe 34%, #e2eeff 72%, #eef5ff 100%);
+      background-size: 48px 48px, 48px 48px, 100% 100%;
+      overflow-y: auto;
+    }
+    .report-topbar {
+      position: relative;
+      z-index: 10;
+      height: 84px;
+      padding: 18px 64px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .report-back-btn {
+      width: 52px;
+      height: 52px;
+      border: none;
+      background: transparent;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+    .report-back-btn:hover { background: rgba(255,255,255,0.28); transform: translateX(-2px); }
+    .report-center-title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      margin: 0;
+      font-size: 36px;
+      font-weight: 600;
+      color: #0f172a;
+      letter-spacing: 0.4px;
+    }
+    .report-detail-btn {
+      height: 54px;
+      padding: 0 32px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255,255,255,0.96);
+      background: rgba(255,255,255,0.92);
+      color: #2f63eb;
+      font-size: 21px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(37,99,235,0.12);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .report-detail-btn:hover { background: #ffffff; transform: translateY(-1px); }
+
+    .report-scroll-wrap {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1820px;
+      margin: 0 auto;
+      padding: 8px 56px 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 顶部 Hero 区：AI 老师 + 气泡 + 宝蓝双联票据卡 */
+    .report-hero-row {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      min-height: 274px;
+      padding-left: 26px;
+    }
+    .hero-teacher-stage {
+      position: relative;
+      z-index: 3;
+      width: 460px;
+      height: 274px;
+      flex-shrink: 0;
+    }
+    .hero-teacher-clip {
+      width: 300px;
+      height: 274px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+    }
+    .hero-teacher-img {
+      height: 364px;
+      width: auto;
+      object-fit: contain;
+      pointer-events: none;
+      margin-left: 16px;
+      margin-bottom: -94px;
+      filter: drop-shadow(0 10px 22px rgba(29, 52, 88, 0.16));
+    }
+    .hero-speech-bubble {
+      position: absolute;
+      left: 248px;
+      top: 50px;
+      z-index: 6;
+      padding: 12px 24px;
+      border-radius: 24px;
+      border-bottom-left-radius: 6px;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 23px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.14);
+      white-space: nowrap;
+    }
+
+    .hero-ticket-card {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      max-width: 1180px;
+      height: 242px;
+      margin-bottom: 18px;
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(135deg, #3c6ef6 0%, #2452db 56%, #2049cf 100%);
+      background-size: 42px 42px, 42px 42px, 100% 100%;
+      box-shadow: 0 18px 40px rgba(32, 73, 207, 0.25);
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+    }
+    .ticket-notch-top, .ticket-notch-bottom {
+      position: absolute;
+      left: 53.5%;
+      width: 22px;
+      height: 22px;
+      margin-left: -11px;
+      border-radius: 50%;
+      background: #a4c6fc;
+      z-index: 4;
+    }
+    .ticket-notch-top { top: -11px; }
+    .ticket-notch-bottom { bottom: -11px; background: #b5d2fe; }
+    .ticket-seam-line {
+      position: absolute;
+      left: 53.5%;
+      top: 16px;
+      bottom: 16px;
+      border-left: 1.5px dashed rgba(255, 255, 255, 0.26);
+      z-index: 3;
+    }
+    .ticket-left-panel {
+      flex: 1.15;
+      min-width: 0;
+      padding: 26px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dash-greeting {
+      font-size: 24px;
+      line-height: 1.44;
+      color: #ffffff;
+      font-weight: 500;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .dash-kpi-bar {
+      background: rgba(13, 33, 108, 0.28);
+      border-radius: 16px;
+      padding: 15px 10px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .dash-kpi-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .dash-kpi-cell:last-child { border-right: none; }
+    .dash-kpi-lbl {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.88);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot-green { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; display: inline-block; }
+    .dot-red { width: 8px; height: 8px; border-radius: 50%; background: #f87171; display: inline-block; }
+    .dash-kpi-val {
+      font-size: 34px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .ticket-right-panel {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 26px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #report-gauge-mount {
+      width: 280px;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dash-beat-text {
+      font-size: 19px;
+      line-height: 1.35;
+      color: #ffffff;
+      font-weight: 500;
+      margin-top: 4px;
+      text-align: center;
+    }
+    .beat-hl { color: #4ade80; font-weight: 700; }
+    .dash-time-text {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    /* DeepSeek R1 深度思考条 */
+    .thinking-pill-bar {
+      position: relative;
+      z-index: 6;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 10px 26px rgba(59, 130, 246, 0.10);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+    .thinking-pill-head {
+      width: 100%;
+      padding: 13px 28px;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .thinking-head-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+    .thinking-av-pair {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .thinking-av-teacher {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 12%;
+      transform: scale(1.25);
+      transform-origin: center 18%;
+      background: #e0edff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.16);
+      position: relative;
+      z-index: 2;
+    }
+    .thinking-av-ds {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #eef5ff;
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: -10px;
+      z-index: 1;
+    }
+    .thinking-title-text {
+      font-size: 23px;
+      font-weight: 500;
+      color: #2f63eb;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .thinking-chevron-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #edf3ff;
+      color: #3b82f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .thinking-pill-bar.expanded .thinking-chevron-btn { transform: rotate(180deg); }
+    .thinking-trace-collapse {
+      display: none;
+      padding: 4px 28px 20px;
+      border-top: 1px solid #eef2f7;
+    }
+    .thinking-pill-bar.expanded .thinking-trace-collapse { display: block; }
+    .thinking-step-item {
+      margin-top: 10px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: #f5f9ff;
+      border: 1px solid #e6efff;
+      border-left: 4px solid #3b82f6;
+      font-size: 17px;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+    .thinking-source-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #eff6ff;
+      color: #2563eb;
+      border: 1px solid #dbeafe;
+    }
+    .thinking-source-pill.sample { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+    .thinking-source-pill.offline { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+    .thinking-meta-note {
+      margin-top: 10px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      font-size: 14px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+    .thinking-raw-details {
+      margin-top: 10px;
+      border-radius: 12px;
+      border: 1px solid #dbeafe;
+      background: #f8fbff;
+      overflow: hidden;
+    }
+    .thinking-raw-summary {
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #2563eb;
+      cursor: pointer;
+      user-select: none;
+    }
+    .thinking-raw-pre {
+      margin: 0;
+      padding: 10px 16px 14px;
+      border-top: 1px solid #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #334155;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    /* 01 诊断结果 & 02 巩固加练 白色大圆角卡片 */
+    .report-section-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      padding: 28px 36px 32px;
+      box-shadow: 0 12px 32px rgba(59, 130, 246, 0.08);
+      margin-bottom: 22px;
+    }
+    .report-section-card:last-of-type { margin-bottom: 0; }
+    .sec-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .sec-num-badge {
+      width: 54px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #5294ff 0%, #2563eb 100%);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sec-head-title {
+      font-size: 30px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .sec-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 16px 0 22px;
+    }
+    .sec-sub-text {
+      font-size: 22px;
+      color: #1e293b;
+      line-height: 1.45;
+    }
+    .btn-add-hw {
+      height: 48px;
+      padding: 0 30px;
+      border-radius: 999px;
+      border: 1.5px solid #bfd4ff;
+      background: #ffffff;
+      color: #2f63eb;
+      font-size: 19px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.16s;
+    }
+    .btn-add-hw:hover { background: #f0f6ff; }
+    .btn-add-hw.added {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      color: #94a3b8;
+    }
+
+    /* 01 诊断结果表 */
+    .kp-table-panel {
+      background: #fafcff;
+      border-radius: 22px;
+      padding: 20px 36px 22px;
+    }
+    .kp-table-head {
+      display: grid;
+      grid-template-columns: 2.2fr 1.1fr 1fr;
+      align-items: center;
+      padding: 6px 0 18px;
+      font-size: 18px;
+      color: #64748b;
+      text-align: center;
+    }
+    .kp-table-head > :first-child { text-align: left; padding-left: 72px; }
+    .kp-table-row {
+      display: grid;
+      grid-template-columns: 2.2fr 1.1fr 1fr;
+      align-items: center;
+      padding: 18px 0;
+      border-top: 1px solid #eef2f7;
+    }
+    .kp-table-row:first-child { border-top: none; }
+    .kp-col-name {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+    }
+    .kp-cube-ico {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .kp-name-stack { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .kp-name-text { font-size: 24px; font-weight: 600; color: #1e293b; }
+    .kp-tags-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .kp-tag {
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #ffffff;
+    }
+    .kp-tag.blue { color: #3b66df; border: 1px solid #93b4ff; }
+    .kp-tag.orange { color: #d97706; border: 1px solid #f7c36a; }
+
+    .kp-col-mastery {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .kp-pct-val { font-size: 25px; font-weight: 700; color: #0f172a; }
+    .kp-delta-line { font-size: 17px; color: #64748b; }
+    .delta-up { color: #2f63eb; font-weight: 600; }
+    .delta-down { color: #ef4444; font-weight: 600; }
+
+    .kp-col-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .kp-col-status.mastered { color: #22c55e; }
+    .kp-col-status.weak { color: #ef4444; }
+    .kp-col-status.improve { color: #f59e0b; }
+
+    /* 思考条右侧识别学科标签 */
+    .thinking-head-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .thinking-subj-pill {
+      padding: 5px 15px;
+      border-radius: 999px;
+      background: #edf3ff;
+      border: 1px solid #cfe0ff;
+      color: #2f63eb;
+      font-size: 16px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* 03 错因与采分点剖析 */
+    .err-breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .err-cat-card {
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid transparent;
+    }
+    .err-cat-card.concept { background: #fff1f3; border-color: #ffdce3; }
+    .err-cat-card.method { background: #fff8e6; border-color: #fae6b8; }
+    .err-cat-card.reading { background: #eef5ff; border-color: #d6e6ff; }
+    .err-cat-card.norm { background: #ecfdf5; border-color: #c8f3df; }
+    .err-cat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .err-cat-name { font-size: 17.5px; font-weight: 600; color: #1e293b; }
+    .err-cat-pct { font-size: 21px; font-weight: 700; }
+    .err-cat-card.concept .err-cat-pct { color: #e11d48; }
+    .err-cat-card.method .err-cat-pct { color: #d97706; }
+    .err-cat-card.reading .err-cat-pct { color: #2f63eb; }
+    .err-cat-card.norm .err-cat-pct { color: #16a34a; }
+    .err-cat-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.85); overflow: hidden; }
+    .err-cat-fill { height: 100%; border-radius: 999px; }
+    .err-cat-card.concept .err-cat-fill { background: #f43f5e; }
+    .err-cat-card.method .err-cat-fill { background: #f59e0b; }
+    .err-cat-card.reading .err-cat-fill { background: #3b82f6; }
+    .err-cat-card.norm .err-cat-fill { background: #22c55e; }
+    .err-cat-note { font-size: 15.5px; color: #475569; line-height: 1.48; }
+
+    .findings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .finding-item {
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid #e6efff;
+      padding: 18px 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .finding-main { flex: 1; min-width: 0; }
+    .finding-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .finding-q-pill {
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: #edf3ff;
+      color: #2f63eb;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .finding-status-pill {
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .finding-status-pill.wrong { background: #ffe4e6; color: #e11d48; }
+    .finding-status-pill.partial { background: #fef3c7; color: #b45309; }
+    .finding-status-pill.highlight { background: #dcfce7; color: #15803d; }
+    .finding-title { font-size: 20px; font-weight: 600; color: #1e293b; }
+    .finding-detail { font-size: 17px; color: #475569; line-height: 1.5; margin-bottom: 10px; }
+    .finding-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .finding-chip {
+      padding: 5px 13px;
+      border-radius: 10px;
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .finding-chip.hit { background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; }
+    .finding-chip.miss { background: #fff1f2; border: 1px solid #fecdd3; color: #be123c; }
+    .finding-jump-btn {
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1.5px solid #bfd4ff;
+      background: #ffffff;
+      color: #2f63eb;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      align-self: center;
+      transition: 0.15s;
+    }
+    .finding-jump-btn:hover { background: #f0f6ff; }
+
+    /* 04 题型表现与学科能力 */
+    .sec04-split-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 28px;
+    }
+    .sec04-subbox {
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid #e6efff;
+      padding: 22px 26px;
+    }
+    .sec04-subhead {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stat-bar-list { display: flex; flex-direction: column; gap: 16px; }
+    .stat-bar-row { display: flex; flex-direction: column; gap: 7px; }
+    .stat-bar-top { display: flex; justify-content: space-between; font-size: 17.5px; font-weight: 600; color: #334155; }
+    .stat-bar-val { color: #2f63eb; font-weight: 700; }
+    .stat-bar-track { height: 10px; border-radius: 999px; background: #e8effc; overflow: hidden; }
+    .stat-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #56b4ff 0%, #2f63eb 100%); }
+    .stat-bar-fill.mint { background: linear-gradient(90deg, #34d399 0%, #2f63eb 100%); }
+
+    /* 右侧悬浮 AI 老师头像按钮 */
+    .report-float-teacher {
+      position: fixed;
+      right: 22px;
+      top: 660px;
+      z-index: 25;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      background: #eaf2ff;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(30, 58, 138, 0.22);
+      transition: transform 0.16s ease;
+    }
+    .report-float-teacher:hover { transform: scale(1.06); }
+    .report-float-teacher img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      transform: scale(1.42);
+      transform-origin: center 16%;
+      display: block;
+    }
+
+    /* ==================== 4. 针对练/加练作答页 + 草稿纸 (#view-practice) ==================== */
+    .prac-tabs-row { display: flex; align-items: center; gap: 12px; }
+    .prac-num-tab {
+      width: 84px; height: 50px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.88); color: #2c2d2f; font-size: 22px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 4px 12px rgba(72,104,168,0.08); transition: 0.16s;
+    }
+    .prac-num-tab.active { background: linear-gradient(90deg, #74a5ff, #5173cd); border-color: transparent; color: #ffffff; box-shadow: 0 8px 18px rgba(81,115,205,0.22); }
+    .prac-num-tab.answered:not(.active) { background: #e4eeff; color: #4a6ec7; }
+    .prac-num-tab.graded-right:not(.active) { background: #dcfce7; color: #15803d; }
+    .prac-num-tab.graded-wrong:not(.active) { background: #fee2e2; color: #dc2626; }
+
+    .practice-bento-wrap {
+      position: relative; z-index: 5; flex: 1; min-height: 0;
+      padding: 20px 100px 36px; display: flex;
+    }
+    .practice-split-shell { flex: 1; min-height: 0; display: flex; padding: 18px; }
+    .practice-split-card {
+      flex: 1; min-height: 0; border-radius: 26px; overflow: hidden;
+      background: #ffffff; display: flex; position: relative;
+      border: 1px solid rgba(255,255,255,0.95);
+    }
+    .practice-left-pane {
+      width: 50%; background: #f1f7ff; padding: 36px 42px; position: relative; overflow-y: auto;
+      border-right: 1px solid #e4efff;
+    }
+    .prac-type-badge {
+      display: inline-block; padding: 6px 16px; border-radius: 10px;
+      background: #ffffff; border: 1px solid #d9e7ff; color: #5173cd; font-size: 18px; font-weight: 600; margin-bottom: 24px;
+    }
+    .prac-stem-row { display: flex; align-items: flex-start; gap: 14px; }
+    .btn-prac-speak {
+      width: 42px; height: 42px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, #74a5ff, #5173cd); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; margin-top: 4px;
+      box-shadow: 0 6px 14px rgba(81,115,205,0.22);
+    }
+    .prac-stem-text { font-size: 28px; line-height: 50px; color: #2c2d2f; font-weight: 500; }
+
+    .practice-feedback-card { margin-top: 28px; border-radius: 20px; padding: 20px 24px; }
+    .practice-feedback-card.right { background: #f0fdf4; border: 1.5px solid #86efac; }
+    .practice-feedback-card.wrong { background: #fef2f2; border: 1.5px solid #fecaca; }
+    .prac-fb-head { display: flex; align-items: center; justify-content: space-between; font-size: 21px; font-weight: 700; margin-bottom: 10px; }
+    .practice-feedback-card.right .prac-fb-head { color: #15803d; }
+    .practice-feedback-card.wrong .prac-fb-head { color: #dc2626; }
+    .prac-fb-ask-btn {
+      padding: 6px 16px; border-radius: 999px; border: 1px solid #93c5fd; background: #fff; color: #2563eb;
+      font-size: 17px; font-weight: 600; cursor: pointer;
+    }
+    .prac-fb-exp { font-size: 20px; line-height: 34px; color: #334155; }
+
+    /* 左侧半透明深灰草稿纸覆盖层 (对齐 草稿.png) */
+    #practice-draft-overlay {
+      position: absolute; inset: 0; z-index: 25;
+      background: rgba(88, 92, 98, 0.78); backdrop-filter: blur(1.5px);
+      display: none; flex-direction: column;
+    }
+    #practice-draft-overlay.open { display: flex; }
+    .draft-handle { width: 66px; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.75); margin: 14px auto 0; pointer-events: none; }
+    .draft-tools-pill {
+      position: absolute; top: 56px; right: 24px; z-index: 30;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 6px 10px; border-radius: 16px; background: #ffffff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    }
+    .draft-tool-btn {
+      width: 48px; height: 40px; border: none; background: transparent; color: #1e293b;
+      font-size: 20px; font-weight: 700; cursor: pointer; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .draft-tool-btn:hover { background: #f1f5f9; }
+    .draft-divider { width: 1px; height: 22px; background: #e2e8f0; }
+    #practice-draft-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+
+    .practice-right-pane {
+      width: 50%; background: #ffffff; padding: 32px 44px; position: relative;
+      display: flex; flex-direction: column;
+    }
+    .prac-right-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+    .prac-kp-hint {
+      padding: 6px 16px; border-radius: 999px; background: #f1f7ff; color: #5173cd; font-size: 17px; font-weight: 600;
+    }
+    .btn-draft-toggle {
+      height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #dce8ff;
+      background: #f8fbff; color: #2c2d2f; font-size: 19px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: 0.16s;
+    }
+    .btn-draft-toggle.active { background: #eef5ff; border-color: #74a5ff; color: #5173cd; }
+    .prac-options-list { display: flex; flex-direction: column; gap: 20px; }
+    .prac-option-card {
+      width: 100%; min-height: 92px; padding: 16px 26px; border-radius: 999px;
+      border: 2px solid #e4efff; background: #f8fbff;
+      display: flex; align-items: center; gap: 22px; cursor: pointer; text-align: left; transition: 0.16s;
+    }
+    .prac-option-card:hover { border-color: #a6c7ff; background: #f1f7ff; transform: translateX(3px); }
+    .prac-option-card.selected { border-color: #5173cd; background: #edf4ff; }
+    .prac-option-card.correct { border-color: #22c55e; background: #f0fdf4; }
+    .prac-option-card.wrong { border-color: #ef4444; background: #fef2f2; }
+    .prac-opt-letter {
+      width: 52px; height: 52px; border-radius: 50%; background: #ffffff; border: 1px solid #dce8ff; color: #2c2d2f;
+      font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .prac-option-card.selected .prac-opt-letter { background: #5173cd; border-color: transparent; color: #fff; }
+    .prac-option-card.correct .prac-opt-letter { background: #22c55e; border-color: transparent; color: #fff; }
+    .prac-option-card.wrong .prac-opt-letter { background: #ef4444; border-color: transparent; color: #fff; }
+    .prac-opt-text { font-size: 24px; color: #2c2d2f; font-weight: 500; }
+
+    /* ==================== 5. 查看作业详情页 (#view-detail — Bento 三栏画廊风格) ==================== */
+    .detail-workspace {
+      position: relative; z-index: 5; flex: 1; min-height: 0; padding: 20px 100px 36px;
+      display: flex; gap: 22px;
+    }
+    .detail-left-shell { width: 184px; flex-shrink: 0; padding: 14px; display: flex; }
+    .detail-left-rail {
+      flex: 1; min-height: 0; border-radius: 24px; background: rgba(255,255,255,0.94);
+      padding: 16px 10px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .detail-pages-count { font-size: 19px; font-weight: 600; color: #2c2d2f; }
+    #detail-pages-rail { display: flex; flex-direction: column; gap: 14px; overflow-y: auto; width: 100%; align-items: center; }
+    .detail-page-thumb {
+      position: relative; width: 124px; height: 156px; border-radius: 16px; padding: 0; overflow: hidden;
+      border: 3px solid transparent; background: #fff; cursor: pointer; box-shadow: 0 6px 16px rgba(72,104,168,0.1);
+    }
+    .detail-page-thumb.active { border-color: #5173cd; box-shadow: 0 8px 20px rgba(81,115,205,0.24); }
+    .detail-page-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .detail-page-num {
+      position: absolute; right: 6px; bottom: 6px; padding: 2px 8px; border-radius: 6px;
+      background: rgba(15,23,42,0.68); color: #fff; font-size: 14px; font-weight: 700;
+    }
+
+    .detail-center-shell { flex: 1.05; min-width: 0; padding: 14px; display: flex; }
+    .detail-center-pane { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+    .detail-paper-stage {
+      flex: 1; min-height: 0; border-radius: 24px;
+      background: linear-gradient(145deg, #dce5f2 0%, #cad5e8 100%);
+      border: 1px solid rgba(255,255,255,0.85);
+      display: flex; align-items: center; justify-content: center; padding: 18px; position: relative; overflow: hidden;
+    }
+    .detail-paper-wrap { position: relative; max-height: 100%; max-width: 100%; display: inline-flex; }
+    #detail-paper-img { max-height: 850px; max-width: 100%; border-radius: 12px; display: block; box-shadow: 0 14px 36px rgba(30,58,138,0.22); }
+    #detail-boxes-layer { position: absolute; inset: 0; }
+    .detail-q-box {
+      position: absolute; border-radius: 10px; border: 2.5px solid #ef4444; background: rgba(239,68,68,0.08);
+      cursor: pointer; transition: 0.16s; padding: 0;
+    }
+    .detail-q-box.right { border-color: #22c55e; background: rgba(34,197,94,0.08); }
+    .detail-q-box.active { border-width: 3.5px; box-shadow: 0 0 0 4px rgba(59,130,246,0.28); }
+    .detail-q-num {
+      position: absolute; top: -14px; left: -12px; width: 28px; height: 28px; border-radius: 50%;
+      background: #ef4444; color: #fff; font-size: 15px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .detail-q-box.right .detail-q-num { background: #22c55e; }
+    .detail-q-mark { position: absolute; right: 8px; bottom: 6px; font-size: 20px; font-weight: 900; color: #ef4444; }
+    .detail-q-box.right .detail-q-mark { color: #16a34a; }
+    .detail-speaking-pill {
+      position: absolute; right: 20px; bottom: 18px; padding: 8px 18px; border-radius: 999px;
+      background: rgba(15,23,42,0.82); color: #fff; font-size: 18px; font-weight: 600;
+      display: none; align-items: center; gap: 8px;
+    }
+    .detail-speaking-pill.visible { display: inline-flex; }
+    .detail-summary-bar {
+      height: 64px; border-radius: 20px; background: #ffffff; border: 1px solid #e6efff; padding: 0 26px;
+      display: flex; align-items: center; font-size: 21px; font-weight: 600; color: #2c2d2f;
+    }
+    .sum-blue { color: #5173cd; margin: 0 6px; font-weight: 800; }
+    .sum-red { color: #e11d48; margin: 0 6px; font-weight: 800; }
+
+    .detail-right-shell { flex: 1; min-width: 0; padding: 14px; display: flex; }
+    .detail-right-pane {
+      flex: 1; min-width: 0; border-radius: 24px; background: #ffffff;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .detail-right-scroll { flex: 1; overflow-y: auto; padding: 24px 30px; }
+    .detail-right-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .detail-head-left { display: flex; align-items: center; gap: 14px; }
+    .detail-head-avatar { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid #dbeafe; }
+    .detail-status-pill { padding: 8px 20px; border-radius: 999px; font-size: 21px; font-weight: 700; }
+    .detail-status-pill.wrong { background: #ffe4e6; color: #e11d48; }
+    .detail-status-pill.right { background: #dcfce7; color: #15803d; }
+    .btn-detail-wb { border: none; background: transparent; color: #68758a; font-size: 19px; font-weight: 600; cursor: pointer; }
+    .btn-detail-wb.saved { color: #939599; }
+    .detail-search-hint { font-size: 18px; color: #68758a; margin-bottom: 10px; }
+    .detail-method-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      padding: 6px; border-radius: 999px; background: #f1f7ff; margin-bottom: 20px;
+    }
+    .detail-method-tab {
+      height: 42px; border-radius: 999px; border: none; background: transparent;
+      color: #475569; font-size: 18px; font-weight: 600; cursor: pointer;
+    }
+    .detail-method-tab.active { background: #ffffff; color: #5173cd; box-shadow: 0 4px 10px rgba(81,115,205,0.12); }
+    .detail-sec-lbl {
+      font-size: 22px; font-weight: 700; color: #2c2d2f; margin: 16px 0 10px;
+      display: inline-block; border-bottom: 4px solid #a8c9fe; padding-bottom: 2px;
+    }
+    .detail-q-card { border-radius: 18px; background: #f1f7ff; border: 1px solid #e4efff; padding: 18px 20px; }
+    .detail-stem-line { font-size: 21px; line-height: 34px; color: #2c2d2f; font-weight: 600; margin-bottom: 12px; }
+    .detail-ans-compare { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cmp-chip { padding: 6px 14px; border-radius: 10px; font-size: 18px; font-weight: 600; }
+    .cmp-chip.err { background: #fee2e2; color: #b91c1c; }
+    .cmp-chip.ok { background: #dcfce7; color: #15803d; }
+    .detail-ana-title { font-size: 22px; font-weight: 700; color: #2c2d2f; margin-bottom: 8px; }
+    .detail-ana-concept { font-size: 19px; line-height: 32px; color: #475569; margin-bottom: 12px; }
+    .detail-ana-steps { display: flex; flex-direction: column; gap: 10px; }
+    .detail-ana-step { font-size: 19px; line-height: 32px; color: #2c2d2f; padding: 10px 14px; border-radius: 14px; background: #f1f7ff; border: 1px solid #e8f0fe; }
+    .detail-right-footer { padding: 16px 30px 22px; border-top: 1px solid #f1f5f9; display: flex; gap: 14px; }
+    .btn-detail-ask {
+      flex: 1; height: 60px; border-radius: 999px; border: 1.5px solid #dce8ff; background: #f1f7ff;
+      color: #2c2d2f; font-size: 21px; font-weight: 600; cursor: pointer;
+    }
+    .btn-detail-tutor {
+      flex: 1.3; height: 60px; border-radius: 999px; border: none;
+      background: linear-gradient(90deg, #74a5ff 0%, #5173cd 100%); color: #fff;
+      font-size: 21px; font-weight: 600; cursor: pointer; box-shadow: 0 10px 24px rgba(81,115,205,0.24);
+    }
+
+    /* ==================== 6. 诊断记录页 (#view-history — 首页 Bento 玻璃框 + 筛选胶囊) ==================== */
+    .history-filter-tabs {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px;
+      border-radius: 999px; background: rgba(255,255,255,0.68); border: 1px solid rgba(255,255,255,0.9);
+    }
+    .hist-filter-pill {
+      height: 40px; padding: 0 18px; border-radius: 999px; border: none; background: transparent;
+      color: #616366; font-size: 18px; font-weight: 500; cursor: pointer; transition: 0.16s;
+    }
+    .hist-filter-pill.active {
+      background: #ffffff; color: #5173cd; font-weight: 600; box-shadow: 0 4px 12px rgba(72,104,168,0.12);
+    }
+    .history-bento-wrap {
+      position: relative; z-index: 5; flex: 1; min-height: 0; padding: 20px 100px 36px; display: flex;
+    }
+    .history-bento-shell { flex: 1; min-height: 0; display: flex; padding: 18px; }
+    .history-scroll {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 26px 34px;
+      border-radius: 26px; background: rgba(255,255,255,0.95); border: 1px solid #ffffff;
+    }
+    .hist-date-group { margin-bottom: 30px; }
+    .hist-date-group:last-child { margin-bottom: 0; }
+    .hist-date-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .hist-date-heading { font-size: 25px; font-weight: 600; color: #2c2d2f; }
+    .hist-date-cnt {
+      padding: 3px 12px; border-radius: 999px; background: #f1f7ff; color: #5173cd; font-size: 15px; font-weight: 600;
+    }
+    .hist-card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 24px; }
+    .hist-record-item {
+      border-radius: 22px; background: #f1f7ff; border: 1px solid #e4efff;
+      padding: 12px; display: flex; flex-direction: column; cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.18s ease;
+    }
+    .hist-record-item:hover {
+      transform: translateY(-4px); background: #e8f1ff;
+      box-shadow: 0 14px 28px rgba(72,104,168,0.12);
+    }
+    .hist-card-box {
+      position: relative; width: 100%; height: 210px; border-radius: 16px; overflow: hidden;
+      background: #ffffff; padding: 8px; border: 1px solid #e6efff;
+    }
+    .hist-card-img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; border-radius: 10px; display: block; }
+    .hist-unfinished-tag {
+      position: absolute; left: 10px; top: 10px; padding: 4px 12px; border-radius: 10px;
+      background: #f46a7e; color: #fff; font-size: 15px; font-weight: 700;
+    }
+    .hist-subj-badge {
+      position: absolute; right: 12px; top: 12px; width: 38px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #74a5ff, #5173cd); color: #fff; font-size: 17px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hist-pages-badge {
+      position: absolute; right: 12px; bottom: 12px; padding: 3px 10px; border-radius: 8px;
+      background: rgba(15,23,42,0.58); color: #fff; font-size: 14px; font-weight: 600;
+    }
+    .hist-card-meta {
+      padding: 12px 4px 2px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .hist-card-title {
+      font-size: 19px; font-weight: 600; color: #2c2d2f;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hist-card-foot { display: flex; align-items: center; justify-content: space-between; }
+    .hist-card-time { font-size: 16px; color: #68758a; font-weight: 500; }
+    .hist-card-score {
+      padding: 2px 10px; border-radius: 999px; font-size: 15px; font-weight: 700;
+      background: #e6efff; color: #5173cd;
+    }
+    .hist-card-score.good { background: #dcfce7; color: #15803d; }
+
+    /* ==================== 7. AI 交互答疑/1对1讲解弹窗 (#diag-ai-modal) ==================== */
+    #diag-ai-modal {
+      position: absolute; inset: 0; z-index: 130;
+      background: rgba(20, 28, 48, 0.36); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+    }
+    #diag-ai-modal.open { display: flex; }
+    .ai-modal-shell {
+      padding: 16px; border-radius: 38px;
+      background: rgba(255,255,255,0.44); border: 1.5px solid rgba(255,255,255,0.82);
+      box-shadow: 0 28px 72px rgba(28,46,92,0.28);
+    }
+    .ai-modal-sheet {
+      width: 880px; height: 740px; border-radius: 28px; background: #ffffff;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .ai-modal-head {
+      padding: 20px 28px; background: linear-gradient(128deg, #e9fdfb 0%, #eaf3ff 56%, #f4f8ff 100%);
+      border-bottom: 1px solid #e6efff; display: flex; align-items: center; justify-content: space-between;
+    }
+    .ai-modal-head-left { display: flex; align-items: center; gap: 14px; }
+    .ai-modal-av { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid #fff; }
+    #diag-ai-title { font-size: 24px; font-weight: 700; color: #2c2d2f; }
+    #diag-ai-subtitle { font-size: 16px; color: #68758a; margin-top: 2px; }
+    .ai-modal-close {
+      width: 42px; height: 42px; border-radius: 50%; border: none; background: rgba(255,255,255,0.85); color: #475569;
+      font-size: 20px; font-weight: 700; cursor: pointer;
+    }
+    #diag-ai-messages {
+      flex: 1; overflow-y: auto; padding: 22px 28px; display: flex; flex-direction: column; gap: 14px; background: #f8fbff;
+    }
+    .ai-msg-row { display: flex; }
+    .ai-msg-row.user { justify-content: flex-end; }
+    .ai-msg-bubble {
+      max-width: 78%; padding: 14px 20px; border-radius: 20px; font-size: 20px; line-height: 32px; white-space: pre-line;
+    }
+    .ai-msg-row.ai .ai-msg-bubble { background: #ffffff; color: #2c2d2f; border: 1px solid #e6efff; border-top-left-radius: 6px; }
+    .ai-msg-row.user .ai-msg-bubble { background: linear-gradient(90deg, #74a5ff, #5173cd); color: #ffffff; border-top-right-radius: 6px; }
+    .ai-quick-bar { padding: 12px 28px 0; display: flex; flex-wrap: wrap; gap: 10px; background: #fff; }
+    .ai-quick-chip {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid #dce8ff; background: #f1f7ff;
+      color: #5173cd; font-size: 16px; font-weight: 600; cursor: pointer;
+    }
+    .ai-input-bar { padding: 14px 28px 22px; display: flex; align-items: center; gap: 12px; background: #fff; }
+    #diag-ai-input {
+      flex: 1; height: 54px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #dce8ff;
+      background: #f8fbff; font-size: 19px; outline: none;
+    }
+    #diag-ai-input:focus { border-color: #5173cd; background: #fff; }
+    .btn-ai-mic {
+      width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid #dce8ff; background: #f4f8ff;
+      font-size: 22px; cursor: pointer;
+    }
+    .btn-ai-mic.recording { background: #fee2e2; border-color: #ef4444; }
+    .btn-ai-send {
+      height: 54px; padding: 0 26px; border-radius: 999px; border: none;
+      background: linear-gradient(90deg, #74a5ff, #5173cd); color: #fff; font-size: 19px; font-weight: 600; cursor: pointer;
+    }
+
+    /* Toast */
+    #dark-center-toast {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.95);
+      z-index: 200; padding: 16px 32px; border-radius: 16px;
+      background: rgba(24,24,28,0.88); backdrop-filter: blur(12px); color: #fff;
+      font-size: 22px; opacity: 0; pointer-events: none; transition: 0.2s; white-space: nowrap;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+    }
+    #dark-center-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  </style>
+</head>
+<body>
+  <div id="tablet-device">
+    <div class="tablet-camera"></div>
+    <div class="tablet-sensor"></div>
+    <div class="tablet-btn-power"></div>
+    <div class="tablet-btn-vol-up"></div>
+    <div class="tablet-btn-vol-down"></div>
+
+    <div id="viewport-container">
+
+      <!-- ==================== 视图 1：拍作业/试卷取景页 ==================== -->
+      <section id="view-camera" class="diag-view active">
+        <div class="camera-stage">
+          <img id="camera-preview-img" alt="学情诊断拍摄预览" />
+          <video id="live-camera-video" autoplay playsinline muted></video>
+          <canvas id="live-camera-canvas" style="display:none;"></canvas>
+          <svg id="cam-quad-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <polygon id="cam-quad-poly" points="25,4 76,4 71,86 29,84" fill="none" stroke="#3b82f6" stroke-width="0.45" vector-effect="non-scaling-stroke" />
+          </svg>
+        </div>
+
+        <div class="cam-topbar">
+          <div class="cam-top-left">
+            <button type="button" class="cam-back-btn" id="btn-cam-back" title="返回 AI 老师">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <div class="cam-badge-pill" id="cam-profile-badge">AI 全科学情诊断 · 香港DSE 中六</div>
+          </div>
+          <div class="cam-top-actions">
+            <button type="button" class="cam-top-pill" id="btn-cam-subject-hint" title="点击切换预设学科（默认拍照后AI自动识别）">学科：自动识别</button>
+            <button type="button" class="cam-top-pill" id="btn-open-sample">示例</button>
+            <button type="button" class="cam-top-pill" id="btn-open-history">诊断记录</button>
+          </div>
+        </div>
+
+        <div class="cam-bottom-left" style="flex-wrap:wrap;max-width:1460px;">
+          <button type="button" class="cam-mode-chip active" data-demo="sample_weak">数学(薄弱3页)</button>
+          <button type="button" class="cam-mode-chip" data-demo="sample_mastered">数学(全掌握)</button>
+          <button type="button" class="cam-mode-chip" data-demo="sample_english">英语(语法阅读)</button>
+          <button type="button" class="cam-mode-chip" data-demo="sample_physics">物理(力学实验)</button>
+          <button type="button" class="cam-mode-chip" data-demo="sample_history">历史(材料解析)</button>
+          <button type="button" class="cam-mode-chip" id="btn-toggle-webcam">真机摄像头</button>
+          <button type="button" class="cam-mode-chip" id="btn-upload-pages">上传作业/试卷</button>
+          <input type="file" id="diag-upload-input" accept="image/*" multiple hidden />
+        </div>
+
+        <div class="cam-right-rail">
+          <div class="cam-captured-stack" id="cam-captured-stack">
+            <div class="cam-thumb-box">
+              <img class="cam-thumb-img" id="cam-captured-thumb" alt="已拍摄页" />
+              <span class="cam-thumb-badge" id="cam-captured-count">1</span>
+            </div>
+            <div class="cam-go-wrap">
+              <button type="button" class="cam-go-btn" id="btn-go-diagnose" title="开始 AI 学情诊断">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+              <span class="cam-go-label">去诊断</span>
+            </div>
+          </div>
+
+          <button type="button" class="cam-rotate-btn" id="btn-cam-rotate" title="旋转画面">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="cam-shutter-btn" id="btn-cam-shutter" title="拍照定格">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9.4 4L7.7 6H4C2.9 6 2 6.9 2 8V19C2 20.1 2.9 21 4 21H20C21.1 21 22 20.1 22 19V8C22 6.9 21.1 6 20 6H16.3L14.6 4H9.4ZM12 17.5C9.5 17.5 7.5 15.5 7.5 13C7.5 10.5 9.5 8.5 12 8.5C14.5 8.5 16.5 10.5 16.5 13C16.5 15.5 14.5 17.5 12 17.5ZM12 15.3C13.27 15.3 14.3 14.27 14.3 13C14.3 11.73 13.27 10.7 12 10.7C10.73 10.7 9.7 11.73 9.7 13C9.7 14.27 10.73 15.3 12 15.3Z"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 视图 2：AI 深度诊断加载页 ==================== -->
+      <section id="view-loading" class="diag-view">
+        <img id="loading-bg-img" alt="" />
+        <div class="scan-laser"></div>
+        <div class="loading-card">
+          <div class="loading-spinner"></div>
+          <div style="font-size:30px;font-weight:700;margin-bottom:10px;color:#2c2d2f;" id="loading-title-text">威学AI 正在识图分析中...</div>
+          <div style="font-size:20px;color:#68758a;" id="loading-sub-text">正在识别学科、核验作答对错并剖析错因与采分点</div>
+          <div class="loading-stream-box" id="loading-stream-box"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 视图 3：学情诊断报告页 (1:1 还原设计图1) ==================== -->
+      <section id="view-report" class="diag-view">
+
+        <header class="report-topbar">
+          <button type="button" class="report-back-btn" id="btn-report-back" title="返回">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <h1 class="report-center-title">学情诊断</h1>
+          <button type="button" class="report-detail-btn" id="btn-view-hw-detail">查看作业详情</button>
+        </header>
+
+        <div class="report-scroll-wrap">
+          <!-- 顶部 Hero：AI 老师 + 气泡 + 宝蓝双联票据卡 -->
+          <div class="report-hero-row">
+            <div class="hero-teacher-stage">
+              <div class="hero-teacher-clip">
+                <img class="hero-teacher-img" src="../数学/资源/ai_img32.png" alt="AI诊断老师" />
+              </div>
+              <div class="hero-speech-bubble" id="report-speech-bubble">继续加油！</div>
+            </div>
+
+            <div class="hero-ticket-card">
+              <span class="ticket-notch-top"></span>
+              <span class="ticket-notch-bottom"></span>
+              <span class="ticket-seam-line"></span>
+
+              <div class="ticket-left-panel">
+                <div class="dash-greeting" id="report-hero-greeting">威小小同学，可以先学习一下薄弱知识点，巩固一下基础哦</div>
+                <div class="dash-kpi-bar">
+                  <div class="dash-kpi-cell">
+                    <div class="dash-kpi-lbl">知识点</div>
+                    <div class="dash-kpi-val" id="kpi-total">1</div>
+                  </div>
+                  <div class="dash-kpi-cell">
+                    <div class="dash-kpi-lbl"><span class="dot-green"></span>已掌握</div>
+                    <div class="dash-kpi-val" id="kpi-mastered">1</div>
+                  </div>
+                  <div class="dash-kpi-cell">
+                    <div class="dash-kpi-lbl"><span class="dot-red"></span>未掌握</div>
+                    <div class="dash-kpi-val" id="kpi-weak">0</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ticket-right-panel">
+                <div id="report-gauge-mount"></div>
+                <div class="dash-beat-text" id="report-beat-text">当前知识点掌握程度超过了 <span class="beat-hl">38%</span> 的同学</div>
+                <div class="dash-time-text" id="report-time-text">诊断时间：2026-11-11 15:16</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DeepSeek R1 深度思考完成条 -->
+          <div class="thinking-pill-bar" id="thinking-pill-bar">
+            <button type="button" class="thinking-pill-head" id="btn-thinking-toggle">
+              <div class="thinking-head-left">
+                <div class="thinking-av-pair">
+                  <img class="thinking-av-teacher" src="../数学/资源/ai_img32.png" alt="" />
+                  <span class="thinking-av-ds" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M19.5 11.2c-.8-1.4-2.4-2-3.6-1.4-.5-2-2.2-3.8-4.9-4.3-2.6-.5-5.3.4-7.1 2.2C2 9.6 1.8 12.6 3.4 15c1.8 2.6 5.2 4 8.6 3.5 3.6-.5 6.4-2.8 7.5-5.5.3-.6.3-1.2 0-1.8z" fill="#3b82f6"/>
+                      <circle cx="8.5" cy="11.2" r="1.1" fill="#ffffff"/>
+                    </svg>
+                  </span>
+                </div>
+                <span class="thinking-title-text" id="thinking-engine-title">威学AI 实景分析完成</span>
+              </div>
+              <div class="thinking-head-right">
+                <span class="thinking-source-pill" id="report-source-pill">实景分析</span>
+                <span class="thinking-subj-pill" id="report-subject-badge">数学 · 3页</span>
+                <span class="thinking-chevron-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </button>
+            <div class="thinking-trace-collapse" id="thinking-trace-body"></div>
+          </div>
+
+          <!-- 01 诊断结果 -->
+          <div class="report-section-card">
+            <div class="sec-badge-row">
+              <span class="sec-num-badge">01</span>
+              <span class="sec-head-title">诊断结果</span>
+            </div>
+            <div class="sec-sub-row">
+              <div class="sec-sub-text" id="res01-sub">从本次诊断结果来看，你目前的知识点已经全部掌握了，真棒！</div>
+              <button type="button" class="btn-add-hw" id="btn-add-homework" style="display:none;">加入作业</button>
+            </div>
+            <div class="kp-table-panel">
+              <div class="kp-table-head">
+                <div>知识点</div>
+                <div>掌握程度</div>
+                <div>诊断结果</div>
+              </div>
+              <div id="kp-table-body"></div>
+            </div>
+          </div>
+
+          <!-- 02 错因与采分点剖析 -->
+          <div class="report-section-card" id="sec03-card">
+            <div class="sec-badge-row">
+              <span class="sec-num-badge">02</span>
+              <span class="sec-head-title" id="sec03-title">错因与采分点剖析</span>
+            </div>
+            <div class="sec-sub-row">
+              <div class="sec-sub-text" id="sec03-sub">基于你拍照提交的手写解题过程与作答关键词深度拆解</div>
+            </div>
+            <div class="kp-table-panel" style="padding:24px 28px;">
+              <div class="err-breakdown-grid" id="report-error-grid"></div>
+              <div class="findings-list" id="report-findings-list"></div>
+            </div>
+          </div>
+
+          <!-- 03 题型表现与学科能力 -->
+          <div class="report-section-card" id="sec04-card">
+            <div class="sec-badge-row">
+              <span class="sec-num-badge">03</span>
+              <span class="sec-head-title">题型表现与学科能力</span>
+            </div>
+            <div class="sec-sub-row">
+              <div class="sec-sub-text" id="sec04-sub">结合本次作答题型结构与本学科核心能力维度的综合评估</div>
+            </div>
+            <div class="kp-table-panel" style="padding:24px 28px;">
+              <div class="sec04-split-grid">
+                <div class="sec04-subbox">
+                  <div class="sec04-subhead">
+                    <span>题型得分率分布</span>
+                    <span style="font-size:15px;color:#64748b;font-weight:500;" id="sec04-paper-stats"></span>
+                  </div>
+                  <div class="stat-bar-list" id="report-type-stats"></div>
+                </div>
+                <div class="sec04-subbox">
+                  <div class="sec04-subhead">
+                    <span id="sec04-dim-heading">学科五维能力评估</span>
+                    <span style="font-size:15px;color:#64748b;font-weight:500;">随学科动态适配</span>
+                  </div>
+                  <div class="stat-bar-list" id="report-dim-bars"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="report-float-teacher" id="btn-report-ai-review" title="AI 老师 1对1 学情复盘">
+          <img src="../数学/资源/ai_img32.png" alt="AI老师" />
+        </button>
+      </section>
+
+      <!-- ==================== 视图 4：针对练/加练作答页 + 左侧草稿纸 ==================== -->
+      <section id="view-practice" class="diag-view">
+
+        <header class="hp-page-topbar">
+          <div class="hp-top-left">
+            <button type="button" class="hp-circle-back" id="btn-practice-back" title="返回诊断报告">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <div class="prac-tabs-row" id="practice-q-tabs"></div>
+          </div>
+          <div class="hp-top-actions">
+            <button type="button" class="hp-pill-btn" id="fab-practice-ai">💡 AI 解题提示</button>
+            <button type="button" class="hp-pill-btn" id="btn-practice-ai-regen" style="display:none;">✨ AI 再练一组</button>
+            <button type="button" class="hp-pill-btn primary" id="btn-practice-action">下一题</button>
+          </div>
+        </header>
+
+        <div class="practice-bento-wrap">
+          <div class="bento-glass-shell practice-split-shell">
+            <div class="practice-split-card">
+              <div class="practice-left-pane">
+                <div class="prac-type-badge" id="practice-type-badge">选择题</div>
+                <div class="prac-stem-row">
+                  <button type="button" class="btn-prac-speak" id="btn-practice-speak" title="语音读题">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg>
+                  </button>
+                  <div class="prac-stem-text" id="practice-stem-text"></div>
+                </div>
+                <div id="practice-result-feedback" style="display:none;"></div>
+
+                <!-- 左侧半透明草稿纸覆盖层 (1:1 对齐 草稿.png) -->
+                <div id="practice-draft-overlay">
+                  <div class="draft-handle"></div>
+                  <div class="draft-tools-pill">
+                    <button type="button" class="draft-tool-btn" id="btn-draft-clear" title="清空草稿">🧹</button>
+                    <span class="draft-divider"></span>
+                    <button type="button" class="draft-tool-btn" id="btn-draft-close" title="关闭草稿">✕</button>
+                  </div>
+                  <canvas id="practice-draft-canvas"></canvas>
+                </div>
+              </div>
+
+              <div class="practice-right-pane">
+                <div class="prac-right-top">
+                  <span class="prac-kp-hint" id="practice-kp-badge">🎯 针对巩固</span>
+                  <button type="button" class="btn-draft-toggle" id="btn-toggle-draft">草稿 ✎</button>
+                </div>
+                <div class="prac-options-list" id="practice-options-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 视图 5：查看作业详情页 (#view-detail) ==================== -->
+      <section id="view-detail" class="diag-view">
+
+        <header class="hp-page-topbar">
+          <div class="hp-top-left">
+            <button type="button" class="hp-circle-back" id="btn-detail-back" title="返回诊断报告">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <div class="hp-title-wrap">
+              <h1 class="hp-page-title">作业批改</h1>
+              <img class="hp-title-smile" src="../首页/资源/imgVector19.svg" alt="" />
+              <span class="hp-meta-pill">原稿诊断逐题精讲</span>
+            </div>
+          </div>
+          <div class="hp-top-actions">
+            <button type="button" class="hp-pill-btn accent" id="fab-detail-ai">✨ AI 问答小助手</button>
+          </div>
+        </header>
+
+        <div class="detail-workspace">
+          <div class="bento-glass-shell detail-left-shell">
+            <aside class="detail-left-rail">
+              <div class="detail-pages-count" id="detail-pages-count">已批改3页</div>
+              <div id="detail-pages-rail"></div>
+            </aside>
+          </div>
+
+          <div class="bento-glass-shell detail-center-shell">
+            <main class="detail-center-pane">
+              <div class="detail-paper-stage">
+                <div class="detail-paper-wrap">
+                  <img id="detail-paper-img" alt="作业原稿" />
+                  <div id="detail-boxes-layer"></div>
+                </div>
+                <div class="detail-speaking-pill" id="detail-speaking-pill">||| 讲解中</div>
+              </div>
+              <div class="detail-summary-bar" id="detail-summary-pill"></div>
+            </main>
+          </div>
+
+          <div class="bento-glass-shell detail-right-shell">
+            <section class="detail-right-pane">
+              <div class="detail-right-scroll">
+                <div class="detail-right-head">
+                  <div class="detail-head-left">
+                    <img class="detail-head-avatar" src="../数学/资源/ai_img32.png" alt="AI" />
+                    <span class="detail-status-pill wrong" id="detail-status-pill">😟 答错了</span>
+                  </div>
+                  <button type="button" class="btn-detail-wb" id="btn-detail-wrongbook">已加入错题本</button>
+                </div>
+                <div class="detail-search-hint">为你搜索到以下结果：</div>
+                <div class="detail-method-tabs" id="detail-method-tabs"></div>
+
+                <div class="detail-sec-lbl">题目</div>
+                <div class="detail-q-card" id="detail-question-box"></div>
+
+                <div class="detail-sec-lbl">答案解析</div>
+                <div id="detail-analysis-box"></div>
+              </div>
+              <div class="detail-right-footer">
+                <button type="button" class="btn-detail-ask" id="btn-detail-ask">🎤 向老师提问</button>
+                <button type="button" class="btn-detail-tutor" id="btn-detail-tutor">🖥 1对1深度讲解</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 视图 6：诊断记录页 (#view-history) ==================== -->
+      <section id="view-history" class="diag-view">
+
+        <header class="hp-page-topbar">
+          <div class="hp-top-left">
+            <button type="button" class="hp-circle-back" id="btn-history-back" title="返回拍作业">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <div class="hp-title-wrap">
+              <h1 class="hp-page-title">诊断记录</h1>
+              <img class="hp-title-smile" src="../首页/资源/imgVector19.svg" alt="" />
+              <span class="hp-meta-pill" id="history-total-badge">共 7 份档案</span>
+            </div>
+          </div>
+
+          <div class="hp-top-actions">
+            <div class="history-filter-tabs" id="history-filter-tabs">
+              <button type="button" class="hist-filter-pill active" data-hfilter="all">全部</button>
+              <button type="button" class="hist-filter-pill" data-hfilter="unfinished">未完成</button>
+              <button type="button" class="hist-filter-pill" data-hfilter="mastered">已掌握</button>
+              <button type="button" class="hist-filter-pill" data-hfilter="数">数学</button>
+              <button type="button" class="hist-filter-pill" data-hfilter="语">语文</button>
+              <button type="button" class="hist-filter-pill" data-hfilter="英">英语</button>
+              <button type="button" class="hist-filter-pill" data-hfilter="物">物理</button>
+              <button type="button" class="hist-filter-pill" data-hfilter="史">历史</button>
+            </div>
+            <button type="button" class="hp-pill-btn accent" id="fab-history-ai">✨ AI 学情趋势</button>
+          </div>
+        </header>
+
+        <div class="history-bento-wrap">
+          <div class="bento-glass-shell history-bento-shell">
+            <div class="history-scroll">
+              <div id="history-groups-mount"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 弹窗：学情诊断示例 ==================== -->
+      <div id="diag-sample-modal" role="dialog" aria-modal="true" aria-labelledby="sample-modal-title">
+        <div class="sample-modal-shell">
+          <div class="sample-modal-card">
+            <button type="button" class="sample-close-btn" id="btn-sample-close" title="关闭示例">✕</button>
+            <div class="sample-title-row">
+              <span class="sample-line"></span>
+              <span class="sample-title" id="sample-modal-title">学情诊断</span>
+              <span class="sample-line right"></span>
+            </div>
+            <div class="sample-sub">请拍摄清晰、完整作业或试卷，支持多页<br/>拍摄完成后AI老师帮你自动诊断薄弱点哦～</div>
+
+            <div class="sample-sheet-stage">
+              <img id="diag-sample-img" alt="学情诊断示例试卷" />
+              <span class="sample-corner tl"></span>
+              <span class="sample-corner tr"></span>
+              <span class="sample-corner bl"></span>
+              <span class="sample-corner br"></span>
+
+              <div class="sample-float-tag t1">
+                <span style="font-size:22px;">🟨</span>
+                <div>
+                  <div class="sft-name">从不同位置观察图形</div>
+                  <span class="sft-pill warn">✦ 查漏补缺</span>
+                </div>
+              </div>
+              <div class="sample-float-tag t2">
+                <span style="font-size:22px;">🟩</span>
+                <div>
+                  <div class="sft-name">利用数序解决写数问题</div>
+                  <span class="sft-pill ok">✦ 已掌握</span>
+                </div>
+              </div>
+              <div class="sample-float-tag t3">
+                <span style="font-size:22px;">🟥</span>
+                <div>
+                  <div class="sft-name">计算方法与口算</div>
+                  <span class="sft-pill err">✦ 高频出错</span>
+                </div>
+              </div>
+
+              <img class="sample-teacher-cutout" src="../数学/资源/ai_img32.png" alt="AI老师" />
+            </div>
+          </div>
+        </div>
+        <button type="button" class="sample-try-btn" id="btn-sample-try">体验一下</button>
+      </div>
+
+      <!-- ==================== 弹窗：AI 1对1 答疑与深度讲解 ==================== -->
+      <div id="diag-ai-modal" role="dialog" aria-modal="true">
+        <div class="ai-modal-shell">
+          <div class="ai-modal-sheet">
+            <div class="ai-modal-head">
+              <div class="ai-modal-head-left">
+                <img class="ai-modal-av" src="../数学/资源/ai_img32.png" alt="AI老师" />
+                <div>
+                  <div id="diag-ai-title">AI 老师 1对1 深度辅导</div>
+                  <div id="diag-ai-subtitle">已同步当前学情诊断报告</div>
+                </div>
+              </div>
+              <button type="button" class="ai-modal-close" id="btn-diag-ai-close">✕</button>
+            </div>
+            <div id="diag-ai-messages"></div>
+            <div class="ai-quick-bar" id="diag-ai-quick-chips"></div>
+            <div class="ai-input-bar">
+              <button type="button" class="btn-ai-mic" id="btn-diag-ai-mic" title="点击语音提问">🎤</button>
+              <input type="text" id="diag-ai-input" placeholder="输入问题或点击左侧麦克风语音提问..." />
+              <button type="button" class="btn-ai-send" id="btn-diag-ai-send">发送</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div id="dark-center-toast"></div>
+    </div>
+  </div>
+
+  <script src="../公共/voice-pack/voice-manifest.js?v=20261118e"></script>
+  <script src="../公共/teacher-voice.js?v=20261118e"></script>
+  <script src="../公共/study-profile.js?v=20261120"></script>
+  <script src="../公共/ai-client.js?v=20261122a"></script>
+  <script src="diagnosis-data.js?v=20261122a"></script>
+  <script src="diagnosis-app.js?v=20261122a"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>威学100 - AI 作文助手</title>
+  <script>
+    (function () {
+      var s = Math.min((window.innerWidth - 48) / 2064, (window.innerHeight - 48) / 1264);
+      document.documentElement.style.setProperty('--tablet-scale', s > 0 ? s : 1);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles/base.css?v=20261125a">
+  <link rel="stylesheet" href="styles/camera.css?v=20261125a">
+  <link rel="stylesheet" href="styles/result.css?v=20261125a">
+  <link rel="stylesheet" href="styles/polish.css?v=20261125a">
+  <link rel="stylesheet" href="styles/history.css?v=20261125a">
+  <link rel="stylesheet" href="styles/modals.css?v=20261125a">
+</head>
+<body>
+  <div id="tablet-device">
+    <div class="tablet-camera"></div>
+    <div class="tablet-sensor"></div>
+    <div class="tablet-btn-power"></div>
+    <div class="tablet-btn-vol-up"></div>
+    <div class="tablet-btn-vol-down"></div>
+
+    <div id="viewport-container"></div>
+  </div>
+
+  <!-- 公共基础能力 -->
+  <script src="../公共/voice-pack/voice-manifest.js?v=20261118e"></script>
+  <script src="../公共/teacher-voice.js?v=20261118e"></script>
+  <script src="../公共/study-profile.js?v=20261120"></script>
+  <script src="../公共/ai-client.js?v=20261120g"></script>
+
+  <!-- 页面与弹窗模板挂载 -->
+  <script src="views/camera.view.js?v=20261125a"></script>
+  <script src="views/loading.view.js?v=20261125a"></script>
+  <script src="views/result.view.js?v=20261125a"></script>
+  <script src="views/polish.view.js?v=20261125a"></script>
+  <script src="views/history.view.js?v=20261125a"></script>
+  <script src="views/modals.view.js?v=20261125a"></script>
+
+  <!-- 核心数据引擎与示例生成器 -->
+  <script src="data/writing-standards.js?v=20261125a"></script>
+  <script src="data/canvas-helpers.js?v=20261125a"></script>
+  <script src="data/sample-chinese.js?v=20261125a"></script>
+  <script src="data/sample-english.js?v=20261125a"></script>
+  <script src="data/ai-adapter.js?v=20261125a"></script>
+  <script src="data/history-store.js?v=20261125a"></script>
+
+  <!-- 全局宿主与页面/弹窗控制器 -->
+  <script src="js/host.js?v=20261125a"></script>
+  <script src="js/camera-ui.js?v=20261125a"></script>
+  <script src="js/result-annotations.js?v=20261125a"></script>
+  <script src="js/result-ui.js?v=20261125a"></script>
+  <script src="js/polish-ui.js?v=20261125a"></script>
+  <script src="js/history-ui.js?v=20261125a"></script>
+  <script src="js/modals-ui.js?v=20261125a"></script>
+  <script src="js/app.js?v=20261125a"></script>
+</body>
+</html>

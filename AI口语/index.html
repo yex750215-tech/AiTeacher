@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>威学100 - HKDSE Speaking Coach 智能DSE口语陪练</title>
+  <script>
+    (function () {
+      var s = Math.min((window.innerWidth - 48) / 2064, (window.innerHeight - 48) / 1264);
+      document.documentElement.style.setProperty('--tablet-scale', s > 0 ? s : 1);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles/base.css?v=20261124a">
+  <link rel="stylesheet" href="styles/home.css?v=20261124a">
+  <link rel="stylesheet" href="styles/dse-topics.css?v=20261124a">
+  <link rel="stylesheet" href="styles/dse-mock.css?v=20261124a">
+  <link rel="stylesheet" href="styles/daily-chat.css?v=20261124a">
+  <link rel="stylesheet" href="styles/daily-history.css?v=20261124a">
+</head>
+<body>
+  <div id="tablet-device">
+    <div class="tablet-camera"></div>
+    <div class="tablet-sensor"></div>
+    <div class="tablet-btn-power"></div>
+    <div class="tablet-btn-vol-up"></div>
+    <div class="tablet-btn-vol-down"></div>
+
+    <div id="tablet-screen"></div>
+  </div>
+
+  <!-- 公共基础能力 -->
+  <script src="../公共/voice-pack/voice-manifest.js?v=20261118c"></script>
+  <script src="../公共/teacher-voice.js?v=20261118c"></script>
+  <script src="../公共/study-profile.js?v=20261120"></script>
+  <script src="../公共/ai-client.js?v=20261120g"></script>
+
+  <!-- 页面与弹窗模板挂载 -->
+  <script src="views/home.view.js?v=20261124a"></script>
+  <script src="views/dse-topics.view.js?v=20261124a"></script>
+  <script src="views/dse-mock.view.js?v=20261124a"></script>
+  <script src="views/daily.view.js?v=20261124a"></script>
+  <script src="views/modals.view.js?v=20261124a"></script>
+
+  <!-- 语料与题库数据 -->
+  <script src="data/daily-data.js?v=20261124a"></script>
+  <script src="data/dse-topics-data.js?v=20261124a"></script>
+  <script src="data/dse-mock-data.js?v=20261124a"></script>
+
+  <!-- 业务引擎 -->
+  <script src="js/daily/daily-engine.js?v=20261124a"></script>
+  <script src="js/dse/constants.js?v=20261124a"></script>
+  <script src="js/dse/part-a-engine.js?v=20261124a"></script>
+  <script src="js/dse/prosody-engine.js?v=20261124a"></script>
+  <script src="js/dse/scoring-engine.js?v=20261124a"></script>
+
+  <!-- 全局宿主与模块 UI -->
+  <script src="js/host.js?v=20261124a"></script>
+  <script src="js/dse/voice-controller.js?v=20261124a"></script>
+  <script src="js/dse/prosody-report-ui.js?v=20261124a"></script>
+  <script src="js/dse/drill-ui.js?v=20261124a"></script>
+  <script src="js/dse/mock-ui.js?v=20261124a"></script>
+  <script src="js/dse/dse-init.js?v=20261124a"></script>
+  <script src="js/daily/daily-chat-ui.js?v=20261124a"></script>
+  <script src="js/daily/daily-history-ui.js?v=20261124a"></script>
+  <script src="js/app.js?v=20261124a"></script>
+</body>
+</html>
